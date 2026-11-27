@@ -24,6 +24,7 @@ abstract class AppSettings with _$AppSettings {
 
     /// Masks every amount until its card is tapped.
     @Default(false) bool hideAmounts,
+    @Default(false) bool navLabelSelectedOnly,
     @Default(UiStyle.material) UiStyle uiStyle,
 
     /// ARGB of a user-chosen accent; null means the default crimson.

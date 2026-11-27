@@ -34,9 +34,11 @@ class AddTransactionScreen extends ConsumerStatefulWidget {
   const AddTransactionScreen({
     super.key,
     this.initialKind = TransactionKind.expense,
+    this.initialAccountId,
   });
 
   final TransactionKind initialKind;
+  final String? initialAccountId;
 
   @override
   ConsumerState<AddTransactionScreen> createState() =>
@@ -48,7 +50,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   final _title = TextEditingController();
   final _note = TextEditingController();
   String? _amountPlain;
-  String? _accountId;
+  late String? _accountId = widget.initialAccountId;
   String? _toAccountId;
   String? _categoryId;
   DateTime? _occurredAt;

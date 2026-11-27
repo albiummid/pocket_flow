@@ -55,12 +55,20 @@ enum AppIcon {
   plannedCal(LucideIcons.calendarCheck),
   moon(LucideIcons.moon),
   tabHome(LucideIcons.house),
+  tabToday(LucideIcons.calendar),
   tabPlan(LucideIcons.listChecks),
   swap(LucideIcons.arrowLeftRight),
   arrowDown(LucideIcons.arrowDown),
   arrowUp(LucideIcons.arrowUp),
   clock(LucideIcons.clock),
-  search(LucideIcons.search);
+  search(LucideIcons.search),
+  globe(LucideIcons.globe),
+  creditCard(LucideIcons.creditCard),
+  medal(LucideIcons.award),
+  flame(LucideIcons.flame),
+  repeat(LucideIcons.repeat),
+  archive(LucideIcons.archive),
+  unarchive(LucideIcons.archiveRestore);
 
   const AppIcon(this.data);
 

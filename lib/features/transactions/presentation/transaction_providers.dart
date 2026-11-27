@@ -20,3 +20,17 @@ final rangeLedgerProvider = StreamProvider.autoDispose
       final to = DateTime(end.year, end.month, end.day + 1);
       return ref.watch(transactionRepositoryProvider).watchRange(from, to);
     });
+
+/// All transactions touching one account (source or transfer destination).
+final accountTransactionsProvider = StreamProvider.autoDispose
+    .family<List<Transaction>, String>(
+      (ref, accountId) =>
+          ref.watch(transactionRepositoryProvider).watchByAccount(accountId),
+    );
+
+/// Looks up one transaction by id (used when `/transactions/:id` opens without
+/// an `extra` payload).
+final transactionByIdProvider = FutureProvider.autoDispose
+    .family<Transaction?, String>(
+      (ref, id) => ref.watch(transactionRepositoryProvider).byId(id),
+    );

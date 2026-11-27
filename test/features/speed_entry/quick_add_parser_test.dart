@@ -74,4 +74,11 @@ void main() {
   test('1.2k means 1,200', () {
     expect(parser.parse('gift 1.2k').amount, const Money(120000, Currency.bdt));
   });
+
+  test('income keywords such as salary infer income kind', () {
+    final r = parser.parse('salary 85000 dbbl', accounts: accounts);
+    expect(r.kind, TransactionKind.income);
+    expect(r.amount, const Money(8500000, Currency.bdt));
+    expect(r.accountId, 'acc_dbbl');
+  });
 }

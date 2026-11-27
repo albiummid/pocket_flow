@@ -40,7 +40,7 @@ class SegmentedSwitch extends StatelessWidget {
                   onTap: () => onChanged(i),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
-                    height: 44,
+                    height: 40,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: i == selected ? c.paper : null,

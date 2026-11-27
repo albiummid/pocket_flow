@@ -1,5 +1,7 @@
 # Pocket Flow: build context
 
+> **Agent orchestration:** See [`AGENTS.md`](./AGENTS.md) for the multi-model routing strategy (which model handles planning, code execution, search, and error verification, and when to fall back from Antigravity to claudeAgent).
+
 This file is the brief for building the app. Structure rules are in `ARCHITECTURE.md`; run `dart run tool/check_architecture.dart` before every commit. Design reference is the canvas "Finance Companion — Screens", page **v2 · Khata**: https://claude.ai/artifact/DGRW5ssy37VKKWqU1mA5ov
 
 Where this says **decided**, do not reopen it. Where it says **proposed** or **open**, make a sensible call, note it in the PR, and move on.
@@ -304,20 +306,26 @@ Each step ends with tests passing and the screens matching the canvas in light a
 
 ## 14. Codebase status
 
-Built and tested (90 tests): `Money`, jewelry units, lakh and Bangla formatting, the encrypted drift database (SQLCipher, key in the platform keystore), accounts, categories and transactions with repositories, `AddTransaction`, safe-to-spend, net worth, quick-add and notepad parsers, version-manifest decisions, the design tokens and theme (light, dark, pure black, accent), shared widgets, the four-tab shell, and simple Today, Money, Assets screens and a plain add form.
+Built and tested (143 tests, `flutter analyze` and `dart run tool/check_architecture.dart` passing):
+
+- **Core & data**: `Money`, jewelry units, lakh and Bangla formatting, encrypted drift database (SQLCipher, key in platform keystore), accounts, categories and transactions with repositories, `AddTransaction`, safe-to-spend, net worth, quick-add and notepad parsers, version-manifest decisions, and `FileSettingsStore` JSON persistence.
+- **Design & shell**: v2 light/dark tokens, tabular numerals, gradients, 3-tab capsule nav (**Plan**, **Home** in the middle, **Money** with **Money | Assets** segmented switch), inline nav labels by default plus a **Show nav label on selected** toggle (`navLabelSelectedOnly`).
+- **Home (`TodayScreen`)**: date range picker, notifications bell badge, top `MenuSheet` (dark mode, iOS style, hide amounts, show nav label on selected, language switch), Safe-to-spend hero card, Income/Expense flow cards, scrollable expandable **Upcoming** / **Overdue** bars with pay dialog, and ledger grouped by day.
+- **Add flow**: fan-arc `AddMenu`, keypad + calculator `EntrySheet`, `AddTransactionScreen` details + category picker modal.
+- **Money & Assets**: horizontal wallet gradient cards, interactive stacked bank/credit card deck, Assets net worth hero, Wealth carousel, and Savings & loans rows.
+- **Plan**: 10-day two-tone day strip, filter chips, tap-to-pay checklist items (`PlanItemsNotifier`, in-memory sample items), and Budgets summary row.
 
 Stubbed on purpose, next in line:
 
 | Piece | Where | Note |
 |---|---|---|
-| Plan screen | `features/plan/presentation` | Placeholder; design is the Plan artboard |
-| Arc add menu, keypad sheet, details sheet | `app/shell.dart` pushes `/add` | Replace the plain form |
-| Planned payments, budgets, goals | none yet | Domain first |
-| Gold and loans in net worth | `assets_screen.dart` (TODOs) | Zero until built |
-| Settings persistence | `settings_providers.dart` | In memory only |
-| Customize screen, menu sheet, hide-amounts | none yet | Settings fields exist |
-| Import adapters, backup writer | `import_export/domain` | Interfaces and manifest only |
-| Update check (fetch and UI) | `update/domain` | Decision logic done |
+| Transaction details (view/edit/delete) | none yet | Tapping a ledger row |
+| Account detail, Money Classic toggle, Loans ledger | `assets_screen.dart` (TODOs) | Gold & loans are zero in net worth until built |
+| Planned payments, budgets, goals (DB + sub-screens) | `plan_providers.dart` | UI uses in-memory sample items; Drift tables, `Budgets`, `Schedule`, `DuePopup` next |
+| Speed entry UI (Quick-add bar, Notepad, Buying list) | `speed_entry/domain` | Parsers done; UI not wired |
+| Jewelry CRUD & photos | `jewelry/domain` | Entity done; DB table, screens & valuation next |
+| Insights & health score | none yet | Domain + `Health` screen |
+| Full Settings & Customize screens, app lock | `menu_sheet.dart` | Quick toggles in menu sheet; dedicated screens & PIN/biometric next |
+| Import adapters, backup writer, Update UI | `import_export/domain`, `update/domain` | Interfaces & decision logic done |
 | SMS inbox | none yet | See section 9 |
-| Fonts | `pubspec.yaml` | Add Inter and Noto Sans Bengali files |
-| Category icons | `design/category_palette.dart` | Material icons stand in for the design's set |
+| Golden tests & full Bangla pass | `test/` | Unit & widget tests pass; golden snapshots pending |

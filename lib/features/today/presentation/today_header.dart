@@ -6,6 +6,7 @@ import 'package:pocket_flow/core/formatting.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/circle_icon_button.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/today/domain/date_range.dart';
@@ -46,7 +47,7 @@ String rangeLabel({
   return bangla ? toBanglaDigits(text) : text;
 }
 
-/// Date pill, notifications bell and the menu arrow.
+/// Date pill, notifications bell (with unread badge) and the menu arrow.
 class TodayHeader extends ConsumerWidget {
   const TodayHeader({super.key});
 
@@ -122,54 +123,21 @@ class TodayHeader extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: AppSpace.s8),
-        _RoundButton(
+        CircleIconButton(
           icon: AppIcon.bell,
           label: l10n.notificationsLabel,
+          showDot: true,
           onTap: () =>
               ScaffoldMessenger.of(context)
                   .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
         ),
         const SizedBox(width: AppSpace.s8),
-        _RoundButton(
+        CircleIconButton(
           icon: AppIcon.chevronDown,
           label: l10n.openMenu,
           onTap: () => showMenuSheet(context),
         ),
       ],
-    );
-  }
-}
-
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final AppIcon icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: Pressable(
-        circle: true,
-        onTap: onTap,
-        child: Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(color: c.card, shape: BoxShape.circle),
-          child: Center(
-            child: AppIconView(icon, size: AppIconSize.control, color: c.text),
-          ),
-        ),
-      ),
     );
   }
 }

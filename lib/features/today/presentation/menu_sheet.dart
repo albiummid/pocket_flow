@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/gradients.dart';
@@ -32,21 +33,80 @@ class _MenuContent extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final base = ref.watch(baseCurrencyProvider);
     final isDark = c.brightness == Brightness.dark;
-    void soon() {
-      Navigator.of(context).pop();
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
-    }
 
     final tiles = [
-      (MenuTile.budgets, AppIcon.budgets, l10n.menuBudgets),
-      (MenuTile.loans, AppIcon.loans, l10n.menuLoans),
-      (MenuTile.jewelry, AppIcon.gem, l10n.menuJewelry),
-      (MenuTile.insights, AppIcon.pie, l10n.menuInsights),
-      (MenuTile.categories, AppIcon.tag, l10n.menuCategories),
-      (MenuTile.planned, AppIcon.plannedCal, l10n.menuPlanned),
-      (MenuTile.import, AppIcon.arrowDown, l10n.menuImport),
-      (MenuTile.zakat, AppIcon.moon, l10n.menuZakat),
+      (
+        MenuTile.budgets,
+        AppIcon.budgets,
+        l10n.menuBudgets,
+        () {
+          Navigator.of(context).pop();
+          context.push('/budgets');
+        },
+      ),
+      (
+        MenuTile.loans,
+        AppIcon.loans,
+        l10n.menuLoans,
+        () {
+          Navigator.of(context).pop();
+          context.push('/loans');
+        },
+      ),
+      (
+        MenuTile.jewelry,
+        AppIcon.gem,
+        l10n.menuJewelry,
+        () {
+          Navigator.of(context).pop();
+          context.push('/jewelry');
+        },
+      ),
+      (
+        MenuTile.insights,
+        AppIcon.pie,
+        l10n.menuInsights,
+        () {
+          Navigator.of(context).pop();
+          context.push('/insights');
+        },
+      ),
+      (
+        MenuTile.categories,
+        AppIcon.tag,
+        l10n.menuCategories,
+        () {
+          Navigator.of(context).pop();
+          context.push('/categories');
+        },
+      ),
+      (
+        MenuTile.planned,
+        AppIcon.plannedCal,
+        l10n.menuPlanned,
+        () {
+          Navigator.of(context).pop();
+          context.push('/planned');
+        },
+      ),
+      (
+        MenuTile.import,
+        AppIcon.arrowDown,
+        l10n.menuImport,
+        () {
+          Navigator.of(context).pop();
+          context.push('/import');
+        },
+      ),
+      (
+        MenuTile.zakat,
+        AppIcon.moon,
+        l10n.menuZakat,
+        () {
+          Navigator.of(context).pop();
+          context.push('/zakat');
+        },
+      ),
     ];
 
     return Padding(
@@ -94,7 +154,7 @@ class _MenuContent extends ConsumerWidget {
           Wrap(
             runSpacing: 12,
             children: [
-              for (final (tile, icon, label) in tiles)
+              for (final (tile, icon, label, onTap) in tiles)
                 LayoutBuilder(
                   builder: (context, _) => SizedBox(
                     width: (MediaQuery.sizeOf(context).width - 40) / 4,
@@ -102,7 +162,7 @@ class _MenuContent extends ConsumerWidget {
                       style: AppGradients.menuTile(tile),
                       icon: icon,
                       label: label,
-                      onTap: soon,
+                      onTap: onTap,
                     ),
                   ),
                 ),
@@ -148,6 +208,26 @@ class _MenuContent extends ConsumerWidget {
                       .read(settingsProvider.notifier)
                       .update((s) => s.copyWith(hideAmounts: v)),
                 ),
+                _SwitchRow(
+                  label: l10n.menuNavLabelSelectedOnly,
+                  value: settings.navLabelSelectedOnly,
+                  onChanged: (v) => ref
+                      .read(settingsProvider.notifier)
+                      .update((s) => s.copyWith(navLabelSelectedOnly: v)),
+                ),
+                _SwitchRow(
+                  label: l10n.menuClassicMoneyView,
+                  value: settings.moneyTabStyle == MoneyTabStyle.classic,
+                  onChanged: (v) => ref
+                      .read(settingsProvider.notifier)
+                      .update(
+                        (s) => s.copyWith(
+                          moneyTabStyle: v
+                              ? MoneyTabStyle.classic
+                              : MoneyTabStyle.modern,
+                        ),
+                      ),
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Row(
@@ -182,7 +262,10 @@ class _MenuContent extends ConsumerWidget {
                           excludeSemantics: true,
                           child: Pressable(
                             radius: 14,
-                            onTap: soon,
+                            onTap: () {
+                              Navigator.of(context).pop();
+                              context.push('/settings');
+                            },
                             child: Container(
                               height: 44,
                               alignment: Alignment.center,

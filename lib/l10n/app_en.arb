@@ -167,6 +167,7 @@
   "menuZakat": "Zakat",
   "menuDarkMode": "Dark mode",
   "menuHideAmounts": "Hide amounts",
+  "menuNavLabelSelectedOnly": "Show nav label on selected",
   "menuCurrency": "Currency",
   "menuLanguage": "Language",
   "menuAllSettings": "All settings",
@@ -183,5 +184,763 @@
   "amountsShownHint": "Amounts shown. Tap the card to hide them",
   "amountsHiddenHint": "Amounts hidden. Tap the card to show them",
   "yesterday": "Yesterday",
-  "menuCupertinoStyle": "iOS style"
+  "menuCupertinoStyle": "iOS style",
+  "tabToday": "Today",
+  "mobileWalletsAndCash": "Mobile wallets and cash",
+  "banksAndCards": "Banks and cards",
+  "tapACard": "Tap a card",
+  "inWallet": "In wallet",
+  "personal": "Personal",
+  "addBalance": "Add balance",
+  "netWorth": "Net worth",
+  "netWorthSubtitle": "Cash and accounts, minus card dues, plus wealth",
+  "moneyLinkSubtitle": "Wallets, cash, banks and cards",
+  "addAsset": "Add asset",
+  "wealth": "Wealth",
+  "goldRateLabel": "Gold rate 10 AM",
+  "addType": "Add type",
+  "savingsAndLoans": "Savings and loans",
+  "planNewList": "New list",
+  "planAll": "All",
+  "planSearch": "Search",
+  "planMonthView": "Month view",
+  "planHelp": "Help",
+  "planFilter": "Filter",
+  "planHints": "Hints",
+  "planClear": "Clear",
+  "planTagOverdue": "Overdue",
+  "planTagBill": "Bill",
+  "planTagList": "List",
+  "planTagGoal": "Goal",
+  "planBudgetsPrefix": "Budgets: {onTrack} on track, ",
+  "@planBudgetsPrefix": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      }
+    }
+  },
+  "planBudgetsOver": "{over} over",
+  "@planBudgetsOver": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingCount": "{count} upcoming",
+  "@upcomingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueCount": "{count} overdue",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inExpenses": "{amount} in expenses",
+  "@inExpenses": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAction": "Pay",
+  "paidRecordIt": "Paid, record it",
+  "remindMeLater": "Not now? Remind me",
+  "skipThisMonth": "Skip this month",
+  "payFrom": "Pay from",
+  "goldLabel": "Gold",
+  "diamondLabel": "Diamond",
+  "bronzeLabel": "Bronze",
+  "loansLabel": "Loans",
+  "dpsSavingsLabel": "DPS savings",
+  "itemCountLabel": "{count} items",
+  "@itemCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worthLabel": "Worth {amount}",
+  "@worthLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dueNowLabel": "Due now",
+  "backAction": "Back",
+  "deleteAction": "Delete",
+  "cancelAction": "Cancel",
+  "confirmDeleteTitle": "Delete transaction?",
+  "confirmDeleteBody": "This removes the transaction and updates your account balance.",
+  "transactionNotFound": "Transaction not found.",
+  "correctBalance": "Correct balance",
+  "newBalanceLabel": "Actual balance",
+  "archiveAccount": "Archive account",
+  "unarchiveAccount": "Unarchive account",
+  "incomeThisMonth": "Income this month",
+  "spentThisMonth": "Spent this month",
+  "transactionsHeading": "Transactions",
+  "transferIn": "Transfer in",
+  "transferOut": "Transfer out",
+  "fromAccountTitle": "From {name}",
+  "@fromAccountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toAccountTitle": "To {name}",
+  "@toAccountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archivedBadge": "Archived",
+  "accountNotFound": "Account not found.",
+  "menuClassicMoneyView": "Classic Money view",
+  "classicAvailable": "Available",
+  "classicAvailableSubtitle": "Bank, wallets and cash",
+  "classicCardOwed": "Card owed",
+  "classicAccounts": "Accounts",
+  "classicSavings": "Savings",
+  "classicNoDue": "No dues",
+  "classicOwedLabel": "Owed",
+  "newLoan": "New loan",
+  "peopleOweYou": "People owe you",
+  "youOwe": "You owe",
+  "peopleCount": "{count, plural, =1{1 person} other{{count} people}}",
+  "@peopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "loanDirectionLent": "I lent",
+  "loanDirectionBorrowed": "I borrowed",
+  "loanOwesYou": "owes you",
+  "loanYouOwe": "you owe",
+  "loanYouBorrowed": "You borrowed",
+  "loanOverdueDays": "Overdue {days} days",
+  "@loanOverdueDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "loanDueDate": "Due {date}",
+  "@loanDueDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "loanNoDueDate": "No due date",
+  "loanSettled": "Settled",
+  "loanPaidBackProgress": "{paid} of {total} paid back",
+  "@loanPaidBackProgress": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "loanRepaidProgress": "{paid} of {total} repaid",
+  "@loanRepaidProgress": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "loanNothingPaid": "Nothing paid back yet",
+  "loanRecordPayment": "Record payment",
+  "loanPayBack": "Pay back",
+  "loanPersonName": "Person name",
+  "loanDueDateOptional": "Due date (optional)",
+  "loanNoteOptional": "Note (optional)",
+  "loanPaymentAmount": "Payment amount",
+  "noLoansYet": "No loans recorded yet.",
+  "loansSubtitleEmpty": "Tap to track lent & borrowed",
+  "loansSubtitleSummary": "{lent} lent, {borrowed} borrowed",
+  "@loansSubtitleSummary": {
+    "placeholders": {
+      "lent": {
+        "type": "int"
+      },
+      "borrowed": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteLoanTitle": "Delete loan?",
+  "deleteLoanBody": "This removes the loan record.",
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverBy": "Over by {amount}",
+  "@budgetOverBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOf": "{spent} of {limit}",
+  "@budgetOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOfShort": "of {limit}",
+  "@budgetOfShort": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPace": "{days, plural, =1{1 day left.} other{{days} days left.}} {amount} a day keeps you on plan.",
+  "@budgetPace": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOverPace": "{days, plural, =1{1 day left.} other{{days} days left.}} Over budget by {amount}.",
+  "@budgetOverPace": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetAddAction": "Add budget",
+  "budgetEditAction": "Edit budget",
+  "budgetMonthlyLimit": "Monthly limit",
+  "budgetNoBudgetsYet": "No category budgets yet. Add one to track monthly limits.",
+  "goalsAndReserved": "Goals and reserved money",
+  "newGoal": "New goal",
+  "goalProgressAria": "{percent}% of goal saved",
+  "@goalProgressAria": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "goalNameLabel": "Goal name",
+  "goalTargetLabel": "Target amount",
+  "goalSavedLabel": "Saved so far",
+  "goalAddContribution": "Add to goal",
+  "goalContributionAmount": "Contribution amount",
+  "goalColorLabel": "Card colour",
+  "noGoalsYet": "No goals yet. Tap + to reserve money.",
+  "errorChooseCategory": "Choose a category.",
+  "plannedPaymentsTitle": "Planned payments",
+  "plannedOverdue": "Overdue",
+  "plannedRestOfMonth": "Rest of {month}",
+  "@plannedRestOfMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedEveryMonth": "Every month",
+  "plannedComingUp": "Coming up",
+  "plannedDoneThisMonth": "Done this month",
+  "plannedTodayShort": "TODAY",
+  "plannedDaysLate": "{days, plural, =1{1 day late} other{{days} days late}}",
+  "@plannedDaysLate": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "plannedAsksToConfirm": "asks to confirm",
+  "plannedRecordsItself": "records itself",
+  "plannedPaidStamp": "PAID",
+  "plannedPaidLabel": "Paid",
+  "plannedPaidFrom": "Paid from {account}",
+  "@plannedPaidFrom": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedPlanAPayment": "+ Plan a payment",
+  "plannedNoPayments": "No planned payments yet.",
+  "scheduleTitle": "Schedule a payment",
+  "scheduleDateLabel": "Date",
+  "scheduleTimeLabel": "Time",
+  "scheduleRepeatLabel": "Repeat",
+  "repeatOnce": "Once",
+  "repeatDaily": "Daily",
+  "repeatWeekly": "Weekly",
+  "repeatMonthly": "Monthly",
+  "scheduleNextThree": "Next three: {dates}",
+  "@scheduleNextThree": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleRemindMe": "Remind me",
+  "remindAtDueTime": "At due time",
+  "remindOneDayBefore": "1 day before",
+  "remindOneHourBefore": "1 hour before",
+  "scheduleWhenDue": "When it's due",
+  "scheduleAskConfirm": "Ask me to confirm",
+  "scheduleAskConfirmSub": "A popup lets you pay, change the amount or reschedule.",
+  "scheduleAutoRecord": "Record it automatically",
+  "scheduleAutoRecordSub": "Good for fixed amounts like rent. You can still undo.",
+  "scheduleSubmit": "Schedule payment",
+  "scheduleSubmitMonthly": "Schedule monthly payment",
+  "errorMissingPaymentTitle": "Enter a title for this payment.",
+  "duePopupDialogLabel": "Payment due",
+  "dueNowWithTime": "Due now, {time}",
+  "@dueNowWithTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dueLess": "Less",
+  "dueMore": "More",
+  "dueAmountTapHint": "Amount, tap to change",
+  "dueInOneHour": "In 1 hour",
+  "dueTonightTen": "Tonight 10",
+  "dueTomorrow": "Tomorrow",
+  "duePickDate": "Pick…",
+  "quickAddTrigger": "Quick add (e.g. bazar 1240 bkash)",
+  "quickAddHint": "bazar 1240 bkash",
+  "quickAddLabel": "Quick add",
+  "quickAddWillSaveAs": "Will be saved as",
+  "quickAddFor": "For",
+  "quickAddFrom": "From",
+  "quickAddWhen": "When",
+  "quickAddNow": "Now",
+  "quickAddTapHint": "Tap any part to change it. Press Enter to save.",
+  "quickAddExamplesHeader": "You can also write",
+  "quickAddBanglaWorks": "Bangla works",
+  "quickAddOpenFullEntry": "Open full entry with keypad",
+  "notepadTitle": "Notepad",
+  "notepadTabNote": "Note",
+  "notepadTabBuyingList": "Buying list",
+  "notepadDefaultTitle": "Bazar",
+  "notepadTitleLabel": "Note title",
+  "notepadItemsLabel": "Items, one per line: name, then price",
+  "notepadNoPrice": "no price",
+  "notepadHint": "One item per line, price at the end. \"12 x 13\" multiplies. বাংলা সংখ্যাও চলবে।",
+  "notepadItemTotalCount": "{count, plural, =1{1 item total} other{{count} items total}}",
+  "@notepadItemTotalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notepadSaveAsExpense": "Save as expense",
+  "noteSaveTitle": "Save as expense",
+  "noteSavePaidFrom": "Paid from",
+  "noteSaveDescription": "Description, from your note",
+  "noteSaveConfirm": "Save {amount} from {account}",
+  "@noteSaveConfirm": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "buyingListTitle": "Monthly bazar",
+  "buyingListSubtitle": "Shopping checklist",
+  "buyingListProgress": "{done} of {total} bought",
+  "@buyingListProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "buyingListAddItem": "+ Add item",
+  "buyingListAddItemTitle": "Add item",
+  "buyingListItemName": "Item name",
+  "buyingListUnitPrice": "Unit price",
+  "buyingListUnit": "Unit (optional)",
+  "buyingListQty": "Quantity",
+  "buyingListInCart": "In cart",
+  "buyingListPlanned": "Planned {amount}",
+  "@buyingListPlanned": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "buyingListDoneSaving": "Done shopping, save {amount}",
+  "@buyingListDoneSaving": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "buyingListUntickedHint": "Unticked items move to your next list",
+  "buyingListErrorName": "Enter an item name.",
+  "buyingListDecreaseQty": "Decrease quantity",
+  "buyingListIncreaseQty": "Increase quantity",
+  "buyingListEmpty": "No items in your buying list yet.",
+  "jewelryTitle": "Jewelry",
+  "jewelryAdd": "Add jewelry",
+  "jewelryEdit": "Edit",
+  "jewelryTotalGold": "Total gold",
+  "jewelryAcrossItems": "{grams} g across {count, plural, =1{1 item} other{{count} items}}",
+  "@jewelryAcrossItems": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jewelryMarketValue": "Market value",
+  "jewelryIfSoldToday": "If sold today",
+  "jewelryUnitVori": "Vori",
+  "jewelryUnitGram": "g",
+  "jewelryUnitTola": "Tola",
+  "jewelryVoriLabel": "Vori",
+  "jewelryAnaLabel": "Ana",
+  "jewelryRatiLabel": "Rati",
+  "jewelryWeightGrams": "Grams",
+  "jewelryGoldRate": "Gold rate",
+  "jewelryRatePerGram": "24K rate per gram",
+  "jewelryRatePerVori": "{amount} / vori",
+  "@jewelryRatePerVori": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "jewelryUpdateRates": "Update rates",
+  "jewelryMetalGold": "Gold",
+  "jewelryMetalSilver": "Silver",
+  "jewelryMetalOther": "Other",
+  "jewelryPurityLabel": "Purity",
+  "jewelryNameLabel": "Item name",
+  "jewelryStoneWeight": "Stone weight (g)",
+  "jewelryLocationLabel": "Kept at (optional)",
+  "jewelryPurchasePrice": "Price paid (optional)",
+  "jewelryMakingCharge": "Making charge (optional)",
+  "jewelryNotesLabel": "Notes (optional)",
+  "jewelryWorthToday": "Worth today",
+  "jewelryPricePaid": "Price paid",
+  "jewelryMakingChargeRow": "Making charge",
+  "jewelryLocationRow": "Location",
+  "jewelryDeleteTitle": "Delete jewelry?",
+  "jewelryDeleteBody": "This removes the item from your holdings.",
+  "jewelryUnitConverter": "Unit converter",
+  "jewelryEmpty": "No jewelry recorded yet. Tap + to add gold or silver.",
+  "jewelryErrorName": "Enter a name for the jewelry.",
+  "jewelryErrorWeight": "Enter a valid weight greater than zero.",
+  "jewelryBelongsTo": "Belongs to {owner}",
+  "@jewelryBelongsTo": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "jewelryPlusGold": "plus {weight} of gold",
+  "@jewelryPlusGold": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "jewelryWeightModeVori": "Vori / Ana / Rati",
+  "jewelryWeightModeGram": "Grams",
+  "jewelrySilverLabel": "Silver",
+  "ownerHousehold": "Household",
+  "ownerSelf": "Self",
+  "ownerWife": "Wife",
+  "ownerMother": "Mother",
+  "jewelryNoteRow": "Notes",
+  "backupTitle": "Backup and data",
+  "backupLastLabel": "Last backup",
+  "backupNever": "No backup created yet",
+  "backupLocalEncrypted": "Local JSON backup ready",
+  "backupNow": "Back up now",
+  "backupRestore": "Restore",
+  "backupAutoLabel": "Automatic backup",
+  "backupAutoSub": "Save a local copy on this device",
+  "backupEncryptLabel": "Encrypt with a password",
+  "backupEncryptSub": "Needed to restore on a new phone",
+  "backupFrequencyLabel": "How often",
+  "backupDaily": "Daily",
+  "backupWeekly": "Weekly",
+  "backupFilesHeader": "Files",
+  "backupSaveFile": "Save backup file",
+  "backupSaveFileSub": "One file with all ledgers, loans, plans & jewelry",
+  "backupRestoreFile": "Restore from file",
+  "backupRestoreFileSub": "From this app or a copy you saved",
+  "backupImportOther": "Import from another app",
+  "backupImportOtherSub": "Monefy, Ivy Wallet, any CSV",
+  "backupExportCsv": "Export CSV",
+  "backupExportCsvSub": "Transactions table for Excel or sheets",
+  "backupPasswordHint": "Backup password (optional)",
+  "backupPasteJsonHint": "Paste backup JSON here",
+  "backupRestoredCount": "Restored {count} transactions",
+  "@backupRestoredCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCreatedDone": "Backup ready ({count} chars)",
+  "@backupCreatedDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupErrorInvalid": "Could not read backup. Check JSON or password.",
+  "importTitle": "Import data",
+  "importStepProgress": "Step {step} of 3",
+  "@importStepProgress": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "importHeading": "Where is your data coming from?",
+  "importSubtitle": "Pick the app you used before. Columns and categories are matched for you.",
+  "importUndoPromise": "Nothing you have now is changed, and you can undo the whole import later.",
+  "importContinueWith": "Continue with {app}",
+  "@importContinueWith": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "importPasteCsvLabel": "Paste CSV contents",
+  "importPreviewButton": "Preview import",
+  "importPreviewTitle": "Preview import",
+  "importFoundRows": "{count} rows ready, {dups} duplicates",
+  "@importFoundRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dups": {
+        "type": "int"
+      }
+    }
+  },
+  "importDuplicateBadge": "Duplicate",
+  "importSkipDuplicates": "Skip duplicates",
+  "importCommitAction": "Import {count} transactions",
+  "@importCommitAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importHistoryTitle": "Recent imports",
+  "importUndoBatch": "Undo",
+  "importNoRows": "No valid rows found in CSV.",
+  "updateWhatsNew": "What's new",
+  "updateOptionalTitle": "Update available",
+  "updateBlockedTitle": "This version is blocked",
+  "updateSafeNote": "Your transactions, accounts and jewelry records stay on this phone and carry over.",
+  "updateInstallAction": "Update now",
+  "updateLaterAction": "Later",
+  "insightsTitle": "Insights",
+  "insightsHealthScore": "Health score",
+  "insightsHealthSummary": "Savings rate, budget discipline, and emergency reserves this month.",
+  "insightsSpendingByDay": "Spending by day",
+  "insightsDarkerMore": "Darker means more",
+  "insightsWhereItWent": "Where it went",
+  "insightsNoSpend": "No expenses recorded this month yet.",
+  "categoriesTitle": "Categories",
+  "categoriesExpenseTab": "Expense, {count}",
+  "@categoriesExpenseTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesIncomeTab": "Income, {count}",
+  "@categoriesIncomeTab": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "categoriesSpentBudget": "Spent / budget",
+  "categoriesNoBudget": "No budget",
+  "categoriesNewButton": "+ New category",
+  "categoriesNewTitle": "New category",
+  "categoriesNameEn": "English name",
+  "categoriesNameBn": "Bangla name",
+  "categoriesErrorName": "Enter a category name.",
+  "zakatTitle": "Zakat",
+  "zakatEstimatedDue": "Estimated Zakat (2.5%)",
+  "zakatAboveNisab": "Above nisab",
+  "zakatBelowNisab": "Below nisab",
+  "zakatGoldNisab": "Gold (7.5 tola)",
+  "zakatSilverNisab": "Silver (52.5 tola)",
+  "zakatCashAndBank": "Cash & bank",
+  "zakatGoldAndSilver": "Gold & silver",
+  "zakatLoansReceivable": "Loans owed to you",
+  "zakatLessDebts": "Less short-term debts",
+  "zakatNetWealth": "Net zakatable wealth",
+  "zakatNisabThreshold": "Nisab threshold",
+  "zakatPayAction": "Record Zakat payment",
+  "smsInboxTitle": "From your SMS",
+  "smsPasteAction": "Paste SMS",
+  "smsPasteHint": "Paste a bKash, Nagad, or bank SMS alert",
+  "smsSenderLabel": "Sender (optional)",
+  "smsSwipeHint": "Swipe right to save, left to ignore",
+  "smsIgnoreAction": "Ignore",
+  "smsEditAction": "Edit",
+  "smsEmptyTitle": "No pending SMS messages",
+  "smsEmptyBody": "Paste a bank or wallet SMS anytime. Everything is parsed on-device.",
+  "smsSavedAsHeader": "Saved as",
+  "smsPaidTo": "Paid to",
+  "smsReceivedFrom": "From",
+  "smsParseError": "Could not find an amount in that SMS.",
+  "smsOfTotal": "{index} of {total}",
+  "@smsOfTotal": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCustomize": "Customize",
+  "settingsCustomizeSub": "Theme, colors, icons",
+  "settingsBackupSub": "JSON backup & CSV export",
+  "settingsGroupLanguageMoney": "Language and money",
+  "settingsBanglaNumerals": "Bangla numerals",
+  "settingsBanglaNumeralsSub": "Show ১,২৩৪ instead of 1,234",
+  "settingsMainCurrency": "Main currency",
+  "settingsGroupPrivacy": "Privacy",
+  "settingsHideOnOpen": "Hide amounts on open",
+  "settingsHideOnOpenSub": "Tap a card to reveal only its amounts",
+  "settingsGroupAutomation": "Automation",
+  "settingsSmsInbox": "SMS inbox",
+  "settingsSmsInboxSub": "Parse bKash, Nagad and bank alerts on-device",
+  "settingsGroupOrganize": "Organize",
+  "settingsCategoriesSub": "{expense} expense, {income} income",
+  "@settingsCategoriesSub": {
+    "placeholders": {
+      "expense": {
+        "type": "int"
+      },
+      "income": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsGroupData": "Your data",
+  "customizeTitle": "Customize",
+  "customizeTheme": "Theme",
+  "customizeThemeAuto": "Auto",
+  "customizeThemeLight": "Light",
+  "customizeThemeDark": "Dark",
+  "customizePureBlack": "Pure black in dark mode",
+  "customizePureBlackSub": "Saves battery on AMOLED screens",
+  "customizeIconStyle": "Category icon style",
+  "customizeClassic": "Classic",
+  "customizeSimple": "Simple",
+  "customizeAccentColor": "Accent color",
+  "customizeMoreColors": "More colors",
+  "customizeLedgerLines": "Ledger lines",
+  "customizeLedgerLinesSub": "Ruled paper behind lists",
+  "customizeShowPaisa": "Show paisa",
+  "customizeShowPaisaSub": "Amounts like ৳ 1,240.00",
+  "customizeNumberStyle": "Number style",
+  "customizeMoneyTabStyle": "Money tab style",
+  "customizeMoneyTabSub": "How accounts, gold and loans are shown",
+  "customizeClassicSub": "One ledger list",
+  "customizeModern": "Modern",
+  "customizeModernSub": "Boxes and cards",
+  "customizeModernLayout": "Modern layout",
+  "customizeLayoutBento": "Bento",
+  "customizeLayoutStack": "Stack",
+  "customizeLayoutMixed": "Mixed"
 }
