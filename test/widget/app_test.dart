@@ -259,22 +259,23 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(await platform(), TargetPlatform.iOS);
-    expect(find.byType(BackdropFilter), findsOneWidget); // frosted nav
+    // Two frosted pieces: the nav capsule and the + button.
+    expect(find.byType(BackdropFilter), findsNWidgets(2));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('bottom tabs run Plan, Today, Money with Today in the middle', (
+  testWidgets('bottom tabs run Plan, Home, Money with Home in the middle', (
     tester,
   ) async {
     await phone(tester);
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
     final plan = tester.getCenter(find.bySemanticsLabel('Plan')).dx;
-    final today = tester.getCenter(find.bySemanticsLabel('Today')).dx;
+    final home = tester.getCenter(find.bySemanticsLabel('Home')).dx;
     final money = tester.getCenter(find.bySemanticsLabel('Money')).dx;
-    expect(plan, lessThan(today));
-    expect(today, lessThan(money));
-    // It still opens on Today.
+    expect(plan, lessThan(home));
+    expect(home, lessThan(money));
+    // It still opens on Home.
     expect(find.text('Safe to spend today'), findsOneWidget);
   });
 

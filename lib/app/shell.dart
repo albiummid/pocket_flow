@@ -16,9 +16,9 @@ class AppShell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
     final items = [
-      // Today sits in the middle, the most-used tab under the thumb.
+      // Home sits in the middle, the most-used tab under the thumb.
       CapsuleNavItem(label: l10n.tabPlan, icon: AppIcon.tabPlan),
-      CapsuleNavItem(label: l10n.tabToday, icon: AppIcon.tabToday),
+      CapsuleNavItem(label: l10n.tabHome, icon: AppIcon.tabHome),
       CapsuleNavItem(label: l10n.tabMoney, icon: AppIcon.bank),
     ];
     return Scaffold(

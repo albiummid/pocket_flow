@@ -33,7 +33,7 @@ References (design only, never copy code): Ivy Wallet (GPL-3.0, archived), Morny
 - **Riverpod** for state, not GetX (GetX maintenance and forks are uncertain). The domain and data layers must not import any state library, so switching later stays cheap.
 - **Offline-first.** Local database is the source of truth. No backend in v1 except a static version-manifest JSON.
 - **Money is stored as integer minor units** (paisa). **Jewelry weight is stored as integer milligrams.** Never use `double` for either.
-- **Three bottom tabs:** Today, Plan, Money, plus a separate round **+** button. Assets is a segment inside Money (Money | Assets), merged 2026-11-27.
+- **Three bottom tabs:** Plan, Home (was Today), Money, plus a separate round **+** button. Assets is a segment inside Money (Money | Assets), merged 2026-11-27.
 - The **+ menu** offers only Expense, Income and Transfer.
 - **Accent is crimson** (`#C9385A`) in both light and dark. Indigo remains selectable in Customize.
 - **Safe-to-spend** and **hide-amounts** are first-class features (see section 7).
@@ -158,7 +158,7 @@ Design sample figures (for seeding and screenshots only): net worth ৳ 3,74,450
 
 ## 7. Screens and behavior
 
-Navigation: bottom capsule with **Today / Plan / Money** (active tab shows icon and label, others icon only; a pill slides between tabs), a separate round **+** to its right. Money opens on a **Money | Assets** segmented switch.
+Navigation: bottom capsule with **Plan / Home / Money** (active tab shows icon and full title, others icon only; a pill slides between tabs; Home is in the middle), a separate round **+** to its right. Money opens on a **Money | Assets** segmented switch.
 
 **Today**
 - Header: date-range pill (tap to filter by day or range), bell (unread dot), arrow-down that opens the **menu sheet**.

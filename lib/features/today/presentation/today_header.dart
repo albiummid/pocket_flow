@@ -114,7 +114,6 @@ class TodayHeader extends ConsumerWidget {
                       AppIcon.chevronDown,
                       size: AppIconSize.tile,
                       color: c.text,
-                      strokeWidth: 2.2,
                     ),
                   ],
                 ),
@@ -167,12 +166,7 @@ class _RoundButton extends StatelessWidget {
           height: 48,
           decoration: BoxDecoration(color: c.card, shape: BoxShape.circle),
           child: Center(
-            child: AppIconView(
-              icon,
-              size: AppIconSize.control,
-              color: c.text,
-              strokeWidth: 2.2,
-            ),
+            child: AppIconView(icon, size: AppIconSize.control, color: c.text),
           ),
         ),
       ),

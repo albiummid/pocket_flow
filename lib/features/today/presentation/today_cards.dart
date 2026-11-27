@@ -68,7 +68,6 @@ class CardEye extends ConsumerWidget {
       visible ? AppIcon.eye : AppIcon.eyeOff,
       size: size ?? 22,
       color: color,
-      strokeWidth: 1.9,
     );
   }
 }
@@ -259,12 +258,7 @@ class FlowCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                AppIconView(
-                  icon,
-                  size: AppIconSize.tile,
-                  color: foreground,
-                  strokeWidth: 2.2,
-                ),
+                AppIconView(icon, size: AppIconSize.tile, color: foreground),
                 const SizedBox(width: 8),
                 Flexible(
                   child: Text(

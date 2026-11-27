@@ -114,7 +114,6 @@ class _AddMenuOverlay extends StatelessWidget {
                       AppIcon.close,
                       size: AppIconSize.nav,
                       color: c.text,
-                      strokeWidth: 2.4,
                     ),
                   ),
                 ),
@@ -160,12 +159,7 @@ class _ArcAction extends StatelessWidget {
               height: 60,
               decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
               child: Center(
-                child: AppIconView(
-                  icon,
-                  size: AppIconSize.nav,
-                  color: on,
-                  strokeWidth: 2.2,
-                ),
+                child: AppIconView(icon, size: AppIconSize.nav, color: on),
               ),
             ),
             const SizedBox(height: AppSpace.s8),

@@ -14,8 +14,8 @@ class CapsuleNavItem {
   final AppIcon icon;
 }
 
-/// Floating bottom capsule. The selected tab shows icon and label on a
-/// maroon pill; the others show the icon only.
+/// Floating bottom capsule. The selected tab shows icon and full title on a
+/// maroon pill that slides between tabs; the others show the icon only.
 class CapsuleNav extends StatelessWidget {
   const CapsuleNav({
     super.key,
@@ -345,6 +345,11 @@ class AddButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final icon = AppIconView(
+      AppIcon.plus,
+      size: AppIconSize.nav,
+      color: c.onPrimary,
+    );
     return Semantics(
       button: true,
       label: semanticLabel,
@@ -352,29 +357,53 @@ class AddButton extends StatelessWidget {
       child: Pressable(
         circle: true,
         onTap: onPressed,
-        child: Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            color: c.primary,
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: c.primary.withValues(alpha: 0.35),
-                blurRadius: 28,
-                offset: const Offset(0, 10),
+        child: isCupertino(context)
+            // Cupertino: the same frosted glass as the nav capsule, tinted
+            // with the accent, so the page shows through it too.
+            ? DecoratedBox(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: c.primary.withValues(alpha: 0.3),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                      blurStyle: BlurStyle.outer,
+                    ),
+                  ],
+                ),
+                child: ClipOval(
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                    child: CustomPaint(
+                      foregroundPainter: _GlassRim(c.onPrimary),
+                      child: Container(
+                        width: 64,
+                        height: 64,
+                        color: c.primary.withValues(alpha: 0.62),
+                        child: Center(child: icon),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            // Material: solid accent with a soft glow.
+            : Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  color: c.primary,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: c.primary.withValues(alpha: 0.35),
+                      blurRadius: 28,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: Center(child: icon),
               ),
-            ],
-          ),
-          child: Center(
-            child: AppIconView(
-              AppIcon.plus,
-              size: AppIconSize.nav,
-              color: c.onPrimary,
-              strokeWidth: 2.4,
-            ),
-          ),
-        ),
       ),
     );
   }

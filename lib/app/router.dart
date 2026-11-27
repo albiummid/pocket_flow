@@ -11,7 +11,7 @@ import 'package:pocket_flow/features/transactions/presentation/add_transaction_s
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/today',
+    initialLocation: '/home',
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
@@ -23,7 +23,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/today', builder: (_, _) => const TodayScreen()),
+              GoRoute(path: '/home', builder: (_, _) => const TodayScreen()),
             ],
           ),
           StatefulShellBranch(

@@ -323,7 +323,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                               AppIcon.chevronDown,
                               size: 16,
                               color: _kindOn(c),
-                              strokeWidth: 2.4,
                             ),
                           ],
                         ),
@@ -390,7 +389,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                                   AppIcon.chevronRight,
                                   size: AppIconSize.tile,
                                   color: tone?.onTone ?? c.text,
-                                  strokeWidth: 2.4,
                                 ),
                               ],
                             ),
@@ -415,7 +413,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                               AppIcon.menu,
                               size: AppIconSize.tile,
                               color: c.text,
-                              strokeWidth: 2.2,
                             ),
                             const SizedBox(width: AppSpace.s8),
                             Text(
@@ -465,7 +462,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                                 AppIcon.calendar,
                                 size: 16,
                                 color: c.text,
-                                strokeWidth: 2.2,
                               ),
                               const SizedBox(width: AppSpace.s8),
                               Text(
@@ -628,7 +624,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                               AppIcon.check,
                               size: AppIconSize.control,
                               color: c.onPrimary,
-                              strokeWidth: 2.6,
                             ),
                             const SizedBox(width: AppSpace.s8),
                             Text(
@@ -678,12 +673,7 @@ class _CircleButton extends StatelessWidget {
           height: 48,
           decoration: BoxDecoration(color: c.card, shape: BoxShape.circle),
           child: Center(
-            child: AppIconView(
-              icon,
-              size: AppIconSize.control,
-              color: c.text,
-              strokeWidth: 2.4,
-            ),
+            child: AppIconView(icon, size: AppIconSize.control, color: c.text),
           ),
         ),
       ),

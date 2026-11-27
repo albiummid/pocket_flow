@@ -293,7 +293,6 @@ class _MonthArrow extends StatelessWidget {
               icon,
               size: AppIconSize.control,
               color: onTap == null ? c.edge : c.text,
-              strokeWidth: 2.4,
             ),
           ),
         ),

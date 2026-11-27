@@ -598,7 +598,6 @@ class _ActionBar extends StatelessWidget {
                         AppIcon.check,
                         size: AppIconSize.control,
                         color: c.onPrimary,
-                        strokeWidth: 2.6,
                       ),
                       const SizedBox(width: AppSpace.s8),
                       Text(

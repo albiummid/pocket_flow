@@ -280,12 +280,7 @@ class _TxCard extends ConsumerWidget {
                     shape: BoxShape.circle,
                   ),
                   child: Center(
-                    child: AppIconView(
-                      dotIcon,
-                      size: 13,
-                      color: dotFg,
-                      strokeWidth: 2.8,
-                    ),
+                    child: AppIconView(dotIcon, size: 13, color: dotFg),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -361,7 +356,7 @@ class _CategoryChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          AppIconView(icon, size: 16, color: fg, strokeWidth: 2.2),
+          AppIconView(icon, size: 16, color: fg),
           const SizedBox(width: 6),
           Flexible(
             child: Text(

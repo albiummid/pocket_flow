@@ -104,11 +104,11 @@ abstract class AppLocalizations {
   /// **'Pocket Flow'**
   String get appName;
 
-  /// No description provided for @tabToday.
+  /// No description provided for @tabHome.
   ///
   /// In en, this message translates to:
-  /// **'Today'**
-  String get tabToday;
+  /// **'Home'**
+  String get tabHome;
 
   /// No description provided for @tabPlan.
   ///

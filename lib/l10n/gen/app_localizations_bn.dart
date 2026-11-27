@@ -13,7 +13,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appName => 'পকেট ফ্লো';
 
   @override
-  String get tabToday => 'আজ';
+  String get tabHome => 'হোম';
 
   @override
   String get tabPlan => 'পরিকল্পনা';

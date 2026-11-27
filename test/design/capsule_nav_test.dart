@@ -7,7 +7,7 @@ import 'package:pocket_flow/design/widgets/capsule_nav.dart';
 
 void main() {
   const items = [
-    CapsuleNavItem(label: 'Today', icon: AppIcon.tabToday),
+    CapsuleNavItem(label: 'Home', icon: AppIcon.tabHome),
     CapsuleNavItem(label: 'Plan', icon: AppIcon.tabPlan),
     CapsuleNavItem(label: 'Money', icon: AppIcon.bank),
     CapsuleNavItem(label: 'Assets', icon: AppIcon.gem),
@@ -60,16 +60,17 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the pill sits under the selected tab and tabs still tap', (
+  testWidgets('only the selected tab shows its title and tabs still tap', (
     tester,
   ) async {
     int? picked;
     await tester.pumpWidget(bar(1, (i) => picked = i));
     await tester.pumpAndSettle();
-    expect(tester.getSize(pill).height, 52);
-    // Every tab shows its title, not just the selected one.
-    for (final item in items) {
-      expect(find.text(item.label), findsOneWidget);
+    expect(tester.getSize(pill).height, 48);
+    // Only the selected tab shows its title; the others show the icon alone.
+    expect(find.text('Plan'), findsOneWidget);
+    for (final other in ['Home', 'Money', 'Assets']) {
+      expect(find.text(other), findsNothing);
     }
     await tester.tap(find.bySemanticsLabel('Assets'));
     expect(picked, 3);

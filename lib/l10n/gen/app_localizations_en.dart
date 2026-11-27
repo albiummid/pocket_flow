@@ -13,7 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Pocket Flow';
 
   @override
-  String get tabToday => 'Today';
+  String get tabHome => 'Home';
 
   @override
   String get tabPlan => 'Plan';
