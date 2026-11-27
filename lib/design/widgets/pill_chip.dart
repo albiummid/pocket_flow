@@ -71,3 +71,46 @@ class PillChip extends StatelessWidget {
     );
   }
 }
+
+/// A 30-high outlined icon chip inside a 47×44 tap target (Plan quick actions).
+class PillIconButton extends StatelessWidget {
+  const PillIconButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onPressed,
+        child: SizedBox(
+          width: 47,
+          height: kMinTapTarget,
+          child: Center(
+            child: Container(
+              width: 47,
+              height: 30,
+              decoration: BoxDecoration(
+                border: Border.all(color: c.edge),
+                borderRadius: BorderRadius.circular(AppRadius.chip),
+              ),
+              child: Icon(icon, size: AppIconSize.control, color: c.text),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -5,6 +5,7 @@ import 'package:pocket_flow/app/money_hub_screen.dart';
 import 'package:pocket_flow/app/shell.dart';
 import 'package:pocket_flow/features/accounts/presentation/add_account_screen.dart';
 import 'package:pocket_flow/features/plan/presentation/plan_screen.dart';
+import 'package:pocket_flow/features/today/presentation/menu_sheet.dart';
 import 'package:pocket_flow/features/today/presentation/today_screen.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 import 'package:pocket_flow/features/transactions/presentation/add_transaction_screen.dart';
@@ -18,7 +19,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/plan', builder: (_, _) => const PlanScreen()),
+              GoRoute(
+                path: '/plan',
+                builder: (context, _) =>
+                    PlanScreen(onOpenMenu: () => showMenuSheet(context)),
+              ),
             ],
           ),
           StatefulShellBranch(

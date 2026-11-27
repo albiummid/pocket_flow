@@ -1,20 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/widgets/capsule_nav.dart';
+import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/transactions/presentation/add_menu.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
-/// The frame around the four tabs: floating capsule plus the round + button.
-class AppShell extends StatelessWidget {
+/// The frame around the three tabs: floating capsule plus the round + button.
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
+    final selectedLabelOnly = ref.watch(
+      settingsProvider.select((s) => s.navLabelSelectedOnly),
+    );
     final items = [
       // Home sits in the middle, the most-used tab under the thumb.
       CapsuleNavItem(label: l10n.tabPlan, icon: AppIcon.tabPlan),
@@ -32,6 +37,7 @@ class AppShell extends StatelessWidget {
             child: CapsuleNav(
               items: items,
               currentIndex: shell.currentIndex,
+              selectedLabelOnly: selectedLabelOnly,
               onSelect: (i) =>
                   shell.goBranch(i, initialLocation: i == shell.currentIndex),
             ),

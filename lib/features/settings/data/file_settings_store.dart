@@ -45,6 +45,7 @@ Map<String, Object?> settingsToJson(AppSettings s) => {
   'theme': s.theme.name,
   'pureBlack': s.pureBlack,
   'hideAmounts': s.hideAmounts,
+  'navLabelSelectedOnly': s.navLabelSelectedOnly,
   'uiStyle': s.uiStyle.name,
   'accentArgb': s.accentArgb,
   'iconStyle': s.iconStyle.name,
@@ -65,6 +66,9 @@ AppSettings settingsFromJson(Map<String, Object?> j) {
     hideAmounts: j['hideAmounts'] is bool
         ? j['hideAmounts']! as bool
         : d.hideAmounts,
+    navLabelSelectedOnly: j['navLabelSelectedOnly'] is bool
+        ? j['navLabelSelectedOnly']! as bool
+        : d.navLabelSelectedOnly,
     uiStyle: _enum(UiStyle.values, j['uiStyle'], d.uiStyle),
     accentArgb: j['accentArgb'] is int ? j['accentArgb']! as int : null,
     iconStyle: _enum(CategoryIconStyle.values, j['iconStyle'], d.iconStyle),

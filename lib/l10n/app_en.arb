@@ -167,6 +167,7 @@
   "menuZakat": "Zakat",
   "menuDarkMode": "Dark mode",
   "menuHideAmounts": "Hide amounts",
+  "menuNavLabelSelectedOnly": "Show nav label on selected",
   "menuCurrency": "Currency",
   "menuLanguage": "Language",
   "menuAllSettings": "All settings",
@@ -183,5 +184,99 @@
   "amountsShownHint": "Amounts shown. Tap the card to hide them",
   "amountsHiddenHint": "Amounts hidden. Tap the card to show them",
   "yesterday": "Yesterday",
-  "menuCupertinoStyle": "iOS style"
+  "menuCupertinoStyle": "iOS style",
+  "tabToday": "Today",
+  "mobileWalletsAndCash": "Mobile wallets and cash",
+  "banksAndCards": "Banks and cards",
+  "tapACard": "Tap a card",
+  "inWallet": "In wallet",
+  "personal": "Personal",
+  "addBalance": "Add balance",
+  "netWorth": "Net worth",
+  "netWorthSubtitle": "Cash and accounts, minus card dues, plus wealth",
+  "moneyLinkSubtitle": "Wallets, cash, banks and cards",
+  "addAsset": "Add asset",
+  "wealth": "Wealth",
+  "goldRateLabel": "Gold rate 10 AM",
+  "addType": "Add type",
+  "savingsAndLoans": "Savings and loans",
+  "planNewList": "New list",
+  "planAll": "All",
+  "planSearch": "Search",
+  "planMonthView": "Month view",
+  "planHelp": "Help",
+  "planFilter": "Filter",
+  "planHints": "Hints",
+  "planClear": "Clear",
+  "planTagOverdue": "Overdue",
+  "planTagBill": "Bill",
+  "planTagList": "List",
+  "planTagGoal": "Goal",
+  "planBudgetsPrefix": "Budgets: {onTrack} on track, ",
+  "@planBudgetsPrefix": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      }
+    }
+  },
+  "planBudgetsOver": "{over} over",
+  "@planBudgetsOver": {
+    "placeholders": {
+      "over": {
+        "type": "int"
+      }
+    }
+  },
+  "upcomingCount": "{count} upcoming",
+  "@upcomingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueCount": "{count} overdue",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inExpenses": "{amount} in expenses",
+  "@inExpenses": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAction": "Pay",
+  "paidRecordIt": "Paid, record it",
+  "remindMeLater": "Not now? Remind me",
+  "skipThisMonth": "Skip this month",
+  "payFrom": "Pay from",
+  "goldLabel": "Gold",
+  "diamondLabel": "Diamond",
+  "bronzeLabel": "Bronze",
+  "loansLabel": "Loans",
+  "dpsSavingsLabel": "DPS savings",
+  "itemCountLabel": "{count} items",
+  "@itemCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "worthLabel": "Worth {amount}",
+  "@worthLabel": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dueNowLabel": "Due now"
 }

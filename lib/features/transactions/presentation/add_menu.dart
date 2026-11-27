@@ -81,9 +81,9 @@ class _AddMenuOverlay extends StatelessWidget {
         children: [
           for (final a in actions)
             Positioned(
-              left: cx + _arcRadius * math.cos(a.deg * math.pi / 180) - 45,
+              left: cx + _arcRadius * math.cos(a.deg * math.pi / 180) - 60,
               top: cy - _arcRadius * math.sin(a.deg * math.pi / 180) - 30,
-              width: 90,
+              width: 120,
               child: _ArcAction(
                 label: a.label,
                 icon: a.icon,

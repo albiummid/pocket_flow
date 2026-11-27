@@ -356,6 +356,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuHideAmounts => 'Hide amounts';
 
   @override
+  String get menuNavLabelSelectedOnly => 'Show nav label on selected';
+
+  @override
   String get menuCurrency => 'Currency';
 
   @override
@@ -386,4 +389,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuCupertinoStyle => 'iOS style';
+
+  @override
+  String get tabToday => 'Today';
+
+  @override
+  String get mobileWalletsAndCash => 'Mobile wallets and cash';
+
+  @override
+  String get banksAndCards => 'Banks and cards';
+
+  @override
+  String get tapACard => 'Tap a card';
+
+  @override
+  String get inWallet => 'In wallet';
+
+  @override
+  String get personal => 'Personal';
+
+  @override
+  String get addBalance => 'Add balance';
+
+  @override
+  String get netWorth => 'Net worth';
+
+  @override
+  String get netWorthSubtitle =>
+      'Cash and accounts, minus card dues, plus wealth';
+
+  @override
+  String get moneyLinkSubtitle => 'Wallets, cash, banks and cards';
+
+  @override
+  String get addAsset => 'Add asset';
+
+  @override
+  String get wealth => 'Wealth';
+
+  @override
+  String get goldRateLabel => 'Gold rate 10 AM';
+
+  @override
+  String get addType => 'Add type';
+
+  @override
+  String get savingsAndLoans => 'Savings and loans';
+
+  @override
+  String get planNewList => 'New list';
+
+  @override
+  String get planAll => 'All';
+
+  @override
+  String get planSearch => 'Search';
+
+  @override
+  String get planMonthView => 'Month view';
+
+  @override
+  String get planHelp => 'Help';
+
+  @override
+  String get planFilter => 'Filter';
+
+  @override
+  String get planHints => 'Hints';
+
+  @override
+  String get planClear => 'Clear';
+
+  @override
+  String get planTagOverdue => 'Overdue';
+
+  @override
+  String get planTagBill => 'Bill';
+
+  @override
+  String get planTagList => 'List';
+
+  @override
+  String get planTagGoal => 'Goal';
+
+  @override
+  String planBudgetsPrefix(int onTrack) {
+    return 'Budgets: $onTrack on track, ';
+  }
+
+  @override
+  String planBudgetsOver(int over) {
+    return '$over over';
+  }
+
+  @override
+  String upcomingCount(int count) {
+    return '$count upcoming';
+  }
+
+  @override
+  String overdueCount(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String inExpenses(String amount) {
+    return '$amount in expenses';
+  }
+
+  @override
+  String get payAction => 'Pay';
+
+  @override
+  String get paidRecordIt => 'Paid, record it';
+
+  @override
+  String get remindMeLater => 'Not now? Remind me';
+
+  @override
+  String get skipThisMonth => 'Skip this month';
+
+  @override
+  String get payFrom => 'Pay from';
+
+  @override
+  String get goldLabel => 'Gold';
+
+  @override
+  String get diamondLabel => 'Diamond';
+
+  @override
+  String get bronzeLabel => 'Bronze';
+
+  @override
+  String get loansLabel => 'Loans';
+
+  @override
+  String get dpsSavingsLabel => 'DPS savings';
+
+  @override
+  String itemCountLabel(int count) {
+    return '$count items';
+  }
+
+  @override
+  String worthLabel(String amount) {
+    return 'Worth $amount';
+  }
+
+  @override
+  String get dueNowLabel => 'Due now';
 }

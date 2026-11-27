@@ -14,19 +14,21 @@ class CapsuleNavItem {
   final AppIcon icon;
 }
 
-/// Floating bottom capsule. The selected tab shows icon and full title on a
-/// maroon pill that slides between tabs; the others show the icon only.
+/// Floating bottom capsule. By default all tabs show their icon and label;
+/// when [selectedLabelOnly] is true, only the selected tab shows its label.
 class CapsuleNav extends StatelessWidget {
   const CapsuleNav({
     super.key,
     required this.items,
     required this.currentIndex,
     required this.onSelect,
+    this.selectedLabelOnly = false,
   });
 
   final List<CapsuleNavItem> items;
   final int currentIndex;
   final ValueChanged<int> onSelect;
+  final bool selectedLabelOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +37,7 @@ class CapsuleNav extends StatelessWidget {
       items: items,
       currentIndex: currentIndex,
       onSelect: onSelect,
+      selectedLabelOnly: selectedLabelOnly,
     );
     const radius = AppRadius.capsule;
     final Widget bar = isCupertino(context)
@@ -98,22 +101,21 @@ class CapsuleNav extends StatelessWidget {
 const double _tabHeight = 48;
 const double _idleTabWidth = 44;
 const double _selectedPad = 12;
-const double _idlePad = 10;
-const double _iconLabelGap = 6;
-const double _minGap = 0;
+const double _iconLabelGap = 5;
 
-/// The tabs plus one accent pill that slides from the old tab to the new one
-/// while the widths of the tabs ease at the same time.
+/// The tabs plus one accent pill that slides from the old tab to the new one.
 class _SlidingTabs extends StatefulWidget {
   const _SlidingTabs({
     required this.items,
     required this.currentIndex,
     required this.onSelect,
+    required this.selectedLabelOnly,
   });
 
   final List<CapsuleNavItem> items;
   final int currentIndex;
   final ValueChanged<int> onSelect;
+  final bool selectedLabelOnly;
 
   @override
   State<_SlidingTabs> createState() => _SlidingTabsState();
@@ -143,16 +145,17 @@ class _SlidingTabsState extends State<_SlidingTabs>
     super.dispose();
   }
 
-  /// Left edge and width of every tab when [selected] is the active one.
   List<({double x, double w})> _layout(
     int selected,
     List<double> natural,
     double available,
   ) {
     final n = widget.items.length;
-    final room = available - _idleTabWidth * (n - 1) - _minGap * (n - 1);
-    // If the label does not fit whole, the pill shows the icon alone rather
-    // than a clipped "Tod...".
+    if (!widget.selectedLabelOnly || n == 0) {
+      final w = n > 0 ? available / n : 0.0;
+      return [for (var i = 0; i < n; i++) (x: i * w, w: w)];
+    }
+    final room = available - _idleTabWidth * (n - 1);
     final selectedWidth = natural[selected] <= room
         ? natural[selected]
         : _idleTabWidth;
@@ -174,11 +177,13 @@ class _SlidingTabsState extends State<_SlidingTabs>
   Widget build(BuildContext context) {
     final c = context.colors;
     final to = widget.currentIndex;
-    final labelStyle = context.type.section.copyWith(fontSize: 14);
+    final n = widget.items.length;
+    final labelStyle = context.type.section.copyWith(
+      fontSize: 13,
+      fontWeight: FontWeight.w700,
+    );
     final labelWidths = [
       for (final item in widget.items)
-        // Measured with the user's text scale, rounded up with a pixel to
-        // spare, so the real label never lands a hair too wide and gets cut.
         (TextPainter(
               text: TextSpan(text: item.label, style: labelStyle),
               maxLines: 1,
@@ -189,7 +194,7 @@ class _SlidingTabsState extends State<_SlidingTabs>
     ];
     final natural = [
       for (final w in labelWidths)
-        _selectedPad * 2 + AppIconSize.nav + _iconLabelGap + w,
+        _selectedPad * 2 + AppIconSize.control + _iconLabelGap + w,
     ];
     return SizedBox(
       height: _tabHeight,
@@ -197,12 +202,11 @@ class _SlidingTabsState extends State<_SlidingTabs>
         builder: (context, box) {
           final from = _layout(_from, natural, box.maxWidth);
           final target = _layout(to, natural, box.maxWidth);
-          // The most a label may take: what is left after the other tabs.
           final labelRoom =
               box.maxWidth -
-              (widget.items.length - 1) * (_idleTabWidth + _minGap) -
+              (n - 1) * _idleTabWidth -
               _selectedPad * 2 -
-              AppIconSize.nav -
+              AppIconSize.control -
               _iconLabelGap;
           return AnimatedBuilder(
             animation: _controller,
@@ -224,7 +228,7 @@ class _SlidingTabsState extends State<_SlidingTabs>
                       ),
                     ),
                   ),
-                  for (var i = 0; i < widget.items.length; i++)
+                  for (var i = 0; i < n; i++)
                     Positioned(
                       left: lerp(from[i].x, target[i].x),
                       width: lerp(from[i].w, target[i].w),
@@ -233,6 +237,7 @@ class _SlidingTabsState extends State<_SlidingTabs>
                       child: _Tab(
                         item: widget.items[i],
                         selected: i == to,
+                        selectedLabelOnly: widget.selectedLabelOnly,
                         // 1 when this tab is fully active, 0 when idle.
                         active: i == to
                             ? t
@@ -258,6 +263,7 @@ class _Tab extends StatelessWidget {
   const _Tab({
     required this.item,
     required this.selected,
+    required this.selectedLabelOnly,
     required this.active,
     required this.maxLabelWidth,
     required this.style,
@@ -266,6 +272,7 @@ class _Tab extends StatelessWidget {
 
   final CapsuleNavItem item;
   final bool selected;
+  final bool selectedLabelOnly;
   final double active;
   final double maxLabelWidth;
   final TextStyle style;
@@ -275,6 +282,9 @@ class _Tab extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final fg = Color.lerp(c.navIdle, c.navActiveLabel, active)!;
+    final showLabel = !selectedLabelOnly || (active > 0 && maxLabelWidth > 0);
+    final labelOpacity = selectedLabelOnly ? active : 1.0;
+    final gap = selectedLabelOnly ? _iconLabelGap * active : _iconLabelGap;
     return Semantics(
       button: true,
       selected: selected,
@@ -283,46 +293,31 @@ class _Tab extends StatelessWidget {
       child: Pressable(
         radius: _tabHeight / 2,
         onTap: onTap,
-        child: ClipRect(
-          child: OverflowBox(
-            maxWidth: double.infinity,
-            alignment: AlignmentDirectional.centerStart,
-            child: Padding(
-              // The icon keeps its place (12 px in) and drifts to 16 px as the
-              // tab opens, so it never clips while the tab widens or narrows.
-              padding: EdgeInsetsDirectional.only(
-                start:
-                    _idlePad +
-                    (_selectedPad - _idlePad) *
-                        (maxLabelWidth > 0 ? active : 0),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AppIconView(item.icon, size: AppIconSize.nav, color: fg),
-                  if (active > 0 && maxLabelWidth > 0) ...[
-                    SizedBox(width: _iconLabelGap * active),
-                    Opacity(
-                      opacity: active,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: maxLabelWidth),
-                        // Scales down a hair instead of ending in "..." if the
-                        // real text is ever wider than what was measured.
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: AlignmentDirectional.centerStart,
-                          child: Text(
-                            item.label,
-                            maxLines: 1,
-                            softWrap: false,
-                            style: style.copyWith(color: fg),
-                          ),
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AppIconView(item.icon, size: AppIconSize.control, color: fg),
+                if (showLabel) ...[
+                  SizedBox(width: gap),
+                  Flexible(
+                    child: Opacity(
+                      opacity: labelOpacity,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          item.label,
+                          maxLines: 1,
+                          softWrap: false,
+                          style: style.copyWith(color: fg),
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
           ),
         ),
@@ -347,7 +342,7 @@ class AddButton extends StatelessWidget {
     final c = context.colors;
     final icon = AppIconView(
       AppIcon.plus,
-      size: AppIconSize.nav,
+      size: 26,
       color: c.onPrimary,
     );
     return Semantics(
@@ -396,7 +391,7 @@ class AddButton extends StatelessWidget {
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: c.primary.withValues(alpha: 0.35),
+                      color: c.glow,
                       blurRadius: 28,
                       offset: const Offset(0, 10),
                     ),

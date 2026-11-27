@@ -36,7 +36,10 @@ class _MoneyHubScreenState extends State<MoneyHubScreen> {
             // Both stay alive, so each keeps its scroll position.
             child: IndexedStack(
               index: _segment,
-              children: const [MoneyScreen(), AssetsScreen()],
+              children: [
+                const MoneyScreen(),
+                AssetsScreen(onOpenMoney: () => setState(() => _segment = 0)),
+              ],
             ),
           ),
         ],

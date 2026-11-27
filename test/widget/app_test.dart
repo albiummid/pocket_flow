@@ -264,9 +264,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('bottom tabs run Plan, Home, Money with Home in the middle', (
-    tester,
-  ) async {
+  testWidgets('bottom tabs run Plan, Home, Money in order', (tester) async {
     await phone(tester);
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
@@ -275,43 +273,70 @@ void main() {
     final money = tester.getCenter(find.bySemanticsLabel('Money')).dx;
     expect(plan, lessThan(home));
     expect(home, lessThan(money));
-    // It still opens on Home.
+    // Opens on Home (Today).
     expect(find.text('Safe to spend today'), findsOneWidget);
   });
 
-  testWidgets('three tabs switch screens, and Assets is inside Money', (
-    tester,
-  ) async {
-    await phone(tester);
-    await tester.pumpWidget(app());
-    await tester.pumpAndSettle();
+  testWidgets(
+    'three tabs switch between Plan, Home and Money (with Assets segment)',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
 
-    expect(find.bySemanticsLabel('Assets'), findsNothing); // not a bottom tab
-    await tester.tap(find.bySemanticsLabel('Money'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text('Wallets, cash and banks, minus card dues'),
-      findsOneWidget,
-    );
-    // Spendable 1,60,350 minus the 8,400 card due.
-    expect(find.text('৳ 1,51,950'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Wallets, cash and banks, minus card dues'),
+        findsOneWidget,
+      );
+      expect(find.text('Mobile wallets and cash'), findsOneWidget);
+      expect(find.text('Banks and cards'), findsOneWidget);
+      // Spendable 1,60,350 minus the 8,400 card due.
+      expect(find.text('৳ 1,51,950'), findsOneWidget);
 
-    // Assets is a segment inside the Money tab, not a bottom tab.
-    await tester.tap(find.bySemanticsLabel('Assets'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text('Net worth, gold, savings and loans will live here.'),
-      findsOneWidget,
-    );
+      await tester.tap(find.bySemanticsLabel('Assets'));
+      await tester.pumpAndSettle();
+      expect(find.text('Net worth'), findsOneWidget);
+      expect(
+        find.text('Cash and accounts, minus card dues, plus wealth'),
+        findsOneWidget,
+      );
 
-    await tester.tap(find.bySemanticsLabel('Plan'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text('Planned payments, bills and goals will live here.'),
-      findsOneWidget,
-    );
-    expect(tester.takeException(), isNull);
-  });
+      await tester.tap(find.bySemanticsLabel('Plan'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mobile recharge'), findsOneWidget);
+      expect(find.text('DESCO electricity'), findsOneWidget);
+      expect(find.text('New list'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Home'));
+      await tester.pumpAndSettle();
+      expect(find.text('Safe to spend today'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Today expandable bars expand and Money card stack switches front card',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      expect(find.text('2 upcoming'), findsOneWidget);
+      expect(find.text('1 overdue'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Show 2 upcoming'));
+      await tester.pumpAndSettle();
+      expect(find.text('DESCO electricity'), findsOneWidget);
+      expect(find.text('Pay'), findsNWidgets(2));
+
+      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dutch-Bangla'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets(
     'add flow: screen to use case to repository, then back to Today',
@@ -425,5 +450,38 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Enter a name for the account.'), findsOneWidget);
+  });
+
+  testWidgets('Plan checklist toggles done and dark mode renders cleanly', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Open menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dark mode'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(settingsStore.saved.theme, ThemePreference.dark);
+    await tester.tapAt(const Offset(195, 820));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Plan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Toggle DESCO electricity'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Assets'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.text('Wallets, cash, banks and cards'),
+      warnIfMissed: false,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Banks and cards'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

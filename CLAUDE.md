@@ -1,5 +1,7 @@
 # Pocket Flow: build context
 
+> **Agent orchestration:** See [`AGENTS.md`](./AGENTS.md) for the multi-model routing strategy (which model handles planning, code execution, search, and error verification, and when to fall back from Antigravity to claudeAgent).
+
 This file is the brief for building the app. Structure rules are in `ARCHITECTURE.md`; run `dart run tool/check_architecture.dart` before every commit. Design reference is the canvas "Finance Companion — Screens", page **v2 · Khata**: https://claude.ai/artifact/DGRW5ssy37VKKWqU1mA5ov
 
 Where this says **decided**, do not reopen it. Where it says **proposed** or **open**, make a sensible call, note it in the PR, and move on.

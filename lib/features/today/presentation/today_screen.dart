@@ -10,7 +10,7 @@ import 'package:pocket_flow/features/today/presentation/today_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
 /// Today (v2): date pill and menu on top, then the hero card, income and
-/// expense cards, and the ledger grouped by day.
+/// expense cards, expandable upcoming/overdue bars, and the ledger grouped by day.
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
@@ -29,7 +29,7 @@ class TodayScreen extends ConsumerWidget {
             child: TodayHeader(),
           ),
           // Cards stay fixed (and scroll only if the screen is very short);
-          // the ledger below them scrolls on its own.
+          // the upcoming/overdue bars and ledger below them scroll together.
           ConstrainedBox(
             constraints: BoxConstraints(
               maxHeight: MediaQuery.sizeOf(context).height * 0.5,
@@ -61,10 +61,9 @@ class TodayScreen extends ConsumerWidget {
                             id: 'exp',
                             label: l10n.expenses,
                             money: s.expenses,
-                            gradient:
-                                context.colors.brightness == Brightness.dark
-                                ? AppGradients.hero(Brightness.dark)
-                                : AppGradients.expense(),
+                            gradient: AppGradients.expense(
+                              context.colors.brightness,
+                            ),
                             foreground: AppGradients.onExpense,
                             icon: AppIcon.arrowUp,
                             shadow: AppGradients.expenseShadow,

@@ -46,7 +46,7 @@ String rangeLabel({
   return bangla ? toBanglaDigits(text) : text;
 }
 
-/// Date pill, notifications bell and the menu arrow.
+/// Date pill, notifications bell (with unread badge) and the menu arrow.
 class TodayHeader extends ConsumerWidget {
   const TodayHeader({super.key});
 
@@ -125,9 +125,10 @@ class TodayHeader extends ConsumerWidget {
         _RoundButton(
           icon: AppIcon.bell,
           label: l10n.notificationsLabel,
-          onTap: () =>
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
+          showDot: true,
+          onTap: () => ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
         ),
         const SizedBox(width: AppSpace.s8),
         _RoundButton(
@@ -145,11 +146,13 @@ class _RoundButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.showDot = false,
   });
 
   final AppIcon icon;
   final String label;
   final VoidCallback onTap;
+  final bool showDot;
 
   @override
   Widget build(BuildContext context) {
@@ -165,8 +168,30 @@ class _RoundButton extends StatelessWidget {
           width: 48,
           height: 48,
           decoration: BoxDecoration(color: c.card, shape: BoxShape.circle),
-          child: Center(
-            child: AppIconView(icon, size: AppIconSize.control, color: c.text),
+          child: Stack(
+            children: [
+              Center(
+                child: AppIconView(
+                  icon,
+                  size: AppIconSize.control,
+                  color: c.text,
+                ),
+              ),
+              if (showDot)
+                PositionedDirectional(
+                  top: 11,
+                  end: 13,
+                  child: Container(
+                    width: 9,
+                    height: 9,
+                    decoration: BoxDecoration(
+                      color: c.expense,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: c.card, width: 1.5),
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       ),

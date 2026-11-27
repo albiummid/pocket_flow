@@ -15,7 +15,11 @@ void main() {
 
   // One theme object, so the app does not animate between two equal themes.
   final theme = buildAppTheme(brightness: Brightness.light);
-  Widget bar(int index, ValueChanged<int> onSelect) => MaterialApp(
+  Widget bar(
+    int index,
+    ValueChanged<int> onSelect, {
+    bool selectedLabelOnly = false,
+  }) => MaterialApp(
     theme: theme,
     home: Scaffold(
       body: Align(
@@ -25,6 +29,7 @@ void main() {
           child: CapsuleNav(
             items: items,
             currentIndex: index,
+            selectedLabelOnly: selectedLabelOnly,
             onSelect: onSelect,
           ),
         ),
@@ -60,14 +65,28 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('only the selected tab shows its title and tabs still tap', (
+  testWidgets('all tabs show their labels and tabs still tap', (
     tester,
   ) async {
     int? picked;
     await tester.pumpWidget(bar(1, (i) => picked = i));
     await tester.pumpAndSettle();
     expect(tester.getSize(pill).height, 48);
-    // Only the selected tab shows its title; the others show the icon alone.
+    for (final label in ['Home', 'Plan', 'Money', 'Assets']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    await tester.tap(find.bySemanticsLabel('Assets'));
+    expect(picked, 3);
+  });
+
+  testWidgets('selectedLabelOnly shows only the selected tab label', (
+    tester,
+  ) async {
+    int? picked;
+    await tester.pumpWidget(
+      bar(1, (i) => picked = i, selectedLabelOnly: true),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Plan'), findsOneWidget);
     for (final other in ['Home', 'Money', 'Assets']) {
       expect(find.text(other), findsNothing);

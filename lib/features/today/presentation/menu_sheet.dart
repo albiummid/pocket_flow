@@ -148,6 +148,13 @@ class _MenuContent extends ConsumerWidget {
                       .read(settingsProvider.notifier)
                       .update((s) => s.copyWith(hideAmounts: v)),
                 ),
+                _SwitchRow(
+                  label: l10n.menuNavLabelSelectedOnly,
+                  value: settings.navLabelSelectedOnly,
+                  onChanged: (v) => ref
+                      .read(settingsProvider.notifier)
+                      .update((s) => s.copyWith(navLabelSelectedOnly: v)),
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Row(

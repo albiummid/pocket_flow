@@ -107,7 +107,7 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
     return switch (k) {
       TransactionKind.expense => c.expense,
       TransactionKind.income => c.incomeText,
-      TransactionKind.transfer => c.primaryText,
+      TransactionKind.transfer => c.primary,
     };
   }
 
@@ -162,7 +162,7 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
           padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
             color: c.card,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(22),
           ),
           child: Row(
             children: [
@@ -174,14 +174,14 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
                     label: text,
                     excludeSemantics: true,
                     child: Pressable(
-                      radius: 20,
+                      radius: 18,
                       onTap: () => setState(() => _kind = k),
                       child: Container(
-                        height: 44,
+                        height: 40,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: k == _kind ? c.paper : null,
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(18),
                         ),
                         child: Text(
                           text,
@@ -230,11 +230,14 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
             children: [
               TextSpan(
                 text: label,
-                style: context.type.amountL.copyWith(fontSize: 44),
+                style: context.type.amountL.copyWith(
+                  fontSize: 44,
+                  letterSpacing: -1,
+                ),
               ),
               TextSpan(
                 text: ' ${base.code}',
-                style: context.type.meta.copyWith(fontSize: 22),
+                style: context.type.meta.copyWith(fontSize: 26),
               ),
             ],
           ),

@@ -746,6 +746,12 @@ abstract class AppLocalizations {
   /// **'Hide amounts'**
   String get menuHideAmounts;
 
+  /// No description provided for @menuNavLabelSelectedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Show nav label on selected'**
+  String get menuNavLabelSelectedOnly;
+
   /// No description provided for @menuCurrency.
   ///
   /// In en, this message translates to:
@@ -805,6 +811,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'iOS style'**
   String get menuCupertinoStyle;
+
+  /// No description provided for @tabToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tabToday;
+
+  /// No description provided for @mobileWalletsAndCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile wallets and cash'**
+  String get mobileWalletsAndCash;
+
+  /// No description provided for @banksAndCards.
+  ///
+  /// In en, this message translates to:
+  /// **'Banks and cards'**
+  String get banksAndCards;
+
+  /// No description provided for @tapACard.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a card'**
+  String get tapACard;
+
+  /// No description provided for @inWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'In wallet'**
+  String get inWallet;
+
+  /// No description provided for @personal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get personal;
+
+  /// No description provided for @addBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Add balance'**
+  String get addBalance;
+
+  /// No description provided for @netWorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Net worth'**
+  String get netWorth;
+
+  /// No description provided for @netWorthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash and accounts, minus card dues, plus wealth'**
+  String get netWorthSubtitle;
+
+  /// No description provided for @moneyLinkSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets, cash, banks and cards'**
+  String get moneyLinkSubtitle;
+
+  /// No description provided for @addAsset.
+  ///
+  /// In en, this message translates to:
+  /// **'Add asset'**
+  String get addAsset;
+
+  /// No description provided for @wealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Wealth'**
+  String get wealth;
+
+  /// No description provided for @goldRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold rate 10 AM'**
+  String get goldRateLabel;
+
+  /// No description provided for @addType.
+  ///
+  /// In en, this message translates to:
+  /// **'Add type'**
+  String get addType;
+
+  /// No description provided for @savingsAndLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings and loans'**
+  String get savingsAndLoans;
+
+  /// No description provided for @planNewList.
+  ///
+  /// In en, this message translates to:
+  /// **'New list'**
+  String get planNewList;
+
+  /// No description provided for @planAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get planAll;
+
+  /// No description provided for @planSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get planSearch;
+
+  /// No description provided for @planMonthView.
+  ///
+  /// In en, this message translates to:
+  /// **'Month view'**
+  String get planMonthView;
+
+  /// No description provided for @planHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get planHelp;
+
+  /// No description provided for @planFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get planFilter;
+
+  /// No description provided for @planHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints'**
+  String get planHints;
+
+  /// No description provided for @planClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get planClear;
+
+  /// No description provided for @planTagOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get planTagOverdue;
+
+  /// No description provided for @planTagBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get planTagBill;
+
+  /// No description provided for @planTagList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get planTagList;
+
+  /// No description provided for @planTagGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get planTagGoal;
+
+  /// No description provided for @planBudgetsPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets: {onTrack} on track, '**
+  String planBudgetsPrefix(int onTrack);
+
+  /// No description provided for @planBudgetsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{over} over'**
+  String planBudgetsOver(int over);
+
+  /// No description provided for @upcomingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} upcoming'**
+  String upcomingCount(int count);
+
+  /// No description provided for @overdueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String overdueCount(int count);
+
+  /// No description provided for @inExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} in expenses'**
+  String inExpenses(String amount);
+
+  /// No description provided for @payAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get payAction;
+
+  /// No description provided for @paidRecordIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid, record it'**
+  String get paidRecordIt;
+
+  /// No description provided for @remindMeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now? Remind me'**
+  String get remindMeLater;
+
+  /// No description provided for @skipThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this month'**
+  String get skipThisMonth;
+
+  /// No description provided for @payFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay from'**
+  String get payFrom;
+
+  /// No description provided for @goldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get goldLabel;
+
+  /// No description provided for @diamondLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Diamond'**
+  String get diamondLabel;
+
+  /// No description provided for @bronzeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get bronzeLabel;
+
+  /// No description provided for @loansLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get loansLabel;
+
+  /// No description provided for @dpsSavingsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'DPS savings'**
+  String get dpsSavingsLabel;
+
+  /// No description provided for @itemCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String itemCountLabel(int count);
+
+  /// No description provided for @worthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth {amount}'**
+  String worthLabel(String amount);
+
+  /// No description provided for @dueNowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due now'**
+  String get dueNowLabel;
 }
 
 class _AppLocalizationsDelegate

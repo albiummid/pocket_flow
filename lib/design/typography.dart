@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/tokens.dart';
 
 /// One type scale. Below 20 px weights stay between 400 and 700; tags (11)
-/// are the smallest text in the app.
+/// are the smallest text in the app. Tabular numerals are enabled everywhere.
 @immutable
 class AppType extends ThemeExtension<AppType> {
   const AppType({
@@ -17,19 +17,14 @@ class AppType extends ThemeExtension<AppType> {
   });
 
   factory AppType.from(AppColors c) {
-    TextStyle s(
-      double size,
-      FontWeight w,
-      Color color, {
-      bool tabular = false,
-    }) => TextStyle(
+    TextStyle s(double size, FontWeight w, Color color) => TextStyle(
       fontFamily: 'Inter',
       fontFamilyFallback: const ['Noto Sans Bengali'],
       fontSize: size,
       fontWeight: w,
       color: color,
       height: 1.25,
-      fontFeatures: tabular ? const [FontFeature.tabularFigures()] : null,
+      fontFeatures: const [FontFeature.tabularFigures()],
     );
     return AppType(
       title: s(22, FontWeight.w600, c.text),
@@ -38,8 +33,8 @@ class AppType extends ThemeExtension<AppType> {
       meta: s(13, FontWeight.w500, c.text2),
       label: s(12, FontWeight.w600, c.text2),
       tag: s(11, FontWeight.w500, c.text2),
-      amountL: s(36, FontWeight.w800, c.text, tabular: true),
-      amountM: s(22, FontWeight.w800, c.text, tabular: true),
+      amountL: s(36, FontWeight.w800, c.text),
+      amountM: s(22, FontWeight.w800, c.text),
     );
   }
 

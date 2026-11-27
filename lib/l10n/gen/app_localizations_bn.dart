@@ -355,6 +355,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get menuHideAmounts => 'অঙ্ক লুকান';
 
   @override
+  String get menuNavLabelSelectedOnly => 'শুধু নির্বাচিত ট্যাবে লেবেল';
+
+  @override
   String get menuCurrency => 'মুদ্রা';
 
   @override
@@ -385,4 +388,154 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get menuCupertinoStyle => 'আইওএস স্টাইল';
+
+  @override
+  String get tabToday => 'আজ';
+
+  @override
+  String get mobileWalletsAndCash => 'মোবাইল ওয়ালেট ও নগদ';
+
+  @override
+  String get banksAndCards => 'ব্যাংক ও কার্ড';
+
+  @override
+  String get tapACard => 'কার্ডে ট্যাপ করুন';
+
+  @override
+  String get inWallet => 'ওয়ালেটে';
+
+  @override
+  String get personal => 'ব্যক্তিগত';
+
+  @override
+  String get addBalance => 'ব্যালেন্স যোগ করুন';
+
+  @override
+  String get netWorth => 'নেট ওয়ার্থ';
+
+  @override
+  String get netWorthSubtitle =>
+      'নগদ ও অ্যাকাউন্ট, কার্ডের বকেয়া বাদে, সম্পদসহ';
+
+  @override
+  String get moneyLinkSubtitle => 'ওয়ালেট, নগদ, ব্যাংক ও কার্ড';
+
+  @override
+  String get addAsset => 'সম্পদ যোগ করুন';
+
+  @override
+  String get wealth => 'সম্পদ';
+
+  @override
+  String get goldRateLabel => 'সোনার দর সকাল ১০টা';
+
+  @override
+  String get addType => 'ধরন যোগ করুন';
+
+  @override
+  String get savingsAndLoans => 'সঞ্চয় ও ঋণ';
+
+  @override
+  String get planNewList => 'নতুন তালিকা';
+
+  @override
+  String get planAll => 'সব';
+
+  @override
+  String get planSearch => 'খুঁজুন';
+
+  @override
+  String get planMonthView => 'মাসের দৃশ্য';
+
+  @override
+  String get planHelp => 'সাহায্য';
+
+  @override
+  String get planFilter => 'ফিল্টার';
+
+  @override
+  String get planHints => 'ইঙ্গিত';
+
+  @override
+  String get planClear => 'মুছুন';
+
+  @override
+  String get planTagOverdue => 'বকেয়া';
+
+  @override
+  String get planTagBill => 'বিল';
+
+  @override
+  String get planTagList => 'তালিকা';
+
+  @override
+  String get planTagGoal => 'লক্ষ্য';
+
+  @override
+  String planBudgetsPrefix(int onTrack) {
+    return 'বাজেট: $onTrackটি ঠিক আছে, ';
+  }
+
+  @override
+  String planBudgetsOver(int over) {
+    return '$overটি বেশি';
+  }
+
+  @override
+  String upcomingCount(int count) {
+    return '$countটি আসন্ন';
+  }
+
+  @override
+  String overdueCount(int count) {
+    return '$countটি বকেয়া';
+  }
+
+  @override
+  String inExpenses(String amount) {
+    return 'খরচ $amount';
+  }
+
+  @override
+  String get payAction => 'পরিশোধ';
+
+  @override
+  String get paidRecordIt => 'পরিশোধিত, লিখে রাখুন';
+
+  @override
+  String get remindMeLater => 'এখন নয়? মনে করান';
+
+  @override
+  String get skipThisMonth => 'এই মাস বাদ দিন';
+
+  @override
+  String get payFrom => 'যেখান থেকে পরিশোধ';
+
+  @override
+  String get goldLabel => 'সোনা';
+
+  @override
+  String get diamondLabel => 'হীরা';
+
+  @override
+  String get bronzeLabel => 'ব্রোঞ্জ';
+
+  @override
+  String get loansLabel => 'ঋণ';
+
+  @override
+  String get dpsSavingsLabel => 'ডিপিএস সঞ্চয়';
+
+  @override
+  String itemCountLabel(int count) {
+    return '$countটি আইটেম';
+  }
+
+  @override
+  String worthLabel(String amount) {
+    return 'মূল্য $amount';
+  }
+
+  @override
+  String get dueNowLabel => 'এখন পরিশোধের সময়';
 }

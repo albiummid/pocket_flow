@@ -56,6 +56,7 @@ class TodayLedger extends ConsumerWidget {
           return ListView(
             padding: padding,
             children: [
+              const UpcomingOverdueBars(),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 32),
                 child: Center(
@@ -73,6 +74,7 @@ class TodayLedger extends ConsumerWidget {
         return ListView(
           padding: padding,
           children: [
+            const UpcomingOverdueBars(),
             for (final day in days)
               _DayGroup(
                 day: day,
@@ -211,12 +213,10 @@ class _TxCard extends ConsumerWidget {
 
     final dotBg = isTransfer
         ? c.transfer
-        : (isIncome ? c.income : c.navCapsule);
+        : (isIncome ? c.income : c.ink);
     final dotFg = isTransfer
         ? c.onTransfer
-        : (isIncome
-              ? c.onIncome
-              : (c.brightness == Brightness.dark ? c.text : c.paper));
+        : (isIncome ? c.onIncome : c.onInk);
     final dotIcon = isTransfer
         ? AppIcon.swap
         : (isIncome ? AppIcon.arrowDown : AppIcon.arrowUp);
@@ -335,13 +335,8 @@ class _CategoryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final tone = categoryTone(cat?.colorKey ?? 'indigo');
-    final classic = style == CategoryIconStyle.classic;
-    final bg = isTransfer
-        ? c.well
-        : (classic ? tone.tone : tone.tone.withValues(alpha: 0.16));
-    final fg = isTransfer
-        ? c.text
-        : (classic ? tone.onTone : tone.fg(c.brightness));
+    final bg = isTransfer ? c.well : tone.tone;
+    final fg = isTransfer ? c.text : tone.onTone;
     final icon = isTransfer
         ? AppIcon.swap
         : categoryAppIcon(cat?.iconKey ?? '');
