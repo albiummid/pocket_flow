@@ -35,7 +35,8 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/money',
-                builder: (_, _) => const MoneyHubScreen(),
+                builder: (context, _) =>
+                    MoneyHubScreen(onOpenMenu: () => showMenuSheet(context)),
               ),
             ],
           ),

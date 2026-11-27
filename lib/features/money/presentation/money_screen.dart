@@ -352,36 +352,39 @@ class _CardStack extends StatelessWidget {
     final ordered = [...behind, front];
     final stackHeight = behind.length * _peek + _cardHeight;
 
+    const animDuration = Duration(milliseconds: 450);
+    const animCurve = Cubic(0.2, 0.8, 0.2, 1);
+
     return SizedBox(
       height: stackHeight,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           for (var i = 0; i < ordered.length; i++)
-            Builder(
-              builder: (context) {
-                final item = ordered[i];
-                final isFront = item.account.id == resolvedFront;
-                final isCredit = item.account.type == AccountType.creditCard;
-                final origIdx = cards.indexOf(item);
-                final style = AppGradients.bankCardStyle(
-                  item.account.name,
-                  isCreditCard: isCredit,
-                  index: origIdx,
-                );
-                final icon = isCredit
-                    ? AppIcon.creditCard
-                    : (item.account.name.toLowerCase().contains('payoneer')
-                          ? AppIcon.globe
-                          : AppIcon.bank);
-                final kindLabel = isCredit
-                    ? l10n.accountTypeCreditCard
-                    : l10n.accountTypeBank;
+            ...() {
+              final item = ordered[i];
+              final isFront = item.account.id == resolvedFront;
+              final isCredit = item.account.type == AccountType.creditCard;
+              final origIdx = cards.indexOf(item);
+              final style = AppGradients.bankCardStyle(
+                item.account.name,
+                isCreditCard: isCredit,
+                index: origIdx,
+              );
+              final icon = isCredit
+                  ? AppIcon.creditCard
+                  : (item.account.name.toLowerCase().contains('payoneer')
+                        ? AppIcon.globe
+                        : AppIcon.bank);
+              final kindLabel = isCredit
+                  ? l10n.accountTypeCreditCard
+                  : l10n.accountTypeBank;
 
-                return AnimatedPositioned(
+              return [
+                AnimatedPositioned(
                   key: ValueKey(item.account.id),
-                  duration: const Duration(milliseconds: 350),
-                  curve: Curves.easeOutCubic,
+                  duration: animDuration,
+                  curve: animCurve,
                   left: 0,
                   right: 0,
                   top: i * _peek,
@@ -389,8 +392,8 @@ class _CardStack extends StatelessWidget {
                   child: AnimatedScale(
                     scale: isFront ? 1.0 : 0.96,
                     alignment: Alignment.topCenter,
-                    duration: const Duration(milliseconds: 350),
-                    curve: Curves.easeOutCubic,
+                    duration: animDuration,
+                    curve: animCurve,
                     child: Semantics(
                       button: !isFront,
                       label: item.account.name,
@@ -400,7 +403,9 @@ class _CardStack extends StatelessWidget {
                         onTap: isFront
                             ? null
                             : () => onSelectFront(item.account.id),
-                        child: Container(
+                        child: AnimatedContainer(
+                          duration: animDuration,
+                          curve: animCurve,
                           height: _cardHeight,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 18,
@@ -495,9 +500,9 @@ class _CardStack extends StatelessWidget {
                       ),
                     ),
                   ),
-                );
-              },
-            ),
+                ),
+              ];
+            }(),
         ],
       ),
     );

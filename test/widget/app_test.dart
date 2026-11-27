@@ -308,6 +308,9 @@ void main() {
       expect(find.text('Mobile recharge'), findsOneWidget);
       expect(find.text('DESCO electricity'), findsOneWidget);
       expect(find.text('New list'), findsOneWidget);
+      // Plan and Money both expose the notification and top-sheet menu buttons.
+      expect(find.bySemanticsLabel('Notifications'), findsWidgets);
+      expect(find.bySemanticsLabel('Open menu'), findsWidgets);
 
       await tester.tap(find.bySemanticsLabel('Home'));
       await tester.pumpAndSettle();

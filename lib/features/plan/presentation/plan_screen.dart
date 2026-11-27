@@ -8,6 +8,7 @@ import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/category_palette.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/circle_icon_button.dart';
 import 'package:pocket_flow/design/widgets/pill_chip.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/design/widgets/tinted_tile.dart';
@@ -57,22 +58,19 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
             child: SizedBox(
-              height: 56,
+              height: 48,
               child: Row(
                 children: [
-                  _HeaderIconButton(
-                    icon: AppIcon.menu,
-                    size: 26,
-                    color: c.primaryText,
-                    label: l10n.openMenu,
-                    onTap: widget.onOpenMenu ?? soon,
-                  ),
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 6),
-                      child: Text(l10n.tabPlan, style: context.type.title),
+                    child: Text(
+                      l10n.tabPlan,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.type.title.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                   _HeaderIconButton(
@@ -96,15 +94,26 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                     label: l10n.planHelp,
                     onTap: soon,
                   ),
+                  const SizedBox(width: AppSpace.s8),
+                  CircleIconButton(
+                    icon: AppIcon.bell,
+                    label: l10n.notificationsLabel,
+                    showDot: true,
+                    onTap: soon,
+                  ),
+                  const SizedBox(width: AppSpace.s8),
+                  CircleIconButton(
+                    icon: AppIcon.chevronDown,
+                    label: l10n.openMenu,
+                    onTap: widget.onOpenMenu ?? soon,
+                  ),
                 ],
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: SizedBox(
-              height: 53,
-              child: ListView.builder(
+          SizedBox(
+            height: 53,
+            child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 itemCount: days.length,
@@ -124,7 +133,6 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                 },
               ),
             ),
-          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
             child: LayoutBuilder(
@@ -270,7 +278,7 @@ class _HeaderIconButton extends StatelessWidget {
         onTap: onTap,
         child: SizedBox(
           width: kMinTapTarget,
-          height: kMinTapTarget,
+          height: 48,
           child: Center(
             child: AppIconView(icon, size: size, color: color),
           ),
