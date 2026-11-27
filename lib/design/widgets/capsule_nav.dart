@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/pressable.dart';
 
 class CapsuleNavItem {
   const CapsuleNavItem({required this.label, required this.icon});
@@ -82,8 +83,8 @@ class _Tab extends StatelessWidget {
       selected: selected,
       label: item.label,
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Pressable(
+        radius: 24,
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
@@ -137,7 +138,8 @@ class AddButton extends StatelessWidget {
       button: true,
       label: semanticLabel,
       excludeSemantics: true,
-      child: GestureDetector(
+      child: Pressable(
+        circle: true,
         onTap: onPressed,
         child: Container(
           width: 64,

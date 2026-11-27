@@ -9,6 +9,7 @@ import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
 import 'package:pocket_flow/design/widgets/account_chip.dart';
 import 'package:pocket_flow/design/widgets/app_sheet.dart';
+import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/presentation/account_providers.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
@@ -172,8 +173,8 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
                     selected: k == _kind,
                     label: text,
                     excludeSemantics: true,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
+                    child: Pressable(
+                      radius: 20,
                       onTap: () => setState(() => _kind = k),
                       child: Container(
                         height: 44,
@@ -466,8 +467,8 @@ class _Pad extends StatelessWidget {
       button: true,
       label: label(k),
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Pressable(
+        circle: true,
         onTap: () => onKey(k),
         child: Container(
           width: size,
@@ -526,8 +527,8 @@ class _RoundIconButton extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Pressable(
+        circle: true,
         onTap: onTap,
         child: Container(
           width: 52,
@@ -578,8 +579,8 @@ class _ActionBar extends StatelessWidget {
             enabled: enabled,
             label: primaryLabel,
             excludeSemantics: true,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
+            child: Pressable(
+              radius: 26,
               onTap: onPrimary,
               child: Opacity(
                 opacity: enabled ? 1 : 0.5,

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/pressable.dart';
 
 /// A 44 px pill that picks an account. Selected is ink on paper; unselected is
 /// outlined ([outlined], used on the keypad sheet) or a quiet card fill.
@@ -31,8 +32,9 @@ class AccountChip extends StatelessWidget {
       selected: selected,
       label: label,
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Pressable(
+        radius: 22,
+        effectColor: fg,
         onTap: onTap,
         child: Container(
           height: 44,

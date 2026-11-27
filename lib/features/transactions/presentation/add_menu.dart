@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
@@ -98,7 +99,8 @@ class _AddMenuOverlay extends StatelessWidget {
               button: true,
               label: l10n.closeAction,
               excludeSemantics: true,
-              child: GestureDetector(
+              child: Pressable(
+                circle: true,
                 onTap: () => Navigator.of(context).pop(),
                 child: Container(
                   width: 64,
@@ -147,8 +149,8 @@ class _ArcAction extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Pressable(
+        radius: 16,
         onTap: onTap,
         child: Column(
           mainAxisSize: MainAxisSize.min,

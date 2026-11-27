@@ -16,6 +16,7 @@ import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
 import 'package:pocket_flow/design/widgets/account_chip.dart';
 import 'package:pocket_flow/design/widgets/category_grid_sheet.dart';
+import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/accounts/presentation/account_providers.dart';
 import 'package:pocket_flow/features/categories/domain/category.dart';
 import 'package:pocket_flow/features/categories/presentation/category_providers.dart';
@@ -353,8 +354,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                           category?.name(bangla: bangla) ?? l10n.noCategory,
                         ),
                         excludeSemantics: true,
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
+                        child: Pressable(
+                          radius: 24,
                           onTap: () => _pickCategory(bangla),
                           child: Container(
                             height: 48,
@@ -447,8 +448,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                       button: true,
                       label: dateText,
                       excludeSemantics: true,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
+                      child: Pressable(
+                        radius: 22,
                         onTap: _pickDate,
                         child: Container(
                           height: 44,
@@ -538,8 +539,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                       ).format(amount),
                     ),
                     excludeSemantics: true,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
+                    child: Pressable(
+                      radius: 16,
                       onTap: _openEntry,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -610,8 +611,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                     button: true,
                     label: addLabel,
                     excludeSemantics: true,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
+                    child: Pressable(
+                      radius: 26,
                       onTap: _save,
                       child: Container(
                         height: 52,
@@ -669,8 +670,8 @@ class _CircleButton extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Pressable(
+        circle: true,
         onTap: onTap,
         child: Container(
           width: 48,

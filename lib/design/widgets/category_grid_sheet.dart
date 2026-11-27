@@ -3,6 +3,7 @@ import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
 import 'package:pocket_flow/design/widgets/app_sheet.dart';
+import 'package:pocket_flow/design/widgets/pressable.dart';
 
 /// One tile in the category grid.
 @immutable
@@ -106,8 +107,8 @@ class _CategoryCell extends StatelessWidget {
       selected: selected,
       label: item.label,
       excludeSemantics: true,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: Pressable(
+        radius: 16,
         onTap: () => Navigator.of(context).pop(item.id),
         child: Column(
           mainAxisSize: MainAxisSize.min,
