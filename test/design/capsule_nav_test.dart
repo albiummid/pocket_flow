@@ -66,7 +66,11 @@ void main() {
     int? picked;
     await tester.pumpWidget(bar(1, (i) => picked = i));
     await tester.pumpAndSettle();
-    expect(tester.getSize(pill).height, 48);
+    expect(tester.getSize(pill).height, 52);
+    // Every tab shows its title, not just the selected one.
+    for (final item in items) {
+      expect(find.text(item.label), findsOneWidget);
+    }
     await tester.tap(find.bySemanticsLabel('Assets'));
     expect(picked, 3);
   });

@@ -177,11 +177,15 @@ class _SlidingTabsState extends State<_SlidingTabs>
     final labelStyle = context.type.section.copyWith(fontSize: 14);
     final labelWidths = [
       for (final item in widget.items)
+        // Measured with the user's text scale, rounded up with a pixel to
+        // spare, so the real label never lands a hair too wide and gets cut.
         (TextPainter(
-          text: TextSpan(text: item.label, style: labelStyle),
-          maxLines: 1,
-          textDirection: Directionality.of(context),
-        )..layout()).width,
+              text: TextSpan(text: item.label, style: labelStyle),
+              maxLines: 1,
+              textDirection: Directionality.of(context),
+              textScaler: MediaQuery.textScalerOf(context),
+            )..layout()).width.ceilToDouble() +
+            1,
     ];
     final natural = [
       for (final w in labelWidths)
@@ -302,12 +306,17 @@ class _Tab extends StatelessWidget {
                       opacity: active,
                       child: ConstrainedBox(
                         constraints: BoxConstraints(maxWidth: maxLabelWidth),
-                        child: Text(
-                          item.label,
-                          maxLines: 1,
-                          softWrap: false,
-                          overflow: TextOverflow.ellipsis,
-                          style: style.copyWith(color: fg),
+                        // Scales down a hair instead of ending in "..." if the
+                        // real text is ever wider than what was measured.
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            item.label,
+                            maxLines: 1,
+                            softWrap: false,
+                            style: style.copyWith(color: fg),
+                          ),
                         ),
                       ),
                     ),

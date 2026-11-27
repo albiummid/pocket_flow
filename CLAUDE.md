@@ -33,7 +33,7 @@ References (design only, never copy code): Ivy Wallet (GPL-3.0, archived), Morny
 - **Riverpod** for state, not GetX (GetX maintenance and forks are uncertain). The domain and data layers must not import any state library, so switching later stays cheap.
 - **Offline-first.** Local database is the source of truth. No backend in v1 except a static version-manifest JSON.
 - **Money is stored as integer minor units** (paisa). **Jewelry weight is stored as integer milligrams.** Never use `double` for either.
-- **Four bottom tabs:** Today, Plan, Money, Assets, plus a separate round **+** button.
+- **Three bottom tabs:** Today, Plan, Money, plus a separate round **+** button. Assets is a segment inside Money (Money | Assets), merged 2026-11-27.
 - The **+ menu** offers only Expense, Income and Transfer.
 - **Accent is crimson** (`#C9385A`) in both light and dark. Indigo remains selectable in Customize.
 - **Safe-to-spend** and **hide-amounts** are first-class features (see section 7).
@@ -158,7 +158,7 @@ Design sample figures (for seeding and screenshots only): net worth ৳ 3,74,450
 
 ## 7. Screens and behavior
 
-Navigation: bottom capsule with **Today / Plan / Money / Assets** (active tab shows icon and label, others icon only), a separate round **+** to its right.
+Navigation: bottom capsule with **Today / Plan / Money** (active tab shows icon and label, others icon only; a pill slides between tabs), a separate round **+** to its right. Money opens on a **Money | Assets** segmented switch.
 
 **Today**
 - Header: date-range pill (tap to filter by day or range), bell (unread dot), arrow-down that opens the **menu sheet**.
@@ -190,7 +190,7 @@ Navigation: bottom capsule with **Today / Plan / Money / Assets** (active tab sh
 - **Modern** layouts: Bento, Stack, Mixed. **Classic** is a ledger list with ruled lines and a double red margin. Chosen in Customize.
 - Account detail: correct balance, SMS-sender linking, exclude from totals, low-balance alert, archive, owner filter.
 
-**Assets** (its own tab)
+**Assets** (the second segment of the Money tab)
 - Net worth with a **+** beside it (adds an asset), a Money shortcut row, wealth carousel (gold, jewelry), savings (DPS maturity), and loans.
 
 **Other screens:** Budgets and goals, Insights (reached from the hero card), Categories, SMS inbox (swipe to accept or ignore), Due popup, Import, Backup, Jewelry list and detail (gram/tola/vori/ana/rati converter), Loans, Settings, **Customize**, update-needed sheet.

@@ -31,6 +31,7 @@ dependencies:
   pub_semver: ^2.2.1
   uuid: ^4.6.0
   flutter_svg: ^2.5.1
+  lucide_icons_flutter: ^4.0.5
 
 dev_dependencies:
   flutter_test:

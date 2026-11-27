@@ -21,7 +21,7 @@ Goal: a running app shell with the Khata look, and the core value types every la
 - [ ] `design/tokens.dart`: every color in §8 (light/dark/pure black), the 8 menu gradients + Today hero gradient, type scale, icon and component sizes
 - [ ] `design/theme.dart`: light, dark, pure-black; accent crimson `#C9385A` default, indigo selectable; tabular figures for amounts
 - [ ] Shared widgets: card, chip, tinted icon tile (classic/simple), gradient tile, amount text (respects hide-amounts, paisa, number style), section header, bottom sheet scaffold
-- [ ] Capsule bottom nav (Today / Plan / Money / Assets; active shows label) + separate round **+** (64) per §8 sizes
+- [ ] Capsule bottom nav (Today / Plan / Money; active shows label; Assets is a segment inside Money) + separate round **+** (64) per §8 sizes
 - [ ] `go_router` shell with placeholder tab screens
 - [ ] `core/money.dart` (`Money`, `ExchangeRate`), `core/clock.dart`, `core/result.dart`
 - [ ] `core/formatting.dart`: lakh `2,48,350` and international grouping, ৳ symbol, optional paisa, optional Bangla digits

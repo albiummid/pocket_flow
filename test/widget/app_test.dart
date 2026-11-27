@@ -263,11 +263,29 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the four tabs switch screens', (tester) async {
+  testWidgets('bottom tabs run Plan, Today, Money with Today in the middle', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    final plan = tester.getCenter(find.bySemanticsLabel('Plan')).dx;
+    final today = tester.getCenter(find.bySemanticsLabel('Today')).dx;
+    final money = tester.getCenter(find.bySemanticsLabel('Money')).dx;
+    expect(plan, lessThan(today));
+    expect(today, lessThan(money));
+    // It still opens on Today.
+    expect(find.text('Safe to spend today'), findsOneWidget);
+  });
+
+  testWidgets('three tabs switch screens, and Assets is inside Money', (
+    tester,
+  ) async {
     await phone(tester);
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
 
+    expect(find.bySemanticsLabel('Assets'), findsNothing); // not a bottom tab
     await tester.tap(find.bySemanticsLabel('Money'));
     await tester.pumpAndSettle();
     expect(
@@ -277,6 +295,7 @@ void main() {
     // Spendable 1,60,350 minus the 8,400 card due.
     expect(find.text('৳ 1,51,950'), findsOneWidget);
 
+    // Assets is a segment inside the Money tab, not a bottom tab.
     await tester.tap(find.bySemanticsLabel('Assets'));
     await tester.pumpAndSettle();
     expect(

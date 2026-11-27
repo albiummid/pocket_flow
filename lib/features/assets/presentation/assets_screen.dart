@@ -22,64 +22,61 @@ class AssetsScreen extends ConsumerWidget {
     final base = ref.watch(baseCurrencyProvider);
     final balances = ref.watch(balancesProvider);
 
-    return SafeArea(
-      bottom: false,
-      child: balances.when(
-        loading: () => const SizedBox.shrink(),
-        error: (e, _) => Text('$e'),
-        data: (items) {
-          final savings = savingsTotal(items, base);
-          final worth = computeNetWorth(
-            spendable: spendableTotal(items, base),
-            cardDues: creditCardDues(items, base),
-            savings: savings,
-            goldValue: Money.zero(base), // TODO(jewelry)
-            loansLent: Money.zero(base), // TODO(loans)
-            loansBorrowed: Money.zero(base), // TODO(loans)
-          );
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
-            children: [
-              Text(l10n.tabAssets, style: context.type.label),
-              AmountText(
-                money: worth.total,
-                format: fmt,
-                style: context.type.amountL,
+    return balances.when(
+      loading: () => const SizedBox.shrink(),
+      error: (e, _) => Text('$e'),
+      data: (items) {
+        final savings = savingsTotal(items, base);
+        final worth = computeNetWorth(
+          spendable: spendableTotal(items, base),
+          cardDues: creditCardDues(items, base),
+          savings: savings,
+          goldValue: Money.zero(base), // TODO(jewelry)
+          loansLent: Money.zero(base), // TODO(loans)
+          loansBorrowed: Money.zero(base), // TODO(loans)
+        );
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
+          children: [
+            Text(l10n.tabAssets, style: context.type.label),
+            AmountText(
+              money: worth.total,
+              format: fmt,
+              style: context.type.amountL,
+            ),
+            const SizedBox(height: 6),
+            Text(l10n.assetsPlaceholder, style: context.type.meta),
+            const SizedBox(height: 20),
+            AppCard(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(l10n.tabMoney, style: context.type.body),
+                  ),
+                  AmountText(
+                    money: worth.money,
+                    format: fmt,
+                    style: context.type.section,
+                  ),
+                ],
               ),
-              const SizedBox(height: 6),
-              Text(l10n.assetsPlaceholder, style: context.type.meta),
-              const SizedBox(height: 20),
-              AppCard(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(l10n.tabMoney, style: context.type.body),
-                    ),
-                    AmountText(
-                      money: worth.money,
-                      format: fmt,
-                      style: context.type.section,
-                    ),
-                  ],
-                ),
+            ),
+            const SizedBox(height: 10),
+            AppCard(
+              child: Row(
+                children: [
+                  const Expanded(child: Text('DPS')),
+                  AmountText(
+                    money: savings,
+                    format: fmt,
+                    style: context.type.section,
+                  ),
+                ],
               ),
-              const SizedBox(height: 10),
-              AppCard(
-                child: Row(
-                  children: [
-                    const Expanded(child: Text('DPS')),
-                    AmountText(
-                      money: savings,
-                      format: fmt,
-                      style: context.type.section,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
-      ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

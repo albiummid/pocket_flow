@@ -29,111 +29,107 @@ class MoneyScreen extends ConsumerWidget {
     final base = ref.watch(baseCurrencyProvider);
     final balances = ref.watch(balancesProvider);
 
-    return SafeArea(
-      bottom: false,
-      child: balances.when(
-        loading: () => const SizedBox.shrink(),
-        error: (e, _) => Text('$e'),
-        data: (items) {
-          final total =
-              spendableTotal(items, base) - creditCardDues(items, base);
-          final spendable = items
-              .where((i) => i.account.type.isSpendable && !i.account.archived)
-              .toList();
-          final others = items
-              .where((i) => !i.account.type.isSpendable && !i.account.archived)
-              .toList();
-          final byType = <AccountType, List<AccountWithBalance>>{};
-          for (final i in spendable) {
-            byType.putIfAbsent(i.account.type, () => []).add(i);
-          }
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l10n.moneyHeading, style: context.type.label),
-                        AmountText(
-                          money: total,
-                          format: fmt,
-                          style: context.type.amountL,
-                        ),
-                        Text(l10n.moneySubtitle, style: context.type.meta),
-                      ],
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: l10n.addAccount,
-                    onPressed: () => context.push('/accounts/new'),
-                    icon: const Icon(Icons.add_rounded),
-                    iconSize: AppIconSize.nav,
-                    constraints: const BoxConstraints.tightFor(
-                      width: kMinTapTarget,
-                      height: kMinTapTarget,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 20),
-              if (items.isEmpty)
-                AppCard(
+    return balances.when(
+      loading: () => const SizedBox.shrink(),
+      error: (e, _) => Text('$e'),
+      data: (items) {
+        final total = spendableTotal(items, base) - creditCardDues(items, base);
+        final spendable = items
+            .where((i) => i.account.type.isSpendable && !i.account.archived)
+            .toList();
+        final others = items
+            .where((i) => !i.account.type.isSpendable && !i.account.archived)
+            .toList();
+        final byType = <AccountType, List<AccountWithBalance>>{};
+        for (final i in spendable) {
+          byType.putIfAbsent(i.account.type, () => []).add(i);
+        }
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 120),
+          children: [
+            Row(
+              children: [
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.noAccountsYet, style: context.type.body),
-                      const SizedBox(height: AppSpace.s12),
-                      FilledButton(
-                        onPressed: () => context.push('/accounts/new'),
-                        child: Text(l10n.addAccount),
+                      Text(l10n.moneyHeading, style: context.type.label),
+                      AmountText(
+                        money: total,
+                        format: fmt,
+                        style: context.type.amountL,
                       ),
+                      Text(l10n.moneySubtitle, style: context.type.meta),
                     ],
                   ),
                 ),
-              LayoutBuilder(
-                builder: (context, box) {
-                  final half = (box.maxWidth - 10) / 2;
-                  return Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: [
-                      for (final group in byType.values)
-                        SizedBox(
-                          width: group.length > 1 ? box.maxWidth : half,
-                          child: AppCard(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                for (final i in group)
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 4,
-                                    ),
-                                    child: _Row(item: i, fmt: fmt),
+                IconButton(
+                  tooltip: l10n.addAccount,
+                  onPressed: () => context.push('/accounts/new'),
+                  icon: const Icon(Icons.add_rounded),
+                  iconSize: AppIconSize.nav,
+                  constraints: const BoxConstraints.tightFor(
+                    width: kMinTapTarget,
+                    height: kMinTapTarget,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            if (items.isEmpty)
+              AppCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.noAccountsYet, style: context.type.body),
+                    const SizedBox(height: AppSpace.s12),
+                    FilledButton(
+                      onPressed: () => context.push('/accounts/new'),
+                      child: Text(l10n.addAccount),
+                    ),
+                  ],
+                ),
+              ),
+            LayoutBuilder(
+              builder: (context, box) {
+                final half = (box.maxWidth - 10) / 2;
+                return Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final group in byType.values)
+                      SizedBox(
+                        width: group.length > 1 ? box.maxWidth : half,
+                        child: AppCard(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              for (final i in group)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 4,
                                   ),
-                              ],
-                            ),
+                                  child: _Row(item: i, fmt: fmt),
+                                ),
+                            ],
                           ),
                         ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: 10),
-              for (final i in others)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: AppCard(
-                    child: _Row(item: i, fmt: fmt),
-                  ),
+                      ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 10),
+            for (final i in others)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: AppCard(
+                  child: _Row(item: i, fmt: fmt),
                 ),
-            ],
-          );
-        },
-      ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
