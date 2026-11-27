@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+  <div style="height: 56px; margin-top: 8px; padding: 0 4px; display: flex; align-items: center">
+    <a href="TopSheet.dc.html" aria-label="Open menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--primaryText); text-decoration: none">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></a>
+    <span style="flex: 1; padding-left: 6px; font-size: 22px; font-weight: 600">Plan</span>
+    <button aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+    <a href="Planned.dc.html" aria-label="Month view" style="width: 44px; height: 44px; color: var(--text); display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="3"></rect><path d="M9 3v4M15 3v4M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"></path></svg></a>
+    <button aria-label="Help" style="width: 44px; height: 44px; border: 0; background: transparent; color: var(--text); display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7M12 17h.01"></path></svg></button>
+  </div>
+
+  <div role="group" aria-label="Pick a day" style="display: flex; padding-top: 6px; overflow: hidden">
+    <sc-for list="{{days}}" as="d" hint-placeholder-count="10">
+      <button aria-pressed="{{d.sel}}" aria-label="{{d.aria}}" onClick="{{d.pick}}" style="width: 47px; height: 53px; flex-shrink: 0; margin-left: {{d.ml}}; padding: 0 2px 0 3px; border: 0; background: transparent; box-sizing: border-box">
+        <span style="position: relative; display: block; width: 42px; height: 53px; border-radius: 14px; overflow: hidden; background: {{d.a}}">
+          <span style="position: absolute; left: 0; right: 0; top: 0; height: 19px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: {{d.fgDay}}">{{d.dow}}</span>
+          <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 34px; border-radius: 14px; background: {{d.b}}; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 700; color: {{d.fgNum}}">{{d.num}}</span>
+          <span style="position: absolute; left: 15px; bottom: 3px; width: 12px; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.55); display: {{d.handle}}"></span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 6px; padding: 12px 8px 0">
+    <button aria-pressed="true" style="height: 44px; padding: 7px 0; border: 0; background: transparent">
+      <span style="height: 30px; padding: 0 12px; border-radius: 12px; background: var(--accentSoft); color: var(--accentText); display: flex; align-items: center; font-size: 15px; font-weight: 500">All</span></button>
+    <button style="height: 44px; padding: 7px 0; border: 0; background: transparent">
+      <span style="height: 30px; padding: 0 12px 0 10px; border-radius: 12px; border: 1px solid var(--edge); box-sizing: border-box; color: var(--text); display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; white-space: nowrap">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M4 11h12M4 16h7M17 14v6M14 17h6"></path></svg>New list</span></button>
+    <span style="flex: 1"></span>
+    <button aria-label="Filter" style="width: 47px; height: 44px; padding: 7px 0; border: 0; background: transparent">
+      <span style="height: 30px; border-radius: 12px; border: 1px solid var(--edge); box-sizing: border-box; color: var(--text); display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h6M16 7h4M4 12h2M12 12h8M4 17h8M18 17h2"></path><circle cx="13" cy="7" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="15" cy="17" r="2"></circle></svg></span></button>
+    <button aria-label="Hints" style="width: 47px; height: 44px; padding: 7px 0; border: 0; background: transparent">
+      <span style="height: 30px; border-radius: 12px; border: 1px solid var(--edge); box-sizing: border-box; color: var(--text); display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7M12 17h.01"></path></svg></span></button>
+    <button aria-label="Clear" style="width: 47px; height: 44px; padding: 7px 0; border: 0; background: transparent">
+      <span style="height: 30px; border-radius: 12px; border: 1px solid var(--edge); box-sizing: border-box; color: var(--text); display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></span></button>
+  </div>
+
+  <div style="padding: 8px 8px 0">
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+      <div style="display: grid; grid-template-columns: 30px minmax(0, 1fr) 44px; align-items: center; gap: 14px; padding: 11px 0 11px 4px; border-bottom: 1px solid var(--line)">
+        <span style="width: 30px; height: 30px; border-radius: 9px; background: {{it.tileBg}}; color: {{it.fg}}; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{it.i}}"></path></svg></span>
+        <a href="{{it.href}}" style="display: flex; flex-direction: column; gap: 4px; min-width: 0; text-decoration: none; color: var(--text); opacity: {{it.op}}">
+          <span style="display: flex; align-items: baseline; gap: 6px">
+            <span style="font-size: 16px; font-weight: 400; line-height: 19px; text-decoration: {{it.strike}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.title}}</span>
+            <span style="font-size: 15px; font-weight: 400; color: var(--text2)">{{it.count}}</span>
+          </span>
+          <span style="display: flex; gap: 5px; align-items: center">
+            <span style="height: 15px; padding: 0 6px; border-radius: 5px; background: {{it.tagBg}}; color: {{it.tagFg}}; font-size: 11px; font-weight: 500; display: flex; align-items: center; white-space: nowrap">{{it.tag}}</span>
+            <span style="height: 15px; padding: 0 6px; border-radius: 5px; background: var(--well); color: var(--text2); font-size: 11px; font-weight: 500; display: flex; align-items: center; gap: 3px; white-space: nowrap">
+              <svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{it.metaIcon}}"></path></svg>{{it.meta}}</span>
+            <span style="height: 15px; padding: 0 6px; border-radius: 5px; background: var(--well); color: {{it.amtColor}}; font-size: 11px; font-weight: 600; display: flex; align-items: center; white-space: nowrap">{{it.amount}}</span>
+          </span>
+        </a>
+        <button aria-pressed="{{it.done}}" aria-label="{{it.aria}}" onClick="{{it.toggle}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center">
+          <span style="width: 25px; height: 25px; border-radius: 13px; box-sizing: border-box; border: {{it.ring}}; background: {{it.checkBg}}; color: var(--onPrimary); display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{it.isDone}}" hint-placeholder-val="{{ false }}">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+            </sc-if>
+          </span>
+        </button>
+      </div>
+    </sc-for>
+    <a href="Budgets.dc.html" style="margin-top: 12px; height: 44px; border-radius: 12px; background: var(--well); color: var(--text); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; text-decoration: none; font-size: 13px; font-weight: 600">
+      <span>Budgets: 4 on track, <span style="color: var(--red)">1 over</span></span><span style="color: var(--text2)">›</span></a>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 88px; bottom: 16px; height: 64px; box-sizing: border-box; border-radius: 32px; background: {{navBg}}; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: 0 10px 28px rgba(27,27,47,0.22)">
+    <sc-for list="{{navTabs}}" as="tb" hint-placeholder-count="4">
+      <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.cur}}" style="height: 48px; padding: 0 {{tb.pad}}; border-radius: 24px; background: {{tb.pill}}; color: {{tb.c}}; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tb.i}}"></path></svg>
+        <sc-if value="{{tb.on}}" hint-placeholder-val="{{ false }}"><span>{{tb.label}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <a href="AddMenu.dc.html" aria-label="Add" style="position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 32px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 28px var(--glow)">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { day: 25, done: { 4: true } };
+  }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', red:'#FF7A70', onRed:'#2A0705', mintText:'#3EE0AE', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)', well:'#26262B', edge:'#2E2E33', accentSoft:'#3A1621', accentText:'#F48BA7' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', red:'#B3261E', onRed:'#FFFFFF', mintText:'#047857', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)', well:'#EBE0E5', edge:'#DCCFD6', accentSoft:'#F3D6DE', accentText:'#A02848' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    // two-tone day pills: lighter top for the weekday, deeper block for the date
+    const dayNums = [24, 25, 26, 27, 28, 29, 30, 1, 2, 3];
+    const dayNames = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
+    const days = dayNums.map((num, i) => {
+      const sel = num === this.state.day && i < 7;
+      return { num, dow: dayNames[i], sel: sel ? 'true' : 'false', aria: dayNames[i] + ' ' + num + (num <= 3 ? ' December' : ' November'),
+        ml: i === 0 ? '-15.5px' : '0px',
+        a: sel ? '#C9385A' : (dark ? '#18181B' : '#EEE5E9'), b: sel ? '#9C2342' : (dark ? '#222226' : '#E6DBE1'),
+        fgDay: sel ? '#FFFFFF' : 'var(--text2)', fgNum: sel ? '#FFFFFF' : 'var(--text)', handle: sel ? 'block' : 'none',
+        pick: () => this.setState({ day: num }) };
+    });
+    const I = {
+      bolt:'M13 2L4 14h7l-1 8 9-12h-7z', cart:'M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01',
+      phone:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2',
+      jar:'M8 3h8M7 6h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 11h10', flame:'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 4 0-3 0-5 0-7z',
+      alarm:'M12 8v5l3 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM5 3L2 6M22 6l-3-3', repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3'
+    };
+    // tones: base tints the tile and tag, lf/df is the icon and label colour on light/dark
+    const TONE = {
+      blue:   { base:'#3BA4F5', lf:'#175FA8', df:'#7DB3F0' }, violet: { base:'#7C3AED', lf:'#6D3FC0', df:'#B39AF2' },
+      green:  { base:'#2BD4A0', lf:'#0A6E4D', df:'#3EE0AE' }, gold:   { base:'#F5A524', lf:'#8A5A00', df:'#F2B84B' },
+      orange: { base:'#F26B5B', lf:'#A8371F', df:'#FF9A8B' }, red:    { base:'#B3261E', lf:'#B3261E', df:'#FF7A70' }
+    };
+    const tn = k => { const x = TONE[k]; const fg = dark ? x.df : x.lf; return { fg, tint: (dark && k === 'red' ? x.df : x.base) + '26' }; };
+    const raw = [
+      { title:'Mobile recharge', count:'', tag:'Overdue', tagTone:'red', tone:'blue', meta:'since 20 Nov', metaIcon:I.alarm, amount:'৳ 650', i:I.phone, href:'DuePopup.dc.html', late:true },
+      { title:'DESCO electricity', count:'', tag:'Bill', tone:'violet', meta:'8:00 PM', metaIcon:I.alarm, amount:'৳ 2,150', i:I.bolt, href:'DuePopup.dc.html' },
+      { title:'Monthly bazar', count:'4/8', tag:'List', tone:'green', meta:'Shared', metaIcon:I.repeat, amount:'৳ 1,526', i:I.cart, href:'BuyingList.dc.html' },
+      { title:'Eid fund', count:'', tag:'Goal', tone:'gold', meta:'Weekly', metaIcon:I.repeat, amount:'৳ 2,000', i:I.jar, href:'#' },
+      { title:'Titas gas', count:'', tag:'Bill', tone:'orange', meta:'Monthly', metaIcon:I.repeat, amount:'৳ 1,080', i:I.flame, href:'#' }
+    ];
+    const items = raw.map((r, idx) => {
+      const done = !!this.state.done[idx];
+      const tile = tn(r.tone), tag = tn(r.tagTone || r.tone);
+      return Object.assign({}, r, {
+        tileBg: tile.tint, fg: tile.fg, tagBg: tag.tint, tagFg: tag.fg,
+        isDone: done, done: done ? 'true' : 'false',
+        aria: (done ? 'Mark ' + r.title + ' as not paid' : 'Mark ' + r.title + ' as paid'),
+        ring: done ? '0' : (r.late ? '2px solid var(--red)' : '2px solid var(--edge)'),
+        checkBg: done ? 'var(--primary)' : 'var(--well)',
+        op: done ? '0.5' : '1', strike: done ? 'line-through' : 'none',
+        amtColor: r.late && !done ? 'var(--red)' : 'var(--text)',
+        toggle: () => this.setState({ done: Object.assign({}, this.state.done, { [idx]: !done }) })
+      });
+    });
+    return { vars, days, items,
+      navBg: dark ? '#17171A' : '#1B1B2F',
+      navTabs: [['Today','Today.dc.html','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['Plan','Plan.dc.html','M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],['Money','Money.dc.html','M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18'],['Assets','MoneyAssets.dc.html','M6 4h12l3 5-9 11L3 9zM3 9h18']].map(([label, href, i]) => {
+        const on = label === 'Plan';
+        return { label, href, i, on, cur: on ? 'page' : 'false', pad: on ? '16px' : '12px',
+          pill: on ? '#3A1621' : 'transparent', c: on ? '#F48BA7' : (dark ? '#A9A6AD' : '#C9C7D6') };
+      }) };
+  }
+}
+</script>
+</body>
+</html>

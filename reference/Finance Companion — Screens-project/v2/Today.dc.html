@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+  <div style="position: absolute; inset: 0; padding: 16px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <button onClick="{{ openRange }}" aria-haspopup="dialog" aria-expanded="{{rangeExpanded}}" aria-label="{{rangeAria}}" style="flex: 1; min-width: 0; height: 48px; padding: 0 12px 0 14px; border-radius: 24px; border: 1.5px solid var(--line); background: var(--paper); color: var(--text); display: flex; align-items: center; gap: 10px; font: 800 18px Inter, sans-serif">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"></path></svg>
+        <span style="flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{rangeLabel}}</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <button aria-label="Notifications, 2 new" style="position: relative; width: 48px; height: 48px; border-radius: 24px; border: 0; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"></path></svg>
+        <span style="position: absolute; top: 11px; right: 13px; width: 9px; height: 9px; border-radius: 5px; background: var(--red); box-shadow: 0 0 0 2px var(--card)"></span></button>
+      <a href="TopSheet.dc.html" aria-label="Open menu" style="width: 48px; height: 48px; border-radius: 24px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></a>
+    </div>
+
+    <a href="{{balHref}}" onClick="{{balTap}}" style="background: {{inkG}}; color: #FFFDF8; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; box-shadow: 0 10px 24px rgba(27,27,47,0.18)">
+      <span style="display: flex; align-items: baseline; justify-content: space-between">
+        <span style="font-size: 13px; font-weight: 700">{{cardLabel}}</span>
+        <sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 700">of {{budgetT}}</span></sc-if>
+      </span>
+      <span style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 40px; font-weight: 800; letter-spacing: -1px; line-height: 1">{{cardMain}}</span>
+        <sc-if value="{{hideOn}}" hint-placeholder-val="{{ false }}">
+          <svg role="img" aria-label="{{balEyeLabel}}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{balEye}}"></path></svg>
+        </sc-if>
+      </span>
+      <sc-if value="{{isToday}}" hint-placeholder-val="{{ true }}">
+        <span style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.22); display: block"><span style="display: block; width: {{barW}}; height: 6px; border-radius: 3px; background: #3EE0AE"></span></span>
+      </sc-if>
+      <span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{cardStats}}" as="k" hint-placeholder-count="3">
+          <span style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 600">{{k.l}}</span><span style="font-size: 14px; font-weight: 700">{{k.v}}</span></span>
+        </sc-for>
+      </span>
+    </a>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <a href="{{incHref}}" onClick="{{incTap}}" style="height: 96px; box-sizing: border-box; border-radius: 22px; background: {{mintG}}; color: #062A1F; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; box-shadow: 0 10px 22px rgba(31,207,156,0.28)">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>Income</span>
+          <span style="display: flex; align-items: center; justify-content: space-between">
+            <span style="font-size: 22px; font-weight: 800">{{rIncT}}</span>
+            <sc-if value="{{hideOn}}" hint-placeholder-val="{{ false }}">
+              <svg role="img" aria-label="{{incEyeLabel}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{incEye}}"></path></svg>
+            </sc-if>
+          </span>
+        </a>
+        <a href="{{expHref}}" onClick="{{expTap}}" style="height: 96px; box-sizing: border-box; border-radius: 22px; background: {{inkG}}; color: #FFFDF8; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; box-shadow: 0 10px 22px rgba(27,27,47,0.2)">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8M7 13l5-5 5 5M5 4h14"></path></svg>Expenses</span>
+          <span style="display: flex; align-items: center; justify-content: space-between">
+            <span style="font-size: 22px; font-weight: 800">{{rExpT}}</span>
+            <sc-if value="{{hideOn}}" hint-placeholder-val="{{ false }}">
+              <svg role="img" aria-label="{{expEyeLabel}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{expEye}}"></path></svg>
+            </sc-if>
+          </span>
+        </a>
+      </div>
+      <sc-if value="{{isRange}}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 15px; font-weight: 700; color: {{flowC}}">Cashflow {{flowT}}</span>
+      </sc-if>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{bars}}" as="b" hint-placeholder-count="2">
+        <div style="border-radius: 22px; background: {{b.bg}}; color: {{b.fg}}; overflow: hidden">
+          <div style="display: flex; align-items: center; padding: 0 6px 0 16px; min-height: 60px">
+            <button onClick="{{b.tapMain}}" aria-label="{{b.mainAria}}" style="flex: 1; min-width: 0; min-height: 60px; border: 0; background: transparent; color: inherit; display: flex; align-items: center; gap: 12px; text-align: left; padding: 0; font-family: Inter, 'Noto Sans Bengali', sans-serif">
+              <span style="width: 34px; height: 34px; border-radius: 17px; background: rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.icon}}"></path></svg></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                <span style="font-size: 15px; font-weight: 700">{{b.title}}</span>
+                <span style="font-size: 12px; font-weight: 600">{{b.sub}}</span>
+              </span>
+              <sc-if value="{{b.hideOn}}" hint-placeholder-val="{{ false }}">
+                <svg role="img" aria-label="{{b.eyeLabel}}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.eye}}"></path></svg>
+              </sc-if>
+            </button>
+            <button onClick="{{b.toggleOpen}}" aria-expanded="{{b.exp}}" aria-label="{{b.openAria}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: inherit; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.chev}}"></path></svg></button>
+          </div>
+          <sc-if value="{{b.open}}" hint-placeholder-val="{{ false }}">
+            <div style="padding: 0 16px 8px; display: flex; flex-direction: column">
+              <sc-for list="{{b.rows}}" as="r" hint-placeholder-count="2">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.3)">
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 700">{{r.name}}</span><span style="font-size: 12px; font-weight: 600">{{r.when}}</span></span>
+                  <span style="font-size: 14px; font-weight: 700">{{r.amount}}</span>
+                  <a href="DuePopup.dc.html" style="height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(255,255,255,0.92); color: #1B1B2F; display: flex; align-items: center; text-decoration: none; font-size: 13px; font-weight: 700">Pay</a>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <div role="region" aria-label="Ledger" tabindex="0" style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; margin: 0 -20px; padding: 0 20px 104px; display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; padding-top: 4px">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 800">{{d.title}}</span><span style="font-size: 13px; font-weight: 500; color: var(--text2)">{{d.sub}}</span></span>
+            <span style="font-size: 14px; font-weight: 700; color: var(--text2)">{{d.total}}</span>
+          </div>
+          <sc-for list="{{d.rows}}" as="l" hint-placeholder-count="2">
+            <div onClick="{{l.tap}}" style="background: var(--card); border-radius: 18px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; align-items: center; gap: 6px">
+                <span style="height: 30px; padding: 0 12px 0 8px; border-radius: 15px; background: {{l.c}}; color: {{l.on}}; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.ci}}"></path></svg>{{l.cat}}</span>
+                <span style="height: 30px; padding: 0 12px 0 8px; border-radius: 15px; background: var(--paper); color: var(--text); display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.ai}}"></path></svg>{{l.acc}}</span>
+                <span style="flex: 1"></span>
+                <span style="font-size: 12px; font-weight: 700; color: var(--text2)">{{l.time}}</span>
+              </div>
+              <span style="font-size: 16px; font-weight: 700">{{l.title}}</span>
+              <div style="display: flex; align-items: center; gap: 8px">
+                <span style="width: 26px; height: 26px; border-radius: 13px; background: {{l.dotBg}}; color: {{l.dotFg}}; display: flex; align-items: center; justify-content: center">
+                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.di}}"></path></svg></span>
+                <span style="font-size: 18px; font-weight: 800; color: {{l.color}}">{{l.amount}}</span>
+                <span style="flex: 1"></span>
+                <sc-if value="{{l.hideOn}}" hint-placeholder-val="{{ false }}">
+                  <svg role="img" aria-label="{{l.eyeLabel}}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text2)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.eye}}"></path></svg>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+        <span style="padding: 32px 0; text-align: center; font-size: 15px; font-weight: 500; color: var(--text2)">Nothing recorded on these days</span>
+      </sc-if>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 88px; bottom: 16px; height: 64px; box-sizing: border-box; border-radius: 32px; background: {{navBg}}; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: 0 10px 28px rgba(27,27,47,0.22)">
+    <sc-for list="{{navTabs}}" as="tb" hint-placeholder-count="4">
+      <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.cur}}" style="height: 48px; padding: 0 {{tb.pad}}; border-radius: 24px; background: {{tb.pill}}; color: {{tb.c}}; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tb.i}}"></path></svg>
+        <sc-if value="{{tb.on}}" hint-placeholder-val="{{ false }}"><span>{{tb.label}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <a href="AddMenu.dc.html" aria-label="Add" style="position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 32px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 28px var(--glow)">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+</div>
+  <sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+    <button onClick="{{ closeRange }}" aria-label="Close date filter" style="position: absolute; inset: 0; z-index: 30; border: 0; background: var(--scrim)"></button>
+    <div role="dialog" aria-label="Pick dates" style="position: absolute; left: 16px; right: 16px; top: 72px; z-index: 31; background: var(--paper); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 18px 40px rgba(27,27,47,0.25)">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{presets}}" as="p" hint-placeholder-count="4">
+          <button onClick="{{p.pick}}" aria-pressed="{{p.sel}}" style="height: 36px; padding: 0 14px; border-radius: 18px; border: {{p.border}}; box-sizing: border-box; background: {{p.bg}}; color: {{p.fg}}; font: 700 13px Inter, sans-serif">{{p.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <span style="font-size: 16px; font-weight: 800">November 2026</span>
+        <span style="font-size: 13px; font-weight: 600; color: var(--text2)">{{pickHint}}</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, 40px); justify-content: space-between; row-gap: 4px">
+        <sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7">
+          <span style="height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--text2)">{{w}}</span>
+        </sc-for>
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+          <span style="height: 40px; display: flex; align-items: center; justify-content: center; background: {{c.band}}; border-radius: {{c.bandR}}">
+            <sc-if value="{{c.day}}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{c.pick}}" aria-disabled="{{c.disabled}}" aria-pressed="{{c.sel}}" aria-label="{{c.aria}}" style="width: 40px; height: 40px; border-radius: 20px; border: {{c.ring}}; box-sizing: border-box; background: {{c.bg}}; color: {{c.fg}}; font: {{c.font}}; opacity: {{c.op}}">{{c.day}}</button>
+            </sc-if>
+          </span>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button onClick="{{ closeRange }}" style="flex: 1; height: 48px; border-radius: 24px; border: 1.5px solid var(--line); background: var(--paper); color: var(--text); font: 700 15px Inter, sans-serif">Cancel</button>
+        <button onClick="{{ applyRange }}" style="flex: 1; height: 48px; border-radius: 24px; border: 0; background: var(--primary); color: var(--onPrimary); font: 700 15px Inter, sans-serif">Show {{applyLabel}}</button>
+      </div>
+    </div>
+  </sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;hideAmounts&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { shown: {}, bopen: {}, range: [25, 25], open: false, pend: null };
+  }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', soft:'#1F1F24', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#1F1F24', onInk:'#F4F1F2', red:'#FF7A70', mint:'#3EE0AE', mintText:'#3EE0AE', onMint:'#062A1F', scrim:'rgba(0,0,0,0.55)', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', soft:'#E7E4F8', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', red:'#B3261E', mint:'#2BD4A0', mintText:'#047857', onMint:'#062A1F', scrim:'rgba(27,27,47,0.4)', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const lg = (a, b) => 'linear-gradient(135deg, ' + a + ' 0%, ' + b + ' 100%)';
+    const st = this.state, TODAY = 25;
+    const hide = this.props.hideAmounts ?? false;
+    const sh = st.shown || {};
+    const EYE = 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z';
+    const EYE_OFF = 'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2';
+    const vis = id => !hide || !!sh[id];
+    const mk = (id, txt) => vis(id) ? txt : '৳ ••••';
+    const flip = id => () => { if (hide) this.setState({ shown: Object.assign({}, sh, { [id]: !sh[id] }) }); };
+    const eyeOf = id => ({ hideOn: hide, eye: vis(id) ? EYE : EYE_OFF, eyeLabel: vis(id) ? 'Amounts shown. Tap the card to hide them' : 'Amounts hidden. Tap the card to show them' });
+    const fmt = n => '৳ ' + Math.abs(n).toLocaleString('en-IN');
+    const P = { cart:'M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01', bus:'M5 16V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10M5 11h14M7 19v-3M17 19v-3M5 16h14', work:'M3 8h18v12H3zM8 8V5h8v3M3 13h18', phone:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', wallet:'M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13h.01', globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', bank:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18', card:'M3 6h18v12H3zM3 10h18M7 15h4', wifi:'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01', food:'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10', pill:'M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7zM8.5 8.5l7 7', up:'M12 19V5M6 11l6-6 6 6', down:'M12 5v14M6 13l6 6 6-6' };
+    const CAT = { Groceries:['#2BD4A0','#062A1F',P.cart], Transport:['#3BA4F5','#04213A',P.bus], Work:['#7C3AED','#FFFFFF',P.work], Bills:['#F5A524','#2E1C00',P.wifi], Food:['#F26B5B','#2E0A06',P.food], Health:['#EE5DA8','#2E0618',P.pill] };
+    const ACC = { bKash:P.phone, Cash:P.wallet, Payoneer:P.globe, 'Dutch-Bangla':P.bank, 'Credit card':P.card };
+    const L = [
+      [25,'7:40 PM','Weekly bazar','Groceries','bKash',-1240], [25,'9:10 AM','Rickshaw','Transport','Cash',-60], [25,'9:00 AM','Freelance payment','Work','Payoneer',12000],
+      [24,'8:30 PM','Internet bill','Bills','bKash',-1050], [24,'1:15 PM','Lunch with team','Food','Cash',-180],
+      [23,'6:00 PM','Medicine','Health','Cash',-420],
+      [21,'9:30 PM','Family dinner','Food','Credit card',-1850],
+      [18,'11:00 AM','Mobile recharge','Bills','bKash',-650],
+      [10,'10:00 AM','Salary','Work','Dutch-Bangla',45000]
+    ];
+    const dayName = d => ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][(d - 1) % 7];
+    const [ra, rb] = st.range;
+    const inR = L.filter(e => e[0] >= ra && e[0] <= rb);
+    const inc = inR.filter(e => e[5] > 0).reduce((a, e) => a + e[5], 0);
+    const exp = -inR.filter(e => e[5] < 0).reduce((a, e) => a + e[5], 0);
+    const dayList = [...new Set(inR.map(e => e[0]))].sort((a, b) => b - a);
+    const days = dayList.map(d => {
+      const ents = inR.filter(e => e[0] === d);
+      const rows = ents.map(e => {
+        const id = 'l' + L.indexOf(e);
+        const c = CAT[e[3]], isInc = e[5] > 0;
+        return Object.assign({ time:e[1], title:e[2], cat:e[3], c:c[0], on:c[1], ci:c[2], acc:e[4], ai:ACC[e[4]],
+          amount: mk(id, (isInc ? '+' : '') + fmt(e[5])), dotBg: isInc ? 'var(--mint)' : 'var(--ink)', dotFg: isInc ? 'var(--onMint)' : 'var(--onInk)',
+          di: isInc ? P.down : P.up, color: isInc ? 'var(--mintText)' : 'var(--text)', tap: flip(id) }, eyeOf(id));
+      });
+      const net = ents.reduce((a, e) => a + e[5], 0);
+      const allShown = ents.every(e => vis('l' + L.indexOf(e)));
+      return { title: d + ' November', sub: d === TODAY ? 'Today' : d === TODAY - 1 ? 'Yesterday' : dayName(d), rows,
+        total: allShown ? (net >= 0 ? '+' : '−') + fmt(net) : '৳ ••••' };
+    });
+    const isToday = ra === TODAY && rb === TODAY;
+    const presetsDef = [['Today',[25,25]],['Yesterday',[24,24]],['This week',[21,25]],['This month',[1,25]]];
+    const named = presetsDef.find(p => p[1][0] === ra && p[1][1] === rb);
+    const short = (a, b) => a === b ? a + ' Nov' : a + '–' + b + ' Nov';
+    const rangeLabel = named ? (named[0] === 'Today' ? 'Today, 25 Nov' : named[0] + ', ' + short(ra, rb)) : short(ra, rb);
+    const pend = st.pend || st.range;
+    const presets = presetsDef.map(([label, r]) => {
+      const sel = pend[0] === r[0] && pend[1] === r[1];
+      return { label, sel: sel ? 'true' : 'false', bg: sel ? 'var(--ink)' : 'var(--paper)', fg: sel ? 'var(--onInk)' : 'var(--text)', border: sel ? '0' : '1.5px solid var(--line)',
+        pick: () => this.setState({ range: r, open: false, pend: null }) };
+    });
+    const pa = pend[0], pb = pend[1];
+    const tap = d => {
+      const p = this.state.pend;
+      if (!p || p[1] !== null) this.setState({ pend: [d, null] });
+      else if (d < p[0]) this.setState({ pend: [d, p[0]] });
+      else this.setState({ pend: [p[0], d] });
+    };
+    const cells = [];
+    cells.push({ day:'', band:'transparent', bandR:'0' });
+    for (let d = 1; d <= 30; d++) {
+      const end = pb === null ? pa : pb;
+      const isEnd = d === pa || d === end;
+      const inBand = pb !== null && d >= pa && d <= pb && pa !== pb;
+      const future = d > TODAY;
+      cells.push({ day: String(d), sel: isEnd ? 'true' : 'false', disabled: future ? 'true' : 'false', aria: d + ' November' + (future ? ', not yet' : ''),
+        band: inBand ? 'var(--soft)' : 'transparent',
+        bandR: inBand ? (d === pa ? '20px 0 0 20px' : d === pb ? '0 20px 20px 0' : '0') : '0',
+        bg: isEnd ? 'var(--primary)' : 'transparent', fg: isEnd ? 'var(--onPrimary)' : 'var(--text)',
+        ring: d === TODAY && !isEnd ? '1.5px solid var(--primary)' : '0', font: (isEnd ? '800' : '600') + ' 14px Inter, sans-serif',
+        op: future ? '0.35' : '1', pick: () => { if (!future) tap(d); } });
+    }
+    while (cells.length < 35) cells.push({ day:'', band:'transparent', bandR:'0' });
+    const pickHint = pb === null ? 'Now tap the last day' : 'Tap a start day';
+    const applyLabel = short(pa, pb === null ? pa : pb);
+    const budget = 3746, safe = budget - exp;
+    const bo = st.bopen || {};
+    const toggleOpen = id => () => this.setState({ bopen: Object.assign({}, bo, { [id]: !bo[id] }) });
+    const barRows = {
+      up: [['DESCO electricity', 'Today, 8 PM', '৳ 2,150'], ['Internet', 'Fri 27 Nov, records itself', '৳ 1,000']],
+      od: [['Mobile recharge', 'Since 20 Nov, 5 days late', '৳ 650']]
+    };
+    const mkBar = (id, title, sub, bg, fg, icon) => {
+      const isOpen = !!bo[id];
+      return Object.assign({ id, title, sub, bg, fg, icon, open: isOpen, exp: isOpen ? 'true' : 'false', chev: isOpen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+        openAria: (isOpen ? 'Hide ' : 'Show ') + title,
+        mainAria: hide ? (vis(id) ? 'Amounts shown. Tap to hide them' : 'Amounts hidden. Tap to show them') : (isOpen ? 'Hide ' : 'Show ') + title,
+        tapMain: hide ? flip(id) : toggleOpen(id), toggleOpen: toggleOpen(id),
+        rows: barRows[id].map(r => ({ name: r[0], when: r[1], amount: mk(id, r[2]) })) }, eyeOf(id));
+    };
+    const bars = [
+      mkBar('up', '2 upcoming', mk('up', '৳ 3,150') + ' in expenses', lg('#FFC15E', '#F59E0B'), '#2E1C00', 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'),
+      mkBar('od', '1 overdue', 'Mobile recharge, ' + mk('od', '৳ 650'), lg('#B3261E', '#E8604F'), '#FFFFFF', 'M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z')
+    ];
+    return {
+      vars, days, empty: days.length === 0, isToday, isRange: !isToday,
+      inkG: lg(dark ? '#1F1F24' : '#1B1B2F', dark ? '#43434D' : '#77758A'), mintG: lg('#1FCF9C', '#5BF0CC'),
+      rangeLabel, rangeAria: 'Dates: ' + rangeLabel + '. Change', rangeExpanded: st.open ? 'true' : 'false',
+      open: st.open, presets, weekdays: ['Sa','Su','Mo','Tu','We','Th','Fr'], cells, pickHint, applyLabel,
+      openRange: () => this.setState({ open: true, pend: null }),
+      closeRange: () => this.setState({ open: false, pend: null }),
+      applyRange: () => { const p = this.state.pend || this.state.range; this.setState({ range: [p[0], p[1] === null ? p[0] : p[1]], open: false, pend: null }); },
+      hideOn: hide,
+      balHref: hide ? '#' : 'Insights.dc.html', balTap: flip('bal'), balEye: eyeOf('bal').eye, balEyeLabel: eyeOf('bal').eyeLabel,
+      cardLabel: isToday ? 'Safe to spend today' : 'Total balance',
+      cardMain: isToday ? mk('bal', fmt(safe)) : mk('bal', fmt(248350)),
+      cardStats: isToday
+        ? [{ l:'Balance', v: mk('bal', fmt(248350)) }, { l:'Reserved', v: mk('bal', fmt(85000)) }, { l:'Free', v: mk('bal', fmt(163350)) }]
+        : [{ l:'Reserved', v: mk('bal', fmt(85000)) }, { l:'Free', v: mk('bal', fmt(163350)) }],
+      incHref: hide ? '#' : 'Insights.dc.html', incTap: flip('inc'), incEye: eyeOf('inc').eye, incEyeLabel: eyeOf('inc').eyeLabel,
+      expHref: hide ? '#' : 'Insights.dc.html', expTap: flip('exp'), expEye: eyeOf('exp').eye, expEyeLabel: eyeOf('exp').eyeLabel,
+      budgetT: mk('bal', fmt(budget)), safeT: mk('bal', fmt(safe)),
+      rIncT: mk('inc', fmt(inc)), rExpT: mk('exp', fmt(exp)),
+      barW: Math.min(100, Math.round(exp / budget * 100)) + '%',
+      flowT: (vis('inc') && vis('exp')) ? (inc - exp >= 0 ? '+' : '−') + fmt(inc - exp) : '৳ ••••', flowC: inc - exp >= 0 ? 'var(--mintText)' : 'var(--red)',
+      bars,
+      navBg: dark ? '#17171A' : '#1B1B2F',
+      navTabs: [['Today','Today.dc.html','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['Plan','Plan.dc.html','M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],['Money','Money.dc.html','M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18'],['Assets','MoneyAssets.dc.html','M6 4h12l3 5-9 11L3 9zM3 9h18']].map(([label, href, i]) => {
+        const on = label === 'Today';
+        return { label, href, i, on, cur: on ? 'page' : 'false', pad: on ? '16px' : '12px',
+          pill: on ? '#3A1621' : 'transparent', c: on ? '#F48BA7' : (dark ? '#A9A6AD' : '#C9C7D6') };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

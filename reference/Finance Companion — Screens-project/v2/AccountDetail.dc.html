@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bKash account</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Money.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="flex: 1"></span>
+    <button style="height: 40px; padding: 0 14px; border-radius: 12px; border: 0; background: var(--card); color: var(--text); font: 700 13px Inter, sans-serif">Correct balance</button>
+    <button aria-label="Edit account" style="width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+  </div>
+
+  <div style="border-radius: 22px; overflow: hidden; background: var(--card)">
+    <div style="background: #EE5DA8; color: #2E0618; padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px">
+      <span style="display: flex; align-items: center; gap: 10px">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"></path></svg>
+        <span style="flex: 1; font-size: 16px; font-weight: 700">bKash</span>
+        <span style="height: 24px; padding: 0 8px; border-radius: 8px; background: rgba(255,255,255,0.45); font-size: 12px; font-weight: 700; display: flex; align-items: center">Wallet, personal</span>
+      </span>
+      <span style="font-size: 36px; font-weight: 800; letter-spacing: -1px; text-align: center; padding: 6px 0 2px">৳ 18,350</span>
+      <span style="font-size: 12px; font-weight: 700; text-align: center">৳ 15,000 reserved for New laptop</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; padding: 12px 0">
+      <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 12px; font-weight: 700; color: var(--text2)">Income this month</span><span style="font-size: 16px; font-weight: 700; color: var(--mintText)">৳ 25,000</span></span>
+      <span style="height: 36px; background: var(--line)"></span>
+      <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 12px; font-weight: 700; color: var(--text2)">Spent this month</span><span style="font-size: 16px; font-weight: 700">৳ 21,630</span></span>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <a href="EntrySheet.dc.html" style="height: 44px; border-radius: 12px; background: var(--ink); color: var(--onInk); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 700">Expense</a>
+    <a href="EntrySheet.dc.html" style="height: 44px; border-radius: 12px; background: var(--mint); color: var(--onMint); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 700">Income</a>
+    <a href="EntrySheet.dc.html" style="height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 700">Transfer</a>
+  </div>
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between">
+    <span style="font-size: 15px; font-weight: 700">Transactions</span>
+    <span style="font-size: 13px; font-weight: 700; color: var(--text2)">November</span>
+  </div>
+  <sc-for list="{{txns}}" as="l" hint-placeholder-count="3">
+    <div style="background: var(--card); border-radius: 16px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; margin-top: -4px">
+      <div style="display: flex; align-items: center; gap: 6px">
+        <span style="height: 30px; padding: 0 12px 0 8px; border-radius: 10px; background: {{l.c}}; color: {{l.on}}; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.ci}}"></path></svg>{{l.cat}}</span>
+        <span style="flex: 1"></span>
+        <span style="font-size: 12px; font-weight: 700; color: var(--text2)">{{l.when}}</span>
+      </div>
+      <span style="font-size: 16px; font-weight: 700">{{l.title}}</span>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="width: 26px; height: 26px; border-radius: 13px; background: {{l.dotBg}}; color: {{l.dotFg}}; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.di}}"></path></svg></span>
+        <span style="font-size: 18px; font-weight: 800; color: {{l.color}}">{{l.amount}}</span>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#F4F1F2', onInk:'#0A0A0C', red:'#FF7A70', mint:'#3EE0AE', onMint:'#062A1F', mintText:'#3EE0AE', scrim:'rgba(0,0,0,0.6)', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', red:'#B3261E', mint:'#2BD4A0', onMint:'#062A1F', mintText:'#047857', scrim:'rgba(27,27,47,0.45)', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const P = { cart:'M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01', bolt:'M13 2L4 14h7l-1 8 9-12h-7z', swap:'M4 8h14l-3-3M20 16H6l3 3', up:'M12 19V5M6 11l6-6 6 6', down:'M12 5v14M6 13l6 6 6-6' };
+    const out = { dotBg:'var(--ink)', dotFg:'var(--onInk)', di:P.up, color:'var(--text)' };
+    const txns = [
+      Object.assign({ when:'Today, 7:40 PM', title:'Weekly bazar', cat:'Groceries', c:'#2BD4A0', on:'#062A1F', ci:P.cart, amount:'৳ 1,240' }, out),
+      Object.assign({ when:'Sun, 22 Nov', title:'DESCO electricity', cat:'Bills', c:'#5B4FE6', on:'#FFFFFF', ci:P.bolt, amount:'৳ 2,150' }, out),
+      Object.assign({ when:'Fri, 20 Nov', title:'From Dutch-Bangla', cat:'Transfer in', c:'#3BA4F5', on:'#04213A', ci:P.swap, amount:'+৳ 5,000', dotBg:'var(--mint)', dotFg:'var(--onMint)', di:P.down, color:'var(--mintText)' })
+    ];
+    return { vars, txns };
+  }
+}
+</script>
+</body>
+</html>

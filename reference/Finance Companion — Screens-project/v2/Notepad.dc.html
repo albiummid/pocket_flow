@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expense note</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; display: flex; flex-direction: column">
+  <div style="padding: 14px 20px 10px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Today.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div role="tablist" aria-label="Mode" style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--card); border-radius: 12px; padding: 3px">
+        <a role="tab" aria-selected="true" href="Notepad.dc.html" style="height: 38px; border-radius: 9px; background: var(--paper); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 700">Note</a>
+        <a role="tab" aria-selected="false" href="BuyingList.dc.html" style="height: 38px; border-radius: 9px; color: var(--text2); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 600">Buying list</a>
+      </div>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; font-weight: 700; color: var(--text2)">Wednesday, 25 November</span>
+      <input value="Bazar" aria-label="Note title" style="border: 0; padding: 0; background: transparent; color: var(--text); font: 800 26px Inter, 'Noto Sans Bengali', sans-serif">
+    </label>
+  </div>
+
+  <div style="position: relative; flex: 1; min-height: 0; border-top: 1px solid var(--line); background-image: repeating-linear-gradient(to bottom, transparent 0 35px, var(--line) 35px 36px); background-position: 0 6px">
+    <span style="position: absolute; right: 100px; top: 0; bottom: 0; width: 1px; background: var(--margin)"></span>
+    <span style="position: absolute; right: 96px; top: 0; bottom: 0; width: 1px; background: var(--margin)"></span>
+    <textarea aria-label="Items, one per line: name, then price" spellcheck="false" value="{{text}}" onChange="{{onText}}" style="position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; padding: 6px 112px 0 20px; border: 0; resize: none; background: transparent; color: var(--text); font: 500 16px/36px Inter, 'Noto Sans Bengali', sans-serif; white-space: pre; overflow: hidden; outline: none"></textarea>
+    <div aria-hidden="true" style="position: absolute; right: 16px; top: 6px; width: 76px; pointer-events: none; display: flex; flex-direction: column">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+        <span style="height: 36px; display: flex; align-items: center; justify-content: flex-end; font-size: 15px; font-weight: 700; color: {{r.color}}">{{r.label}}</span>
+      </sc-for>
+    </div>
+  </div>
+
+  <span style="padding: 8px 20px; font-size: 12px; font-weight: 600; color: var(--text2); border-top: 1px solid var(--line)">One item per line, price at the end. "12 x 13" multiplies. বাংলা সংখ্যাও চলবে।</span>
+
+  <div style="padding: 12px 20px 18px; background: var(--card); display: flex; align-items: center; gap: 12px">
+    <span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+      <span style="font-size: 12px; font-weight: 700; color: var(--text2)">{{countLabel}}</span>
+      <span style="font-size: 26px; font-weight: 800; letter-spacing: -0.5px">{{totalLabel}}</span>
+    </span>
+    <a href="NoteSave.dc.html" style="height: 52px; padding: 0 18px; border-radius: 14px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 15px; font-weight: 700">Save as expense</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { text: 'Potato 2kg - 120\nOnion 1kg - 90\nEggs 12 x 13\nSoybean oil 2L - 380\nRice 5kg - 420\nTea leaf - 85\nDish soap 2 x 45\n' };
+  }
+  parseLine(raw) {
+    const bn = '০১২৩৪৫৬৭৮৯';
+    const s = raw.replace(/[০-৯]/g, d => String(bn.indexOf(d))).replace(/,/g, '').trim();
+    if (!s) return null;
+    let m = s.match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)\s*$/i);
+    if (m) return Number(m[1]) * Number(m[2]);
+    m = s.match(/(\d+(?:\.\d+)?)\s*$/);
+    if (m) return Number(m[1]);
+    return NaN;
+  }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', margin:'#8F2D42', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', red:'#FF7A70', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', margin:'#E2574C', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', red:'#B3261E', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const fmt = n => n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    let total = 0, count = 0;
+    const rows = this.state.text.split('\n').map(line => {
+      const v = this.parseLine(line);
+      if (v === null) return { label:'', color:'var(--text2)' };
+      if (isNaN(v)) return { label:'no price', color:'var(--red)' };
+      total += v; count += 1;
+      return { label: fmt(v), color:'var(--text)' };
+    });
+    return {
+      vars, rows,
+      text: this.state.text,
+      onText: (e) => this.setState({ text: e.target.value }),
+      totalLabel: '৳ ' + fmt(total),
+      countLabel: count + (count === 1 ? ' item' : ' items') + ' total'
+    };
+  }
+}
+</script>
+</body>
+</html>

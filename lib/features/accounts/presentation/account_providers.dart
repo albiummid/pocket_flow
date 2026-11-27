@@ -1,0 +1,30 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pocket_flow/app/di.dart';
+import 'package:pocket_flow/features/accounts/domain/account.dart';
+import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
+
+final accountsProvider = StreamProvider.autoDispose<List<Account>>(
+  (ref) => ref.watch(accountRepositoryProvider).watchAll(),
+);
+
+final netFlowProvider = StreamProvider.autoDispose<Map<String, int>>(
+  (ref) =>
+      ref.watch(transactionRepositoryProvider).watchNetFlowMinorByAccount(),
+);
+
+/// Every account with its current balance (opening + recorded flow).
+final balancesProvider =
+    Provider.autoDispose<AsyncValue<List<AccountWithBalance>>>((ref) {
+      final accounts = ref.watch(accountsProvider);
+      final flow = ref.watch(netFlowProvider);
+      if (accounts.hasError) {
+        return AsyncError(accounts.error!, accounts.stackTrace!);
+      }
+      if (flow.hasError) return AsyncError(flow.error!, flow.stackTrace!);
+      final a = accounts.value;
+      final f = flow.value;
+      if (a == null || f == null) {
+        return const AsyncLoading();
+      }
+      return AsyncData(withBalances(a, f));
+    });

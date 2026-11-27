@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Money v1</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 930px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 26px; font-weight: 800">Money</span>
+      <span style="display: flex; gap: 8px">
+        <button onClick="{{toggleEdit}}" aria-pressed="{{editOn}}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: {{editBg}}; color: {{editFg}}; font: 700 14px Inter, sans-serif">{{editLabel}}</button>
+        <button style="height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: var(--card); color: var(--text); display: flex; align-items: center; gap: 6px; font: 700 14px Inter, sans-serif">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add</button>
+      </span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Net worth</span>
+      <span style="font-size: 36px; font-weight: 800; letter-spacing: -0.5px">৳ 3,74,450</span>
+      <span style="font-size: 13px; font-weight: 600; color: var(--text2)">You own ৳ 3,95,350, you owe ৳ 20,900, plus gold</span>
+    </div>
+    <div style="display: flex; gap: 6px">
+      <sc-for list="{{owners}}" as="o" hint-placeholder-count="4">
+        <button aria-pressed="{{o.on}}" style="height: 34px; padding: 0 12px; border-radius: 10px; border: {{o.border}}; box-sizing: border-box; background: {{o.bg}}; color: {{o.fg}}; font: {{o.font}}">{{o.label}}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{edit}}" hint-placeholder-val="{{ false }}">
+      <span style="font-size: 13px; font-weight: 600; color: var(--primary); background: var(--card); border-radius: 12px; padding: 10px 12px">Move any type between boxes and cards. In the app this opens on long-press.</span>
+    </sc-if>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 2px">
+      <span style="font-size: 15px; font-weight: 700">Spendable</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">{{boxTotal}}</span>
+    </div>
+    <div role="list" aria-label="Spendable accounts, scroll sideways" style="display: flex; gap: 10px; margin: -4px -20px 0; padding: 0 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none">
+      <sc-for list="{{boxes}}" as="b" hint-placeholder-count="4">
+        <div role="listitem" style="width: {{b.w}}; flex-shrink: 0; box-sizing: border-box; scroll-snap-align: start; background: {{b.bg}}; color: var(--text); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; flex-direction: {{b.dir}}; align-items: {{b.align}}; gap: 10px">
+            <span style="width: 36px; height: 36px; border-radius: 11px; background: {{b.c}}; color: {{b.on}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.i}}"></path></svg></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <span style="font-size: 13px; font-weight: 700; color: var(--text2)">{{b.name}}</span>
+              <span style="font-size: 18px; font-weight: 800; color: {{b.totalColor}}">{{b.total}}</span>
+              <span style="font-size: 12px; font-weight: 600; color: {{b.subColor}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.sub}}</span>
+            </span>
+          </div>
+          <sc-for list="{{b.lines}}" as="l" hint-placeholder-count="2">
+            <a href="AccountDetail.dc.html" style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; padding-top: 8px; border-top: 1px solid var(--line); color: var(--text); text-decoration: none"><span>{{l.n}}</span><span style="font-weight: 800">{{l.v}}</span></a>
+          </sc-for>
+          <sc-if value="{{b.canMove}}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{b.move}}" style="height: 36px; border-radius: 10px; border: 1.5px dashed var(--primary); background: transparent; color: var(--primary); font: 700 13px Inter, sans-serif">Move to cards</button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px">
+      <span style="font-size: 15px; font-weight: 700">Saved and owed</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Tap a card</span>
+    </div>
+    <div style="position: relative; height: {{stackH}}; margin-top: -4px">
+      <sc-for list="{{stack}}" as="b" hint-placeholder-count="4">
+        <div style="position: absolute; left: 0; right: 0; top: {{b.top}}; height: {{b.h}}; box-sizing: border-box; border-radius: 22px; background: {{b.c}}; color: {{b.on}}; box-shadow: 0 -6px 16px rgba(27,27,47,0.12)">
+          <button onClick="{{b.pick}}" aria-label="{{b.aria}}" aria-expanded="{{b.exp}}" style="position: absolute; inset: 0; border: 0; border-radius: 22px; background: transparent; cursor: pointer"></button>
+          <div style="position: relative; pointer-events: none; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 10px">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.i}}"></path></svg>
+              <span style="flex: 1; font-size: 15px; font-weight: 700">{{b.name}}</span>
+              <span style="font-size: 16px; font-weight: 700">{{b.total}}</span>
+            </span>
+            <span style="font-size: 12px; font-weight: 700; opacity: 0.85">{{b.sub}}</span>
+            <sc-for list="{{b.lines}}" as="l" hint-placeholder-count="2">
+              <span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.12)"><span>{{l.n}}</span><span>{{l.v}}</span></span>
+            </sc-for>
+          </div>
+          <sc-if value="{{b.canMove}}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{b.move}}" style="position: absolute; right: 14px; top: 12px; height: 30px; padding: 0 10px; border-radius: 10px; border: 0; background: rgba(255,255,255,0.85); color: #1B1B2F; font: 700 12px Inter, sans-serif">Move to boxes</button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 96px; bottom: 16px; height: 64px; box-sizing: border-box; border-radius: 32px; background: {{navBg}}; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: 0 10px 28px rgba(27,27,47,0.22)">
+    <sc-for list="{{navTabs}}" as="tb" hint-placeholder-count="3">
+      <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.cur}}" style="height: 48px; padding: 0 {{tb.pad}}; border-radius: 24px; background: {{tb.pill}}; color: {{tb.c}}; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tb.i}}"></path></svg>
+        <sc-if value="{{tb.on}}" hint-placeholder-val="{{ false }}"><span>{{tb.label}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <a href="AddMenu.dc.html" aria-label="Add transaction" style="position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 32px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 28px rgba(67,56,202,0.35)">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":930}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { front: 'gold', edit: false, place: { bank:'box', wallets:'box', cash:'box', card:'stack', savings:'stack', loans:'stack', gold:'stack' } };
+  }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#121320', card:'#1B1D2E', line:'#2A2E46', text:'#F2EFE6', text2:'#ABA9BD', primary:'#8F88FF', onPrimary:'#121320', ink:'#24273B', onInk:'#F2EFE6', red:'#FF7A70' }
+      : { paper:'#FFFDF8', card:'#F6F2E8', line:'#DCE2F2', text:'#1B1B2F', text2:'#5B5B73', primary:'#4338CA', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', red:'#B3261E' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const I = { bank:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18', phone:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', wallet:'M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13h.01', card:'M3 6h18v12H3zM3 10h18M7 15h4', jar:'M8 3h8M7 6h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 11h10', gem:'M6 4h12l3 5-9 11L3 9zM3 9h18', users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6' };
+    const H = [
+      { key:'bank', name:'Bank', total:'৳ 2,20,700', sub:'Dutch-Bangla, Payoneer', c:'#5B4FE6', on:'#FFFFFF', i:I.bank, lines:[{ n:'Dutch-Bangla Bank', v:'৳ 1,42,500' }, { n:'Payoneer, USD 640', v:'৳ 78,200' }] },
+      { key:'wallets', name:'Mobile wallets', total:'৳ 21,450', sub:'bKash, Nagad', c:'#EE5DA8', on:'#2E0618', i:I.phone, lines:[{ n:'bKash', v:'৳ 18,350' }, { n:'Nagad', v:'৳ 3,100' }] },
+      { key:'cash', name:'Cash', total:'৳ 6,200', sub:'In wallet', c:'#2BD4A0', on:'#062A1F', i:I.wallet, lines:[] },
+      { key:'card', name:'Credit card', total:'−৳ 8,400', sub:'Due in 3 days', alert:true, c:'#F26B5B', on:'#2E0A06', i:I.card, lines:[{ n:'Visa, limit ৳ 50,000', v:'৳ 8,400 used' }, { n:'Minimum due on 28 Nov', v:'৳ 840' }] },
+      { key:'savings', name:'Savings', total:'৳ 1,20,000', sub:'DPS, matures Mar 2028', c:'#7C3AED', on:'#FFFFFF', i:I.jar, lines:[{ n:'DPS, ৳ 5,000 a month', v:'24 of 60 paid' }, { n:'At maturity', v:'৳ [AMOUNT]' }] },
+      { key:'loans', name:'Loans', total:'+৳ 14,500', sub:'Karim 12 days late', alert:true, c:'#3BA4F5', on:'#04213A', i:I.users, lines:[{ n:'Karim owes you', v:'৳ 15,000' }, { n:'You owe Rafiq bhai', v:'৳ 12,500' }] },
+      { key:'gold', name:'Gold and ornaments', total:'4 ভরি 6 আনা', sub:'4 items, worth ৳ [VALUE]', c:'#E9C46A', on:'#2B2105', i:I.gem, lines:[{ n:'Wedding necklace, 22K', v:'2 ভরি 4 আনা' }, { n:'Bangles, 22K', v:'1 ভরি 8 আনা' }, { n:'Ring and earrings', v:'10 আনা' }] }
+    ].map(h => Object.assign({ alert:false, subColor: h.alert ? 'var(--red)' : 'var(--text2)', dot: h.alert ? 'var(--red)' : 'transparent' }, h, { subColor: h.alert ? 'var(--red)' : 'var(--text2)', dot: h.alert ? 'var(--red)' : 'transparent' }));
+    const owners = ['Household','Self','Wife','Mother'].map((label, i) => ({ label, on: i === 0 ? 'true' : 'false',
+      bg: i === 0 ? 'var(--ink)' : 'transparent', fg: i === 0 ? 'var(--onInk)' : 'var(--text)', border: i === 0 ? '0' : '1px solid var(--line)',
+      font: i === 0 ? '700 13px Inter, sans-serif' : '600 13px Inter, sans-serif' }));
+    const navTabs = [['Today','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['Plan','M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],['Money','M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18']].map(([label, i]) => {
+      const on = label === 'Money';
+      return { label, i, on, href: label + '.dc.html', cur: on ? 'page' : 'false', pad: on ? '18px' : '14px', pill: on ? (dark ? '#F2EFE6' : '#FFFDF8') : 'transparent', c: on ? '#1B1B2F' : (dark ? '#ABA9BD' : '#C9C7D6') };
+    });
+    const s = this.state;
+    const pick = k => H.find(h => h.key === k);
+    const setPlace = (k, where) => this.setState({ place: Object.assign({}, s.place, { [k]: where }), front: where === 'stack' ? k : s.front });
+    const order = ['bank','wallets','cash','card','savings','loans','gold'];
+    const boxKeys = order.filter(k => s.place[k] === 'box');
+    const stackKeys = order.filter(k => s.place[k] === 'stack');
+    const boxes = boxKeys.map(k => {
+      const h = pick(k), many = h.lines.length > 1;
+      return Object.assign({}, h, { w: many ? '276px' : '176px', span: 'auto', dir: many ? 'row' : 'column', align: many ? 'center' : 'flex-start',
+        bg:'var(--card)', totalColor:'var(--text)', sub: many ? h.lines.length + ' accounts' : h.sub,
+        lines: many ? h.lines : [], canMove: s.edit, move: () => setPlace(k, 'box' === s.place[k] ? 'stack' : 'box') });
+    });
+    if (s.place.card === 'stack') {
+      boxes.push({ name:'Card bill due', total:'৳ 840 min', totalColor:'var(--red)', sub:'Due 28 Nov, ৳ 8,400 used', subColor:'var(--red)', c:'#F26B5B', on:'#2E0A06', i:'M3 6h18v12H3zM3 10h18M7 15h4',
+        w:'176px', span:'auto', dir:'column', align:'flex-start', bg:'var(--card)', lines:[], canMove:false, move: () => {} });
+    }
+    const front = stackKeys.includes(s.front) ? s.front : stackKeys[stackKeys.length - 1];
+    const behind = stackKeys.filter(k => k !== front);
+    const stack = behind.map((k, i) => Object.assign({}, pick(k), { top: (i * 50) + 'px', h:'110px', lines:[], exp:'false', aria:'Show ' + pick(k).name,
+      canMove: s.edit, move: () => setPlace(k, 'box'), pick: () => this.setState({ front: k }) }));
+    if (front) stack.push(Object.assign({}, pick(front), { top: (behind.length * 50) + 'px', h:'190px', exp:'true', aria: pick(front).name + ' is open',
+      canMove: s.edit, move: () => setPlace(front, 'box'), pick: () => {} }));
+    const stackH = (front ? behind.length * 50 + 190 : 0) + 'px';
+    const totals = { bank:220700, wallets:21450, cash:6200 };
+    const boxTotal = '৳ ' + boxKeys.reduce((a, k) => a + (totals[k] || 0), 0).toLocaleString('en-IN');
+    return { vars, owners, navTabs, navBg: dark ? '#2A2E46' : '#1B1B2F', boxes, stack, stackH, boxTotal, edit: s.edit,
+      editOn: s.edit ? 'true' : 'false', editLabel: s.edit ? 'Done' : 'Arrange', editBg: s.edit ? 'var(--primary)' : 'var(--card)', editFg: s.edit ? 'var(--onPrimary)' : 'var(--text)',
+      toggleEdit: () => this.setState({ edit: !s.edit }) };
+  }
+}
+</script>
+</body>
+</html>

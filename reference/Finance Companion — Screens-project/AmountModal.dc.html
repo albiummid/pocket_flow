@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Enter amount</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; color: var(--text)">
+  <div style="position: absolute; inset: 0">
+    <dc-import name="AddTransaction" dark="{{dark}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div style="position: absolute; inset: 0; background: var(--scrim)"></div>
+
+  <div role="dialog" aria-label="Enter amount" style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg); border-radius: 32px 32px 0 0; padding: 12px 20px 22px; display: flex; flex-direction: column; gap: 16px">
+    <span style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--border)"></span>
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 20px; font-weight: 800">Enter amount</span>
+      <button style="height: 36px; padding: 0 10px 0 14px; border-radius: 18px; border: 0; background: var(--card); color: var(--text); display: flex; align-items: center; gap: 4px; font: 800 13px Inter, sans-serif">BDT ৳
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 0 4px">
+      <span style="font-size: 52px; font-weight: 800; letter-spacing: -1.5px">1,240</span>
+      <span style="width: 3px; height: 44px; border-radius: 2px; background: var(--primary)"></span>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 8px">
+      <sc-for list="{{ops}}" as="o" hint-placeholder-count="4">
+        <button aria-label="{{o.aria}}" style="width: 52px; height: 36px; border-radius: 18px; border: 0; background: var(--card2); color: var(--text); font: 700 18px Inter, sans-serif">{{o.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+        <button aria-label="{{k.aria}}" style="height: 58px; border-radius: 29px; border: 0; background: var(--card); color: var(--text); font: 700 24px Inter, sans-serif">{{k.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: center">
+      <a href="AddTransaction.dc.html" aria-label="Cancel" style="width: 52px; height: 52px; border-radius: 26px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+      <a href="AddTransaction.dc.html" style="flex: 1; height: 52px; border-radius: 26px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 16px; font-weight: 800">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Enter</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg:'#0B0C18', card:'#1C2036', card2:'#272C48', border:'#2E3352', text:'#F1F2FA', primary:'#7B72F0', onPrimary:'#0B0C18', scrim:'rgba(0,0,0,0.62)' }
+      : { bg:'#FFFFFF', card:'#F1F2F7', card2:'#E6E8F2', border:'#E3E5EF', text:'#12142B', primary:'#4338CA', onPrimary:'#FFFFFF', scrim:'rgba(18,20,43,0.45)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const ops = [['+','Plus'],['−','Minus'],['×','Times'],['÷','Divide']].map(([label, aria]) => ({ label, aria }));
+    const keys = ['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k => ({ label:k, aria: k === '⌫' ? 'Delete' : k === '.' ? 'Decimal point' : k }));
+    return { vars, dark, ops, keys };
+  }
+}
+</script>
+</body>
+</html>

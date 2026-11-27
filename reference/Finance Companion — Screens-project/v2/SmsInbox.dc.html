@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payments from SMS</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Today.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="flex: 1; font-size: 22px; font-weight: 800">From your SMS</span>
+    <span style="font-size: 13px; font-weight: 700; color: var(--text2)">1 of 3</span>
+  </div>
+
+  <div style="position: relative; height: 470px">
+    <span style="position: absolute; left: 22px; right: 22px; top: 24px; bottom: -16px; border-radius: 20px; background: var(--card2)"></span>
+    <span style="position: absolute; left: 11px; right: 11px; top: 12px; bottom: -8px; border-radius: 20px; background: var(--card2); opacity: 0.75"></span>
+    <div style="position: absolute; inset: 0; border-radius: 20px; background: var(--paper); border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 14px; transform: rotate(-2deg) translateX(14px)">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="height: 28px; padding: 0 10px; border-radius: 8px; background: #EE5DA8; color: #2E0618; font-size: 12px; font-weight: 700; display: flex; align-items: center">bKash</span>
+        <span style="font-size: 12px; font-weight: 700; color: var(--text2)">Today, 7:38 PM</span>
+      </div>
+      <span style="font-size: 13px; line-height: 1.55; color: var(--text2); background: var(--card); border-radius: 12px; padding: 12px; background-image: repeating-linear-gradient(transparent 0 19px, var(--line) 19px 20px)">You have paid Tk 1,240.00 to Shwapno, 01XXXXXXXXX. Fee Tk 0.00. Balance Tk 18,350.00. TrxID [TRX ID] at 25/11/2026 19:38</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Saved as</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{fields}}" as="f" hint-placeholder-count="4">
+          <button style="border: 0; border-radius: 12px; background: var(--card); color: var(--text); padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; text-align: left; font-family: Inter, sans-serif">
+            <span style="font-size: 12px; font-weight: 700; color: var(--text2)">{{f.k}}</span>
+            <span style="font-size: 15px; font-weight: 700">{{f.v}}</span>
+          </button>
+        </sc-for>
+      </div>
+      <label style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; margin-top: auto">
+        <input type="checkbox" checked="" style="width: 20px; height: 20px; accent-color: var(--primaryText)">Always save Shwapno as Groceries without asking</label>
+    </div>
+    <span style="position: absolute; right: 10px; top: 30px; height: 34px; padding: 0 12px; border: 2.5px solid var(--mintText); border-radius: 8px; color: var(--mintText); font-size: 14px; font-weight: 700; display: flex; align-items: center; transform: rotate(10deg)">SAVE</span>
+  </div>
+
+  <span style="text-align: center; font-size: 12px; font-weight: 600; color: var(--text2)">Swipe right to save, left to ignore</span>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin-top: auto">
+    <button style="height: 52px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); color: var(--text); font: 700 14px Inter, sans-serif">Ignore</button>
+    <button style="height: 52px; border-radius: 14px; border: 0; background: var(--card); color: var(--text); font: 700 14px Inter, sans-serif">Edit</button>
+    <button style="height: 52px; border-radius: 14px; border: 0; background: var(--primary); color: var(--onPrimary); font: 700 14px Inter, sans-serif">Save</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', card2:'#1C1C20', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', mintText:'#3EE0AE', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', card2:'#E9E0E5', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', mintText:'#047857', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const fields = [
+      { k:'Amount', v:'৳ 1,240' },
+      { k:'Paid to', v:'Shwapno' },
+      { k:'Category', v:'Groceries' },
+      { k:'From', v:'bKash' }
+    ];
+    return { vars, fields };
+  }
+}
+</script>
+</body>
+</html>

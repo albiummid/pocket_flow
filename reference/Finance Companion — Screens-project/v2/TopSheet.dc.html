@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, 'Noto Sans Bengali', sans-serif; color: var(--text)">
+  <div style="position: absolute; inset: 0"><dc-import name="Today" dark="{{dark}}" hint-size="390px,844px"></dc-import></div>
+  <div style="position: absolute; inset: 0; background: var(--scrim)"></div>
+
+  <div role="dialog" aria-label="Menu" style="position: absolute; left: 0; right: 0; top: 0; background: var(--paper); border-radius: 0 0 28px 28px; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.25)">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 22px; font-weight: 800">Menu</span>
+      <a href="Today.dc.html" aria-label="Close menu" style="width: 44px; height: 44px; border-radius: 22px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px">
+      <sc-for list="{{tiles}}" as="m" hint-placeholder-count="8">
+        <a href="{{m.href}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: var(--text); font-size: 12px; font-weight: 700; text-align: center">
+          <span style="width: 60px; height: 60px; border-radius: 20px; background: {{m.g}}; color: {{m.on}}; box-shadow: 0 6px 14px {{m.sh}}; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.i}}"></path></svg></span>
+          {{m.label}}</a>
+      </sc-for>
+    </div>
+
+    <div style="background: var(--card); border-radius: 20px; padding: 0 14px">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 52px; border-bottom: 1px solid var(--line)">
+        <span style="font-size: 15px; font-weight: 700">Dark mode</span>
+        <button role="switch" aria-checked="{{darkLabel}}" aria-label="Dark mode" style="width: 48px; height: 28px; border-radius: 14px; border: 0; padding: 3px; background: {{track}}; display: flex; justify-content: {{knobSide}}">
+          <span style="width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF"></span>
+        </button>
+      </div>
+      <a href="TodayHidden.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 52px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text)">
+        <span style="font-size: 15px; font-weight: 700">Hide amounts</span>
+        <span aria-hidden="true" style="width: 48px; height: 28px; border-radius: 14px; padding: 3px; box-sizing: border-box; background: var(--line); display: flex; justify-content: flex-start"><span style="width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF"></span></span>
+      </a>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px 0">
+        <span style="height: 44px; border-radius: 14px; background: var(--paper); display: flex; flex-direction: column; justify-content: center; padding: 0 12px"><span style="font-size: 12px; font-weight: 600; color: var(--text2)">Currency</span><span style="font-size: 14px; font-weight: 700">BDT ৳</span></span>
+        <span style="height: 44px; border-radius: 14px; background: var(--paper); display: flex; flex-direction: column; justify-content: center; padding: 0 12px"><span style="font-size: 12px; font-weight: 600; color: var(--text2)">Language</span><span style="font-size: 14px; font-weight: 700">English</span></span>
+        <a href="Settings.dc.html" style="height: 44px; border-radius: 14px; background: var(--paper); color: var(--primaryText); display: flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 14px; font-weight: 700">All settings
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', scrim:'rgba(0,0,0,0.62)', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', scrim:'rgba(27,27,47,0.45)', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const lg = (x, y) => 'linear-gradient(135deg, ' + x + ' 0%, ' + y + ' 100%)';
+    const tiles = [
+      { label:'Budgets', href:'Budgets.dc.html', g: lg('#3A2FB8', '#6E5FF0'), on:'#FFFFFF', sh:'rgba(58,47,184,0.35)', i:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6' },
+      { label:'Loans', href:'MoneyAssets.dc.html', g: lg('#6CC0FA', '#2E86D6'), on:'#04213A', sh:'rgba(46,134,214,0.3)', i:'M7 7h13l-4-4M17 17H4l4 4' },
+      { label:'Jewelry', href:'/Jewelry.dc.html', g: lg('#F8DB7E', '#C8922A'), on:'#2B2105', sh:'rgba(200,146,42,0.3)', i:'M6 4h12l3 5-9 11L3 9zM3 9h18' },
+      { label:'Insights', href:'Insights.dc.html', g: lg('#1FCF9C', '#5BF0CC'), on:'#062A1F', sh:'rgba(31,207,156,0.3)', i:'M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.5 9H15z' },
+      { label:'Categories', href:'Categories.dc.html', g: lg('#E6489A', '#A3124F'), on:'#FFFFFF', sh:'rgba(163,18,79,0.35)', i:'M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01' },
+      { label:'Planned', href:'Planned.dc.html', g: lg('#FFB070', '#E8662C'), on:'#2A0E02', sh:'rgba(232,102,44,0.3)', i:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 15l2 2 4-4' },
+      { label:'Import', href:'/Import.dc.html', g: lg('#7B4BDB', '#4B2A99'), on:'#FFFFFF', sh:'rgba(75,42,153,0.35)', i:'M12 4v12M7 11l5 5 5-5M5 20h14' },
+      { label:'Zakat', href:'#', g: lg('#D9483A', '#F59A6B'), on:'#2E0A06', sh:'rgba(217,72,58,0.3)', i:'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' }
+    ];
+    return { vars, dark, tiles, darkLabel: dark ? 'true' : 'false', track: dark ? 'var(--primary)' : 'var(--line)', knobSide: dark ? 'flex-end' : 'flex-start' };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Update needed</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; color: var(--text)">
+  <div style="position: absolute; inset: 0">
+    <dc-import name="Main" dark="{{dark}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div style="position: absolute; inset: 0; background: var(--scrim)"></div>
+
+  <div role="dialog" aria-label="Update needed" style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg); border-radius: 32px 32px 0 0; padding: 24px 20px 22px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="width: 52px; height: 52px; border-radius: 26px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"></path></svg></span>
+      <span style="font-size: 22px; font-weight: 800; line-height: 1.2">Update needed to continue</span>
+    </div>
+    <span style="font-size: 14px; color: var(--text2); line-height: 1.5">Version 1.3.0 can show wrong balances after a transfer. 1.4.2 fixes it.</span>
+
+    <div style="background: var(--card); border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; font-size: 13px">
+        <span style="font-weight: 800">Downloading 1.4.2</span>
+        <span style="font-weight: 600; color: var(--text2)">18.4 of 31.0 MB</span>
+      </div>
+      <span style="height: 10px; border-radius: 5px; background: var(--card2); display: block"><span style="display: block; width: 59%; height: 10px; border-radius: 5px; background: var(--primary)"></span></span>
+      <span style="font-size: 12px; font-weight: 600; color: var(--text2)">Checked for tampering before it installs</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 15px; font-weight: 800">What's new</span>
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="3">
+        <span style="display: flex; gap: 10px; font-size: 14px; font-weight: 500">
+          <span style="width: 22px; height: 22px; border-radius: 11px; background: #2BD4A0; color: #062A1F; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>{{n.text}}</span>
+      </sc-for>
+    </div>
+
+    <span style="font-size: 13px; font-weight: 600; color: var(--text2); line-height: 1.45">Your transactions, accounts and jewelry records stay on this phone and carry over.</span>
+
+    <div style="display: flex; gap: 10px">
+      <button style="flex: 1; height: 52px; border-radius: 26px; border: 0; background: var(--card); color: var(--text); font: 800 14px Inter, sans-serif">Export backup</button>
+      <button style="flex: 1.3; height: 52px; border-radius: 26px; border: 0; background: var(--primary); color: var(--onPrimary); font: 800 15px Inter, sans-serif">Install when ready</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg:'#0B0C18', card:'#1C2036', card2:'#272C48', text:'#F1F2FA', text2:'#A9AECB', primary:'#7B72F0', onPrimary:'#0B0C18', scrim:'rgba(0,0,0,0.7)' }
+      : { bg:'#FFFFFF', card:'#F1F2F7', card2:'#E6E8F2', text:'#12142B', text2:'#5A5F7D', primary:'#4338CA', onPrimary:'#FFFFFF', scrim:'rgba(18,20,43,0.55)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const notes = [
+      { text:'Correct balances after bKash and bank transfers' },
+      { text:'Zakat calculator now counts silver' },
+      { text:'Faster import of large Monefy and Spendee files' }
+    ];
+    return { vars, dark, notes };
+  }
+}
+</script>
+</body>
+</html>

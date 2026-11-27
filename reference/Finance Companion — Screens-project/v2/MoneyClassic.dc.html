@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Money, Classic</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; gap: 6px">
+      <sc-for list="{{owners}}" as="o" hint-placeholder-count="4">
+        <button aria-pressed="{{o.on}}" style="height: 34px; padding: 0 12px; border-radius: 10px; border: {{o.border}}; box-sizing: border-box; background: {{o.bg}}; color: {{o.fg}}; font: {{o.font}}">{{o.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="background: var(--ink); color: var(--onInk); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <span style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <span style="font-size: 12px; font-weight: 700; opacity: 0.8">{{card.label}}</span>
+          <span style="font-size: 36px; font-weight: 800">{{card.amount}}</span>
+          <span style="font-size: 12px; font-weight: 600; opacity: 0.8">{{card.sub}}</span>
+        </span>
+        <button aria-label="{{card.addLabel}}" style="width: 48px; height: 48px; border-radius: 16px; border: 0; background: rgba(255,255,255,0.16); color: inherit; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+      </span>
+      <sc-for list="{{card.cols}}" as="cc" hint-placeholder-count="3">
+        <span style="display: flex; flex-direction: column"><span style="font-size: 12px; opacity: 0.8">{{cc.k}}</span><span style="font-size: 14px; font-weight: 700">{{cc.v}}</span></span>
+      </sc-for>
+    </div>
+
+    <sc-for list="{{sections}}" as="s" hint-placeholder-count="3">
+      <div style="display: flex; flex-direction: column">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 4px">
+          <span style="font-size: 15px; font-weight: 700">{{s.title}}</span>
+          <span style="font-size: 13px; font-weight: 700; color: var(--text2)">{{s.total}}</span>
+        </div>
+        <div style="position: relative; border-top: 1px solid var(--line)">
+          <span style="position: absolute; left: 40px; top: 0; bottom: 0; width: 1px; background: var(--margin)"></span>
+          <span style="position: absolute; left: 44px; top: 0; bottom: 0; width: 1px; background: var(--margin)"></span>
+          <sc-for list="{{s.rows}}" as="r" hint-placeholder-count="2">
+            <a href="{{r.href}}" onClick="{{r.tap}}" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; height: 46px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text)">
+              <span style="width: 26px; height: 26px; border-radius: 8px; background: {{r.c}}; color: {{r.on}}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{r.tag}}</span>
+              <span style="padding-left: 16px; display: flex; flex-direction: column; gap: 1px; min-width: 0">
+                <span style="font-size: 14px; font-weight: 700">{{r.name}}</span>
+                <span style="font-size: 12px; font-weight: 600; color: {{r.subColor}}">{{r.sub}}</span>
+              </span>
+              <span style="font-size: 14px; font-weight: 700; color: {{r.amtColor}}">{{r.amount}}</span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 88px; bottom: 16px; height: 64px; box-sizing: border-box; border-radius: 32px; background: {{navBg}}; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: 0 10px 28px rgba(27,27,47,0.22)">
+    <sc-for list="{{navTabs}}" as="tb" hint-placeholder-count="4">
+      <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.cur}}" style="height: 48px; padding: 0 {{tb.pad}}; border-radius: 24px; background: {{tb.pill}}; color: {{tb.c}}; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tb.i}}"></path></svg>
+        <sc-if value="{{tb.on}}" hint-placeholder-val="{{ false }}"><span>{{tb.label}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <a href="AddMenu.dc.html" aria-label="Add transaction" style="position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 32px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 28px var(--glow)">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["money","assets"],"default":"money"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const view = this.props.view ?? 'money';
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', margin:'#8F2D42', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#1F1F24', onInk:'#F4F1F2', red:'#FF7A70', mintText:'#3EE0AE', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', margin:'#E2574C', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', red:'#B3261E', mintText:'#047857', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const I = { bank:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18', phone:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', wallet:'M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13h.01', card:'M3 6h18v12H3zM3 10h18M7 15h4', jar:'M8 3h8M7 6h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 11h10', gem:'M6 4h12l3 5-9 11L3 9zM3 9h18', users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6' };
+    const owners = ['Household','Self','Wife','Mother'].map((label, i) => ({ label, on: i === 0 ? 'true' : 'false',
+      bg: i === 0 ? 'var(--ink)' : 'transparent', fg: i === 0 ? 'var(--onInk)' : 'var(--text)', border: i === 0 ? '0' : '1px solid var(--line)',
+      font: i === 0 ? '700 13px Inter, sans-serif' : '600 13px Inter, sans-serif' }));
+    const navTabs = [['Today','Today.dc.html','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['Plan','Plan.dc.html','M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],['Money','MoneyClassic.dc.html','M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18'],['Assets','MoneyClassicAssets.dc.html','M6 4h12l3 5-9 11L3 9zM3 9h18']].map(([label, href, i]) => {
+      const on = (label === 'Money' && view === 'money') || (label === 'Assets' && view === 'assets');
+      return { label, href, i, on, cur: on ? 'page' : 'false', pad: on ? '16px' : '12px', pill: on ? '#3A1621' : 'transparent', c: on ? '#F48BA7' : (dark ? '#A9A6AD' : '#C9C7D6') };
+    });
+    const navBg = dark ? '#17171A' : '#1B1B2F';
+    const row = (r) => Object.assign({ href:'AccountDetail.dc.html', tap: () => {}, subColor:'var(--text2)', amtColor:'var(--text)' }, r);
+    const moneySections = [
+      { title:'Accounts', total:'৳ 2,48,350', rows: [
+        row({ tag:'DB', c:'#5B4FE6', on:'#FFFFFF', name:'Dutch-Bangla Bank', sub:'৳ 70,000 reserved for goals', amount:'৳ 1,42,500' }),
+        row({ tag:'bK', c:'#EE5DA8', on:'#2E0618', name:'bKash', sub:'৳ 15,000 reserved', amount:'৳ 18,350' }),
+        row({ tag:'৳', c:'#2BD4A0', on:'#062A1F', name:'Cash and Nagad', sub:'2 wallets', amount:'৳ 9,300' }),
+        row({ tag:'$', c:'#3BA4F5', on:'#04213A', name:'Payoneer', sub:'USD 640', amount:'৳ 78,200' }) ] },
+      { title:'Credit card', total:'', rows: [
+        row({ tag:'V', c:'#F26B5B', on:'#2E0A06', name:'Visa', sub:'Due 28 Nov, minimum ৳ 840', subColor:'var(--red)', amount:'−৳ 8,400', amtColor:'var(--red)', href:'DuePopup.dc.html' }) ] }
+    ];
+    const assetSections = [
+      { title:'Money', total:'', rows: [
+        row({ tag:'৳', c:'#5B4FE6', on:'#FFFFFF', name:'Bank, wallets, cash', sub:'Open the Money tab', amount:'৳ 2,48,350', href:'MoneyClassic.dc.html' }) ] },
+      { title:'Gold and savings', total:'', rows: [
+        row({ tag:'G', c:'#E9C46A', on:'#2B2105', name:'Gold, 4 items', sub:'4 ভরি 6 আনা, worth ৳ [VALUE]', amount:'View', href:'/JewelryDetail.dc.html' }),
+        row({ tag:'D', c:'#7C3AED', on:'#FFFFFF', name:'DPS, Dutch-Bangla', sub:'Matures Mar 2028', amount:'৳ 1,20,000', href:'#' }) ] },
+      { title:'Loans', total:'+৳ 14,500 net', rows: [
+        row({ tag:'K', c:'#3BA4F5', on:'#04213A', name:'Karim owes you', sub:'12 days late', subColor:'var(--red)', amount:'৳ 15,000', amtColor:'var(--mintText)', href:'#' }),
+        row({ tag:'S', c:'#7C3AED', on:'#FFFFFF', name:'Sumon owes you', sub:'Due 30 Nov', amount:'৳ 12,000', amtColor:'var(--mintText)', href:'#' }),
+        row({ tag:'R', c:'#F5A524', on:'#2E1C00', name:'You owe Rafiq bhai', sub:'Due 15 Dec', amount:'৳ 12,500', amtColor:'var(--red)', href:'#' }) ] }
+    ];
+    const isMoney = view === 'money';
+    const card = isMoney
+      ? { label:'Available', addLabel:'Add account', amount:'৳ 2,48,350', sub:'Bank, wallets and cash', cols:[{ k:'Free', v:'৳ 1,63,350' }, { k:'Reserved', v:'৳ 85,000' }, { k:'Card owed', v:'৳ 8,400' }] }
+      : { label:'Net worth', addLabel:'Add asset', amount:'৳ 3,74,450', sub:'plus 4 ভরি 6 আনা of gold', cols:[{ k:'You own', v:'৳ 3,95,350' }, { k:'You owe', v:'৳ 20,900' }, { k:'Savings', v:'৳ 1,20,000' }] };
+    return { vars, owners, navTabs, navBg, card, sections: isMoney ? moneySections : assetSections };
+  }
+}
+</script>
+</body>
+</html>

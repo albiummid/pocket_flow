@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Customize</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 1300px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+
+  <div style="height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 20px 0 8px; border-bottom: 1px solid var(--line)">
+    <a href="Settings.dc.html" aria-label="Back to settings" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: {{accent}}; text-decoration: none">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="font-size: 22px; font-weight: 700">Customize</span>
+  </div>
+
+  <div style="padding: 14px 20px; border-bottom: 1px solid var(--line)">
+    <div role="img" aria-label="Preview of your choices" style="display: flex; align-items: center; gap: 12px; border-radius: 18px; border: 1px solid var(--line); padding: 12px 14px; background-image: {{pv.lines}}">
+      <span style="width: 42px; height: 42px; border-radius: 14px; background: {{pv.tileBg}}; color: {{pv.tileFg}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01"></path></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 700">Weekly bazar</span>
+        <span style="font-size: 12px; font-weight: 600; color: var(--text2)">{{pv.sub}}</span>
+      </span>
+      <span style="font-size: 16px; font-weight: 700">{{pv.amount}}</span>
+    </div>
+  </div>
+
+  <button onClick="{{cycleTheme}}" aria-label="Theme: {{themeValue}}. Tap to change" style="display: flex; width: 100%; height: 64px; align-items: center; justify-content: space-between; padding: 0 20px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif">
+    <span style="font-size: 16px; font-weight: 700">Theme</span>
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--text2)">{{themeValue}}
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
+  </button>
+
+  <sc-for list="{{appearToggles}}" as="tg" hint-placeholder-count="1">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line)">
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 700">{{tg.name}}</span>
+        <span style="font-size: 13px; font-weight: 500; color: var(--text2)">{{tg.sub}}</span>
+      </span>
+      <button role="switch" aria-checked="{{tg.checked}}" aria-label="{{tg.name}}" onClick="{{tg.flip}}" style="width: 52px; height: 30px; border-radius: 15px; border: 0; padding: 3px; background: {{tg.track}}; display: flex; justify-content: {{tg.knob}}; flex-shrink: 0">
+        <span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF"></span></button>
+    </div>
+  </sc-for>
+
+  <div style="padding: 18px 20px 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px">
+    <span style="font-size: 16px; font-weight: 700">Category icon style</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{iconOpts}}" as="o" hint-placeholder-count="2">
+        <button aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: Inter, sans-serif">
+          <span style="display: flex; gap: 6px">
+            <sc-for list="{{o.tiles}}" as="ti" hint-placeholder-count="3">
+              <span style="width: 44px; height: 44px; border-radius: 14px; background: {{ti.bg}}; color: {{ti.fg}}; display: flex; align-items: center; justify-content: center">
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ti.i}}"></path></svg></span>
+            </sc-for>
+          </span>
+          <span style="height: 36px; padding: 0 16px; border-radius: 12px; background: {{o.labelBg}}; color: {{o.labelFg}}; display: flex; align-items: center; font-size: 14px; font-weight: 700; letter-spacing: 0.04em">{{o.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding: 18px 20px 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px">
+    <span style="font-size: 16px; font-weight: 700">Accent color</span>
+    <div style="display: flex; justify-content: center; gap: 20px">
+      <sc-for list="{{mains}}" as="a" hint-placeholder-count="4">
+        <button aria-label="{{a.name}}" aria-pressed="{{a.on}}" onClick="{{a.pick}}" style="width: 52px; height: 52px; border-radius: 26px; border: 0; background: {{a.c}}; box-shadow: {{a.ring}}; padding: 0"></button>
+      </sc-for>
+    </div>
+    <span style="font-size: 14px; font-weight: 600; color: var(--text2)">More colors</span>
+    <div style="display: grid; grid-template-columns: repeat(6, 44px); justify-content: space-between; row-gap: 14px">
+      <sc-for list="{{more}}" as="a" hint-placeholder-count="18">
+        <button aria-label="{{a.name}}" aria-pressed="{{a.on}}" onClick="{{a.pick}}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: {{a.c}}; box-shadow: {{a.ring}}; padding: 0"></button>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-for list="{{displayToggles}}" as="tg" hint-placeholder-count="2">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line)">
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 16px; font-weight: 700">{{tg.name}}</span>
+        <span style="font-size: 13px; font-weight: 500; color: var(--text2)">{{tg.sub}}</span>
+      </span>
+      <button role="switch" aria-checked="{{tg.checked}}" aria-label="{{tg.name}}" onClick="{{tg.flip}}" style="width: 52px; height: 30px; border-radius: 15px; border: 0; padding: 3px; background: {{tg.track}}; display: flex; justify-content: {{tg.knob}}; flex-shrink: 0">
+        <span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF"></span></button>
+    </div>
+  </sc-for>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: 64px; border-bottom: 1px solid var(--line)">
+    <span style="font-size: 16px; font-weight: 700">Number style</span>
+    <span role="radiogroup" aria-label="Number style" style="display: flex; background: var(--card); border-radius: 12px; padding: 3px; gap: 2px">
+      <sc-for list="{{numStyles}}" as="o" hint-placeholder-count="2">
+        <button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="height: 34px; padding: 0 12px; border: 0; border-radius: 9px; background: {{o.bg}}; color: {{o.fg}}; font: {{o.font}}">{{o.label}}</button>
+      </sc-for>
+    </span>
+  </div>
+
+  <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 16px; font-weight: 700">Money tab style</span>
+      <span style="font-size: 13px; font-weight: 500; color: var(--text2)">How accounts, gold and loans are shown</span>
+    </span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button aria-pressed="{{classicOn}}" onClick="{{pickClassic}}" style="border-radius: 16px; border: {{classicBorder}}; box-sizing: border-box; background: var(--paper); padding: 10px; display: flex; flex-direction: column; gap: 8px; font-family: Inter, sans-serif">
+        <span style="position: relative; display: flex; flex-direction: column; width: 100%; border-top: 1px solid var(--line)">
+          <span style="position: absolute; left: 18px; top: 0; bottom: 0; width: 1px; background: #E2574C"></span>
+          <span style="position: absolute; left: 21px; top: 0; bottom: 0; width: 1px; background: #E2574C"></span>
+          <span style="height: 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 4px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #5B4FE6"></span><span style="flex: 1; height: 5px; border-radius: 3px; background: var(--line)"></span><span style="width: 18px; height: 5px; border-radius: 3px; background: var(--text2)"></span></span>
+          <span style="height: 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 4px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #EE5DA8"></span><span style="flex: 1; height: 5px; border-radius: 3px; background: var(--line)"></span><span style="width: 14px; height: 5px; border-radius: 3px; background: var(--text2)"></span></span>
+          <span style="height: 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; padding: 0 4px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #E9C46A"></span><span style="flex: 1; height: 5px; border-radius: 3px; background: var(--line)"></span><span style="width: 20px; height: 5px; border-radius: 3px; background: var(--text2)"></span></span>
+        </span>
+        <span style="text-align: left; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 14px; font-weight: 700; color: var(--text)">Classic</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--text2)">One ledger list</span>
+        </span>
+      </button>
+      <button aria-pressed="{{modernOn}}" onClick="{{pickModern}}" style="border-radius: 16px; border: {{modernBorder}}; box-sizing: border-box; background: var(--paper); padding: 10px; display: flex; flex-direction: column; gap: 8px; font-family: Inter, sans-serif">
+        <span style="display: flex; flex-direction: column; gap: 5px; width: 100%; height: 66px">
+          <span style="display: flex; gap: 5px"><span style="width: 56%; height: 24px; border-radius: 7px; background: var(--card)"></span><span style="flex: 1; height: 24px; border-radius: 7px; background: var(--card)"></span></span>
+          <span style="position: relative; height: 37px">
+            <span style="position: absolute; left: 0; right: 0; top: 0; height: 18px; border-radius: 7px; background: #F26B5B"></span>
+            <span style="position: absolute; left: 0; right: 0; top: 8px; height: 18px; border-radius: 7px; background: #7C3AED"></span>
+            <span style="position: absolute; left: 0; right: 0; top: 16px; height: 21px; border-radius: 7px; background: #E9C46A"></span>
+          </span>
+        </span>
+        <span style="text-align: left; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 14px; font-weight: 700; color: var(--text)">Modern</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--text2)">Boxes and cards</span>
+        </span>
+      </button>
+    </div>
+    <sc-if value="{{isModern}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 15px; font-weight: 700">Modern layout</span>
+        <span role="radiogroup" aria-label="Modern layout" style="display: flex; background: var(--card); border-radius: 12px; padding: 3px; gap: 2px">
+          <sc-for list="{{layouts}}" as="o" hint-placeholder-count="3">
+            <button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="height: 34px; padding: 0 11px; border: 0; border-radius: 9px; background: {{o.bg}}; color: {{o.fg}}; font: {{o.font}}">{{o.label}}</button>
+          </sc-for>
+        </span>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, black: false, lines: true, decimals: false, icon: 'Simple', accent: null, num: 'lakh', layout: 'mixed', moneyStyle: 'modern' };
+  }
+  lum(h) {
+    const c = h.replace('#', '');
+    const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4));
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  renderVals() {
+    const s = this.state;
+    const dark = s.theme ? s.theme === 'Dark' : (this.props.dark ?? false);
+    const t = dark
+      ? { paper: s.black ? '#000000' : '#0A0A0C', card: s.black ? '#101012' : '#151518', line: s.black ? '#1E1E22' : '#26262B', text:'#F4F1F2', text2:'#A9A6AD' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const defAccent = '#C9385A';
+    const accent = s.accent || defAccent;
+    const L = this.lum(accent);
+    const onAccent = (1.05 / (L + 0.05)) >= ((L + 0.05) / 0.062) ? '#FFFFFF' : '#1B1B2F';
+    const ring = c => c.toLowerCase() === accent.toLowerCase() ? '0 0 0 3px var(--paper), 0 0 0 5px ' + c : 'none';
+    const dot = ([name, c]) => ({ name, c, on: c.toLowerCase() === accent.toLowerCase() ? 'true' : 'false', ring: ring(c), pick: () => this.setState({ accent: c }) });
+    const mains = [['Indigo','#4338CA'],['Crimson','#C9385A'],['Teal','#0F766E'],['Amber','#B45309']].map(dot);
+    const more = [['Brick','#B3261E'],['Rose','#D6456F'],['Orange','#D9631E'],['Gold','#B8860B'],['Olive','#6B8E23'],['Green','#2E9E5B'],
+                  ['Jade','#0F9D84'],['Cyan','#1294B8'],['Blue','#1E6FD0'],['Royal','#3B5BDB'],['Purple','#7C3AED'],['Orchid','#A24FD8'],
+                  ['Magenta','#C2417F'],['Cocoa','#8B5E3C'],['Slate','#5B6B82'],['Wine','#9C2F4E'],['Moss','#55795A'],['Lilac','#7D6AA8']].map(dot);
+    const themeValue = s.theme || 'Auto';
+    const sw = (name, sub, key) => ({ name, sub, checked: s[key] ? 'true' : 'false', track: s[key] ? accent : 'var(--line)', knob: s[key] ? 'flex-end' : 'flex-start', flip: () => this.setState({ [key]: !s[key] }) });
+    const T = [
+      { i:'M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01', c:'#2BD4A0', on:'#062A1F', lf:'#0E8F68', df:'#3EE0AE' },
+      { i:'M13 2L4 14h7l-1 8 9-12h-7z', c:'#5B4FE6', on:'#FFFFFF', lf:'#4338CA', df:'#A29CFF' },
+      { i:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z', c:'#EE5DA8', on:'#2E0618', lf:'#C42A73', df:'#FF8FC0' }
+    ];
+    const iconOpts = ['Classic', 'Simple'].map(label => {
+      const on = s.icon === label;
+      return { label: label.toUpperCase(), on: on ? 'true' : 'false', pick: () => this.setState({ icon: label }),
+        labelBg: on ? accent + '2E' : 'transparent', labelFg: on ? 'var(--text)' : 'var(--text2)',
+        tiles: T.map(x => label === 'Classic' ? { i: x.i, bg: x.c, fg: x.on } : { i: x.i, bg: x.c + '26', fg: dark ? x.df : x.lf }) };
+    });
+    const seg = (items, cur, key) => items.map(([label, val]) => ({ label, on: val === cur ? 'true' : 'false',
+      bg: val === cur ? 'var(--paper)' : 'transparent', fg: val === cur ? 'var(--text)' : 'var(--text2)',
+      font: val === cur ? '700 13px Inter, sans-serif' : '600 13px Inter, sans-serif', pick: () => this.setState({ [key]: val }) }));
+    const isModern = s.moneyStyle === 'modern';
+    const first = T[0];
+    return { vars, accent, onAccent, themeValue, mains, more, iconOpts, isModern,
+      cycleTheme: () => this.setState({ theme: s.theme === null ? 'Light' : s.theme === 'Light' ? 'Dark' : null }),
+      appearToggles: [ sw('Pure black in dark mode', 'Saves battery on AMOLED screens', 'black') ],
+      displayToggles: [ sw('Ledger lines', 'Ruled paper behind lists', 'lines'), sw('Show paisa', 'Amounts like ৳ 1,240.00', 'decimals') ],
+      numStyles: seg([['1,00,000','lakh'],['100,000','intl']], s.num, 'num'),
+      layouts: seg([['Bento','bento'],['Stack','stack'],['Mixed','mixed']], s.layout, 'layout'),
+      classicOn: !isModern ? 'true' : 'false', modernOn: isModern ? 'true' : 'false',
+      classicBorder: !isModern ? '2px solid ' + accent : '1px solid var(--line)', modernBorder: isModern ? '2px solid ' + accent : '1px solid var(--line)',
+      pickClassic: () => this.setState({ moneyStyle: 'classic' }), pickModern: () => this.setState({ moneyStyle: 'modern' }),
+      pv: { lines: s.lines ? 'repeating-linear-gradient(to bottom, transparent 0 27px, var(--line) 27px 28px)' : 'none',
+        tileBg: s.icon === 'Classic' ? first.c : first.c + '26', tileFg: s.icon === 'Classic' ? first.on : (dark ? first.df : first.lf),
+        amount: '−৳ 1,240' + (s.decimals ? '.00' : ''), sub: 'bKash, balance ৳ ' + (s.num === 'lakh' ? '2,48,350' : '248,350') + (s.decimals ? '.00' : '') }
+    };
+  }
+}
+</script>
+</body>
+</html>

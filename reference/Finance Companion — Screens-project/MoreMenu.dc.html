@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Menu</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, 'Noto Sans Bengali', sans-serif; color: var(--text)">
+  <div style="position: absolute; inset: 0">
+    <dc-import name="Main" dark="{{dark}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div style="position: absolute; inset: 0; background: var(--scrim)"></div>
+  <div style="position: absolute; left: 0; right: 0; top: 0; background: var(--bg); border-radius: 0 0 32px 32px; padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 24px; font-weight: 800">Menu</span>
+      <a href="Main.dc.html" aria-label="Close menu" style="width: 44px; height: 44px; border-radius: 22px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 8px">
+      <sc-for list="{{tiles}}" as="m" hint-placeholder-count="8">
+        <a href="{{m.href}}" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-size: 12px; font-weight: 700; text-align: center">
+          <span style="width: 56px; height: 56px; border-radius: 28px; background: {{m.c}}; color: {{m.on}}; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.i}}"></path></svg></span>
+          {{m.label}}</a>
+      </sc-for>
+    </div>
+
+    <div style="background: var(--card); border-radius: 24px; padding: 4px 16px">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border)">
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">Dark mode</span>
+          <span style="font-size: 12px; color: var(--text2)">Follows your phone unless you change it</span>
+        </span>
+        <button role="switch" aria-checked="{{darkLabel}}" aria-label="Dark mode" style="width: 52px; height: 32px; border-radius: 16px; border: 0; padding: 3px; background: {{track}}; display: flex; justify-content: {{knobSide}}">
+          <span style="width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF"></span>
+        </button>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border)">
+        <span style="font-size: 15px; font-weight: 700">Currency</span>
+        <span style="font-size: 14px; font-weight: 600; color: var(--text2)">BDT ৳</span>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0">
+        <span style="font-size: 15px; font-weight: 700">Language</span>
+        <span style="font-size: 14px; font-weight: 600; color: var(--text2)">English, বাংলা</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg:'#0B0C18', card:'#1C2036', border:'#2E3352', text:'#F1F2FA', text2:'#A9AECB', primary:'#7B72F0', scrim:'rgba(0,0,0,0.62)' }
+      : { bg:'#FFFFFF', card:'#F1F2F7', border:'#E3E5EF', text:'#12142B', text2:'#5A5F7D', primary:'#4338CA', scrim:'rgba(18,20,43,0.45)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const tiles = [
+      { label:'Budgets', href:'Budgets.dc.html', c:'#5B4FE6', on:'#FFFFFF', i:'M4 19V10M10 19V5M16 19v-7M22 19H2' },
+      { label:'Loans', href:'Lending.dc.html', c:'#3BA4F5', on:'#04213A', i:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6' },
+      { label:'Jewelry', href:'Jewelry.dc.html', c:'#E0B84F', on:'#2B2105', i:'M6 4h12l3 5-9 11L3 9zM3 9h18' },
+      { label:'Insights', href:'Health.dc.html', c:'#2BD4A0', on:'#062A1F', i:'M12 3a9 9 0 1 0 9 9h-9z' },
+      { label:'Categories', href:'CategoryDetail.dc.html', c:'#EE5DA8', on:'#2E0618', i:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+      { label:'Planned', href:'#', c:'#F5A524', on:'#2E1C00', i:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4' },
+      { label:'Import', href:'Import.dc.html', c:'#7C3AED', on:'#FFFFFF', i:'M12 3v12M7 10l5 5 5-5M4 17v3h16v-3' },
+      { label:'Zakat', href:'#', c:'#F26B5B', on:'#2E0A06', i:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z' }
+    ];
+    return { vars, dark, tiles, darkLabel: dark ? 'true' : 'false', track: dark ? 'var(--primary)' : 'var(--border)', knobSide: dark ? 'flex-end' : 'flex-start' };
+  }
+}
+</script>
+</body>
+</html>

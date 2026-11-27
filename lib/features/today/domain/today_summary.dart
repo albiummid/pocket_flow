@@ -1,0 +1,63 @@
+import 'package:pocket_flow/core/clock.dart';
+import 'package:pocket_flow/core/money.dart';
+import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
+import 'package:pocket_flow/features/today/domain/safe_to_spend.dart';
+import 'package:pocket_flow/features/transactions/domain/transaction.dart';
+
+final class TodaySummary {
+  const TodaySummary({
+    required this.balance,
+    required this.reserved,
+    required this.free,
+    required this.income,
+    required this.expenses,
+    required this.safe,
+  });
+
+  final Money balance;
+  final Money reserved;
+  final Money free;
+
+  /// Income and expenses on the selected day.
+  final Money income;
+  final Money expenses;
+  final SafeToSpend safe;
+}
+
+/// Everything the Today hero and the two cards show.
+///
+/// Placeholders until their features exist: nothing is reserved yet, there
+/// are no planned bills, and next income is assumed on the 1st of next month.
+TodaySummary buildTodaySummary({
+  required List<AccountWithBalance> balances,
+  required List<Transaction> selectedDay,
+  required List<Transaction> today,
+  required Currency base,
+  required DateTime now,
+}) {
+  Money sum(List<Transaction> txs, TransactionKind kind) => Money.sum(
+    txs.where((t) => t.kind == kind && t.currency == base).map((t) => t.amount),
+    base,
+  );
+
+  final balance = spendableTotal(balances, base);
+  final reserved = Money.zero(base);
+  final free = balance - reserved;
+
+  final nextIncome = DateTime(now.year, now.month + 1, 1);
+  final daysLeft = nextIncome.difference(now.startOfDay).inDays;
+
+  return TodaySummary(
+    balance: balance,
+    reserved: reserved,
+    free: free,
+    income: sum(selectedDay, TransactionKind.income),
+    expenses: sum(selectedDay, TransactionKind.expense),
+    safe: computeSafeToSpend(
+      free: free,
+      billsBeforeNextIncome: Money.zero(base),
+      daysUntilNextIncome: daysLeft,
+      spentToday: sum(today, TransactionKind.expense),
+    ),
+  );
+}

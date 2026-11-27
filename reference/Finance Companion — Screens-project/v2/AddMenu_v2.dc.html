@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add sheet v2</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; color: var(--text)">
+  <div style="position: absolute; inset: 0"><dc-import name="Today" dark="{{dark}}" hint-size="390px,844px"></dc-import></div>
+  <a href="Today.dc.html" aria-label="Close add sheet" style="position: absolute; inset: 0; background: var(--scrim)"></a>
+
+  <div role="dialog" aria-label="Add" style="position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-radius: 28px 28px 0 0; padding: 10px 0 20px; display: flex; flex-direction: column; gap: 18px">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line)"></span>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 18px; font-weight: 800">New transaction</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{types}}" as="t" hint-placeholder-count="3">
+          <a href="Entry.dc.html" style="height: 84px; border-radius: 18px; background: {{t.bg}}; color: {{t.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 15px; font-weight: 700">
+            <span style="width: 40px; height: 40px; border-radius: 20px; background: {{t.c}}; color: {{t.on}}; display: flex; align-items: center; justify-content: center">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{t.i}}"></path></svg></span>{{t.label}}</a>
+        </sc-for>
+      </div>
+      <a href="QuickAdd.dc.html" style="height: 52px; border-radius: 16px; border: 2px solid var(--primary); box-sizing: border-box; padding: 0 16px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text2)">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"></path></svg>
+        <span style="flex: 1; font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Or type "bazar 1240 bkash"</span>
+      </a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="padding: 0 20px; font-size: 15px; font-weight: 700">Repeat in one tap</span>
+      <div style="display: flex; gap: 8px; padding: 0 20px; overflow-x: auto; scrollbar-width: none">
+        <sc-for list="{{repeats}}" as="r" hint-placeholder-count="3">
+          <button onClick="{{r.add}}" aria-pressed="{{r.pressed}}" aria-label="{{r.aria}}" style="height: 44px; flex-shrink: 0; padding: 0 16px 0 12px; border-radius: 22px; border: {{r.border}}; box-sizing: border-box; background: {{r.bg}}; color: {{r.fg}}; display: flex; align-items: center; gap: 8px; font: 700 14px Inter, sans-serif">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.i}}"></path></svg>{{r.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column">
+      <span style="font-size: 15px; font-weight: 700; padding-bottom: 4px">More ways to add</span>
+      <sc-for list="{{more}}" as="m" hint-placeholder-count="4">
+        <a href="{{m.href}}" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text)">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.i}}"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 16px; font-weight: 700">{{m.title}}</span>
+            <span style="font-size: 13px; font-weight: 500; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.sub}}</span>
+          </span>
+          <span style="display: flex; align-items: center; gap: 6px">
+            <sc-if value="{{m.badge}}" hint-placeholder-val="{{ false }}">
+              <span style="min-width: 24px; height: 24px; padding: 0 7px; box-sizing: border-box; border-radius: 12px; background: var(--amber); color: var(--onAmber); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{m.badge}}</span>
+            </sc-if>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: center; padding: 0 20px">
+      <a href="Today.dc.html" aria-label="Close" style="width: 52px; height: 52px; border-radius: 26px; border: 1.5px solid var(--line); box-sizing: border-box; color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+      <span style="flex: 1; text-align: right; font-size: 13px; font-weight: 500; color: var(--text2)">{{addedNote}}</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#121320', card:'#1B1D2E', line:'#2A2E46', text:'#F2EFE6', text2:'#ABA9BD', primary:'#8F88FF', onPrimary:'#121320', ink:'#F2EFE6', onInk:'#121320', amber:'#FFB547', onAmber:'#2E1C00', scrim:'rgba(0,0,0,0.6)' }
+      : { paper:'#FFFDF8', card:'#F6F2E8', line:'#E4E1EF', text:'#1B1B2F', text2:'#5B5B73', primary:'#4338CA', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', amber:'#F5A524', onAmber:'#2E1C00', scrim:'rgba(27,27,47,0.45)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const added = (this.state && this.state.added) || [];
+    const types = [
+      { label:'Expense', i:'M12 20V8M7 13l5-5 5 5M5 4h14', c: dark ? '#FF7A70' : '#B3261E', on: dark ? '#2A0705' : '#FFFFFF' },
+      { label:'Income', i:'M12 4v12M7 11l5 5 5-5M5 20h14', c: dark ? '#3EE0AE' : '#2BD4A0', on:'#062A1F' },
+      { label:'Transfer', i:'M4 8h14l-3-3M20 16H6l3 3', c: dark ? '#8F88FF' : '#4338CA', on: dark ? '#121320' : '#FFFFFF' }
+    ].map(x => Object.assign(x, { bg:'var(--card)', fg:'var(--text)' }));
+    const plus = 'M12 5v14M5 12h14', check = 'M5 12l5 5 9-10';
+    const repeats = [['Rickshaw', 60], ['Tea', 20], ['Lunch', 180], ['Bus', 30]].map(([name, amt]) => {
+      const on = added.includes(name);
+      return { label: name + ' ৳' + amt, i: on ? check : plus, pressed: on ? 'true' : 'false',
+        aria: (on ? 'Added ' : 'Add ') + name + ', ' + amt + ' taka, cash',
+        bg: on ? 'var(--ink)' : 'var(--paper)', fg: on ? 'var(--onInk)' : 'var(--text)', border: on ? '0' : '1.5px solid var(--line)',
+        add: () => { if (!on) this.setState({ added: added.concat([name]) }); } };
+    });
+    const more = [
+      { title:'From SMS', sub:'bKash and bank messages to confirm', href:'SmsInbox.dc.html', badge:'3', i:'M4 4h16v12H8l-4 4z' },
+      { title:'Expense note', sub:'Write lines like "egg - 120", save as one', href:'Notepad.dc.html', badge:'', i:'M6 3h9l4 4v14H6zM9 9h6M9 13h6M9 17h4' },
+      { title:'Buying list', sub:'Tick items as you buy them', href:'BuyingList.dc.html', badge:'', i:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+      { title:'Schedule a payment', sub:'Bills and dues that remind you', href:'Schedule.dc.html', badge:'', i:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z' }
+    ];
+    const addedNote = added.length ? added.length + ' added to today' : '';
+    return { vars, dark, types, repeats, more, addedNote };
+  }
+}
+</script>
+</body>
+</html>

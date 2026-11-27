@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loans</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="flex: 1; font-size: 24px; font-weight: 800">Loans</span>
+    <button style="height: 40px; padding: 0 16px; border-radius: 20px; border: 0; background: var(--primary); color: var(--onPrimary); font: 800 13px Inter, sans-serif">New loan</button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div style="background: var(--mint); color: var(--onMint); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; font-weight: 700">People owe you</span>
+      <span style="font-size: 22px; font-weight: 800">৳ 27,000</span>
+      <span style="font-size: 12px; font-weight: 600">2 people</span>
+    </div>
+    <div style="background: var(--ink); color: var(--onInk); border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; font-weight: 700">You owe</span>
+      <span style="font-size: 22px; font-weight: 800">৳ 12,500</span>
+      <span style="font-size: 12px; font-weight: 600">1 person</span>
+    </div>
+  </div>
+
+  <sc-for list="{{loans}}" as="l" hint-placeholder-count="3">
+    <div style="background: {{l.c}}; color: {{l.on}}; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 36px; height: 36px; border-radius: 18px; background: rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0">{{l.initial}}</span>
+        <span style="flex: 1; font-size: 16px; font-weight: 800">{{l.name}}</span>
+        <span style="height: 26px; padding: 0 10px; border-radius: 13px; background: {{l.tagBg}}; color: {{l.tagFg}}; font-size: 12px; font-weight: 800; display: flex; align-items: center">{{l.tag}}</span>
+      </div>
+      <span style="display: flex; align-items: baseline; gap: 6px">
+        <span style="font-size: 26px; font-weight: 800">{{l.left}}</span>
+        <span style="font-size: 13px; font-weight: 700">{{l.dir}}</span>
+      </span>
+      <span style="height: 8px; border-radius: 4px; background: rgba(0,0,0,0.15); display: block"><span style="display: block; width: {{l.pct}}; height: 8px; border-radius: 4px; background: currentColor"></span></span>
+      <div style="display: flex; align-items: center; justify-content: space-between">
+        <span style="font-size: 12px; font-weight: 600">{{l.progress}}</span>
+        <button style="height: 34px; padding: 0 14px; border-radius: 17px; border: 0; background: rgba(255,255,255,0.4); color: inherit; font: 800 12px Inter, sans-serif">{{l.action}}</button>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg:'#0B0C18', card:'#1C2036', text:'#F1F2FA', primary:'#7B72F0', onPrimary:'#0B0C18', ink:'#2A2F4D', onInk:'#F1F2FA', mint:'#3EE0AE', onMint:'#062A1F' }
+      : { bg:'#FFFFFF', card:'#F1F2F7', text:'#12142B', primary:'#4338CA', onPrimary:'#FFFFFF', ink:'#12142B', onInk:'#FFFFFF', mint:'#2BD4A0', onMint:'#062A1F' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const loans = [
+      { initial:'K', name:'Karim, cousin', c:'#3BA4F5', on:'#04213A', tag:'Overdue 12 days', tagBg:'#D7263D', tagFg:'#FFFFFF', left:'৳ 15,000', dir:'owes you', pct:'25%', progress:'৳ 5,000 of ৳ 20,000 paid back', action:'Remind' },
+      { initial:'S', name:'Sumon', c:'#F5A524', on:'#2E1C00', tag:'Due 30 Nov', tagBg:'rgba(0,0,0,0.14)', tagFg:'#2E1C00', left:'৳ 12,000', dir:'owes you', pct:'0%', progress:'Nothing paid back yet', action:'Record payment' },
+      { initial:'R', name:'Rafiq bhai', c:'#7C3AED', on:'#FFFFFF', tag:'You borrowed', tagBg:'rgba(255,255,255,0.22)', tagFg:'#FFFFFF', left:'৳ 12,500', dir:'you owe', pct:'38%', progress:'৳ 7,500 of ৳ 20,000 repaid', action:'Pay back' }
+    ];
+    return { vars, loans };
+  }
+}
+</script>
+</body>
+</html>

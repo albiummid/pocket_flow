@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insights</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+  <div style="padding: 16px 20px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="display: flex; align-items: center; gap: 6px"><a href="Today.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; margin-right: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a><span style="font-size: 22px; font-weight: 800">Insights</span></span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">November</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 16px; background: var(--card); border-radius: 16px; padding: 14px 16px">
+      <span style="position: relative; width: 84px; height: 84px; flex-shrink: 0">
+        <svg role="img" aria-label="Health score 72 out of 100" width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="35" fill="none" stroke="var(--card2)" stroke-width="9"></circle><circle cx="42" cy="42" r="35" fill="none" stroke="var(--primaryText)" stroke-width="9" stroke-linecap="round" stroke-dasharray="158.3 219.9" transform="rotate(-90 42 42)"></circle></svg>
+        <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800">72</span>
+      </span>
+      <span style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 16px; font-weight: 700">Health score, up 6</span>
+        <span style="font-size: 12px; font-weight: 600; color: var(--text2); line-height: 1.4">Strong savings rate. Emergency fund covers 4.2 of 6 months, the one thing to work on.</span>
+      </span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <span style="font-size: 15px; font-weight: 700">Spending by day</span>
+        <span style="font-size: 12px; font-weight: 600; color: var(--text2)">Darker means more</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+        <sc-for list="{{dows}}" as="w" hint-placeholder-count="7">
+          <span style="text-align: center; font-size: 12px; font-weight: 700; color: var(--text2)">{{w.l}}</span>
+        </sc-for>
+        <sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+          <button aria-label="{{c.aria}}" style="height: 34px; border-radius: 8px; border: {{c.border}}; box-sizing: border-box; background: {{c.bg}}; color: {{c.fg}}; font: 700 11px Inter, sans-serif; padding: 0">{{c.n}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 15px; font-weight: 700">Where it went</span>
+      <sc-for list="{{cats}}" as="k" hint-placeholder-count="4">
+        <div style="display: grid; grid-template-columns: 92px minmax(0, 1fr) 72px; align-items: center; gap: 10px">
+          <span style="font-size: 13px; font-weight: 700">{{k.name}}</span>
+          <span style="height: 12px; border-radius: 4px; background: var(--card); display: block"><span style="display: block; height: 12px; width: {{k.pct}}; border-radius: 4px; background: {{k.c}}"></span></span>
+          <span style="font-size: 13px; font-weight: 700; text-align: right">{{k.amount}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 88px; bottom: 16px; height: 64px; box-sizing: border-box; border-radius: 32px; background: {{navBg}}; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: 0 10px 28px rgba(27,27,47,0.22)">
+    <sc-for list="{{navTabs}}" as="tb" hint-placeholder-count="4">
+      <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.cur}}" style="height: 48px; padding: 0 {{tb.pad}}; border-radius: 24px; background: {{tb.pill}}; color: {{tb.c}}; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tb.i}}"></path></svg>
+        <sc-if value="{{tb.on}}" hint-placeholder-val="{{ false }}"><span>{{tb.label}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <a href="AddMenu.dc.html" aria-label="Add" style="position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 32px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 28px var(--glow)">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', card2:'#1C1C20', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', card2:'#E9E0E5', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const dows = ['Su','Mo','Tu','We','Th','Fr','Sa'].map(l => ({ l }));
+    const levels = [0,1,2,1,3,0,1, 2,1,0,2,4,1,0, 1,2,3,1,0,2,1, 0,1,4,2,1,3,1, 2,0,0,0,0,0,0];
+    const shades = dark
+      ? ['#151518','#3A1621','#6A2236','#A02F4C','#CF3F5F']
+      : ['#F2EBEE','#F3CBD6','#E58AA3','#C9385A','#9E2444'];
+    const cells = levels.map((lv, i) => {
+      const day = i + 1;
+      const real = day <= 30;
+      const today = day === 25;
+      const future = day > 25;
+      return {
+        n: real ? String(day) : '',
+        aria: real ? (day + ' November') : 'empty',
+        bg: !real || future ? 'transparent' : shades[lv],
+        fg: lv >= 3 && !future ? '#FFFFFF' : (lv >= 1 && !future ? 'var(--text)' : 'var(--text2)'),
+        border: today ? '2px solid var(--text)' : (future && real ? '1px dashed var(--line)' : '0')
+      };
+    });
+    const cats = [
+      { name:'Rent', amount:'৳ 18,000', pct:'100%', c:'#7C3AED' },
+      { name:'Groceries', amount:'৳ 13,800', pct:'77%', c:'#2BD4A0' },
+      { name:'Family', amount:'৳ 8,000', pct:'44%', c:'#F5A524' },
+      { name:'Eating out', amount:'৳ 6,400', pct:'36%', c:'#F26B5B' }
+    ];
+    const tab = (label, href, i, on) => ({ label, href, i, c: on ? 'var(--primary)' : 'var(--text2)', w: on ? '800' : '600' });
+    const I = { today:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', wealth:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18', plan:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', insights:'M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.5 9H15z' };
+    return { vars, dows, cells, cats,
+      navBg: dark ? '#17171A' : '#1B1B2F',
+      navTabs: [['Today','Today.dc.html','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['Plan','Plan.dc.html','M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],['Money','Money.dc.html','M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18'],['Assets','MoneyAssets.dc.html','M6 4h12l3 5-9 11L3 9zM3 9h18']].map(([label, href, i]) => {
+        const on = label === '';
+        return { label, href, i, on, cur: on ? 'page' : 'false', pad: on ? '16px' : '12px',
+          pill: on ? '#3A1621' : 'transparent', c: on ? '#F48BA7' : (dark ? '#A9A6AD' : '#C9C7D6') };
+      }),
+      tabsL: [tab('Today','Today.dc.html',I.today,false), tab('Wealth','Wealth.dc.html',I.wealth,false)],
+      tabsR: [tab('Plan','Plan.dc.html',I.plan,false), tab('Insights','Insights.dc.html',I.insights,true)] };
+  }
+}
+</script>
+</body>
+</html>

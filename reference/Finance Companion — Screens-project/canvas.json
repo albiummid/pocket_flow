@@ -1,0 +1,977 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Home",
+      "is_interactive": true
+    },
+    {
+      "file": "MoreMenu.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Menu (drops from top)",
+      "is_interactive": true
+    },
+    {
+      "file": "AddMenu.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Add menu (+ pressed)",
+      "is_interactive": true
+    },
+    {
+      "file": "AddTransaction.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "New expense",
+      "is_interactive": true
+    },
+    {
+      "file": "AmountModal.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Amount sheet",
+      "is_interactive": true
+    },
+    {
+      "file": "CategoryModal.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Category sheet",
+      "is_interactive": true
+    },
+    {
+      "file": "Accounts.dc.html",
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Accounts",
+      "is_interactive": true
+    },
+    {
+      "file": "CategoryDetail.dc.html",
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Category detail",
+      "is_interactive": true
+    },
+    {
+      "file": "Budgets.dc.html",
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Budgets & goals",
+      "is_interactive": true
+    },
+    {
+      "file": "Lending.dc.html",
+      "x": 4230,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Loans",
+      "is_interactive": true
+    },
+    {
+      "file": "Jewelry.dc.html",
+      "x": 4700,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Jewelry",
+      "is_interactive": true
+    },
+    {
+      "file": "JewelryDetail.dc.html",
+      "x": 5170,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Jewelry item",
+      "is_interactive": true
+    },
+    {
+      "file": "Health.dc.html",
+      "x": 5640,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Insights & health score",
+      "is_interactive": true
+    },
+    {
+      "file": "Import.dc.html",
+      "x": 6110,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Import: pick source app",
+      "is_interactive": true
+    },
+    {
+      "file": "Update.dc.html",
+      "x": 6580,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Update needed sheet",
+      "is_interactive": true
+    },
+    {
+      "file": "HomeDark.dc.html",
+      "x": 0,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Home — dark"
+    },
+    {
+      "file": "MoreMenuDark.dc.html",
+      "x": 470,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Menu — dark"
+    },
+    {
+      "file": "AddMenuDark.dc.html",
+      "x": 940,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Add menu — dark"
+    },
+    {
+      "file": "AddTransactionDark.dc.html",
+      "x": 1410,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "New expense — dark"
+    },
+    {
+      "file": "AmountModalDark.dc.html",
+      "x": 1880,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Amount sheet — dark"
+    },
+    {
+      "file": "CategoryModalDark.dc.html",
+      "x": 2350,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Category sheet — dark"
+    },
+    {
+      "file": "AccountsDark.dc.html",
+      "x": 2820,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Accounts — dark"
+    },
+    {
+      "file": "CategoryDetailDark.dc.html",
+      "x": 3290,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Category detail — dark"
+    },
+    {
+      "file": "BudgetsDark.dc.html",
+      "x": 3760,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Budgets — dark"
+    },
+    {
+      "file": "LendingDark.dc.html",
+      "x": 4230,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Loans — dark"
+    },
+    {
+      "file": "JewelryDark.dc.html",
+      "x": 4700,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Jewelry — dark"
+    },
+    {
+      "file": "JewelryDetailDark.dc.html",
+      "x": 5170,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Jewelry item — dark"
+    },
+    {
+      "file": "HealthDark.dc.html",
+      "x": 5640,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Insights — dark"
+    },
+    {
+      "file": "ImportDark.dc.html",
+      "x": 6110,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Import — dark"
+    },
+    {
+      "file": "UpdateDark.dc.html",
+      "x": 6580,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Update — dark"
+    },
+    {
+      "file": "v2/Today.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Today (tap the date to filter)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/AddMenu.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Add menu (+ pressed)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/QuickAdd.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Quick add bar",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Entry.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "New transaction sheet (tap calculator)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Schedule.dc.html",
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Schedule a payment",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/DuePopup.dc.html",
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Due-time popup",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/SmsInbox.dc.html",
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "SMS swipe inbox",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Wealth.dc.html",
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Wealth (old, superseded by Money Classic)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Plan.dc.html",
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Plan tab (tap circles, pick days)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Insights.dc.html",
+      "x": 4230,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Insights tab",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Notepad.dc.html",
+      "x": 4700,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Expense notepad (try typing)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/BuyingList.dc.html",
+      "x": 5170,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Buying list (tick items)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/NoteSave.dc.html",
+      "x": 5640,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Save note as expense",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Categories.dc.html",
+      "x": 6110,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Categories",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Planned.dc.html",
+      "x": 6580,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Planned payments",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Settings.dc.html",
+      "x": 7050,
+      "y": 0,
+      "w": 390,
+      "h": 1640,
+      "title": "Settings (scrolls)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/SettingsDark.dc.html",
+      "x": 7520,
+      "y": 0,
+      "w": 390,
+      "h": 1640,
+      "title": "Settings — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/Customize.dc.html",
+      "x": 7990,
+      "y": 0,
+      "w": 390,
+      "h": 1300,
+      "title": "Customize (theme, icons, accent colors)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Backup.dc.html",
+      "x": 8460,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Backup and data",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/TodayDark.dc.html",
+      "x": 0,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Today — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/AddMenuDark.dc.html",
+      "x": 470,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Add menu — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/QuickAddDark.dc.html",
+      "x": 940,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Quick add bar — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/EntryDark.dc.html",
+      "x": 1410,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "One-screen entry — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/ScheduleDark.dc.html",
+      "x": 1880,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Schedule a payment — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/DuePopupDark.dc.html",
+      "x": 2350,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Due-time popup — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/SmsInboxDark.dc.html",
+      "x": 2820,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "SMS swipe inbox — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/WealthDark.dc.html",
+      "x": 3290,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Wealth — dark (old)",
+      "page": "v2"
+    },
+    {
+      "file": "v2/PlanDark.dc.html",
+      "x": 3760,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Plan tab — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/InsightsDark.dc.html",
+      "x": 4230,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Insights tab — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/NotepadDark.dc.html",
+      "x": 4700,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Expense notepad — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/BuyingListDark.dc.html",
+      "x": 5170,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Buying list — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/NoteSaveDark.dc.html",
+      "x": 5640,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Save note as expense — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/CategoriesDark.dc.html",
+      "x": 6110,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Categories — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/PlannedDark.dc.html",
+      "x": 6580,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Planned — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/CustomizeDark.dc.html",
+      "x": 7990,
+      "y": 1420,
+      "w": 390,
+      "h": 1300,
+      "title": "Customize — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/BackupDark.dc.html",
+      "x": 8460,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Backup — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/Money.dc.html",
+      "x": 8930,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Money (tap a bank card)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/AccountDetail.dc.html",
+      "x": 9400,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Account detail",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/EntrySheet.dc.html",
+      "x": 9870,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Add transaction sheet",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/CalcSheet.dc.html",
+      "x": 10340,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Calculator sheet",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/MoneyDark.dc.html",
+      "x": 8930,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Money, Modern — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/AccountDetailDark.dc.html",
+      "x": 9400,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Account detail — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/EntrySheetDark.dc.html",
+      "x": 9870,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Add transaction sheet — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/CalcSheetDark.dc.html",
+      "x": 10340,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Calculator sheet — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/MoneyClassic.dc.html",
+      "x": 10810,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Money, Classic",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/MoneyClassicDark.dc.html",
+      "x": 10810,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Money, Classic — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/Today_v1.dc.html",
+      "x": 0,
+      "y": 2860,
+      "w": 390,
+      "h": 844,
+      "title": "Today v1 (with quick-add bar)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/AddMenu_v1.dc.html",
+      "x": 470,
+      "y": 2860,
+      "w": 390,
+      "h": 844,
+      "title": "Add menu v1 (floating buttons)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/AddMenu_v2.dc.html",
+      "x": 470,
+      "y": 3824,
+      "w": 390,
+      "h": 844,
+      "title": "Add sheet v2 (not used)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Entry_v1.dc.html",
+      "x": 1410,
+      "y": 2860,
+      "w": 390,
+      "h": 844,
+      "title": "One-screen entry v1",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Money_v1.dc.html",
+      "x": 8930,
+      "y": 2860,
+      "w": 390,
+      "h": 930,
+      "title": "Money v1 (boxes and stack)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Today_v2.dc.html",
+      "x": 0,
+      "y": 3824,
+      "w": 390,
+      "h": 844,
+      "title": "Today v2 (no date filter)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/TopSheet.dc.html",
+      "x": 11280,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Menu sheet (arrow down)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/TodayHidden.dc.html",
+      "x": 11750,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Today, amounts hidden (tap a card)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/MoneyAssets.dc.html",
+      "x": 12220,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Assets (own bottom tab)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/MoneyClassicAssets.dc.html",
+      "x": 12690,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Assets, Classic (own bottom tab)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/TopSheetDark.dc.html",
+      "x": 11280,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Menu sheet — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/TodayHiddenDark.dc.html",
+      "x": 11750,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Today, amounts hidden — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/MoneyAssetsDark.dc.html",
+      "x": 12220,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Assets — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/MoneyClassicAssetsDark.dc.html",
+      "x": 12690,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Assets, Classic — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/TransactionDetails.dc.html",
+      "x": 13160,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Transaction details (after Enter)",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/Budgets.dc.html",
+      "x": 13630,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Budgets and goals",
+      "page": "v2",
+      "is_interactive": true
+    },
+    {
+      "file": "v2/TransactionDetailsDark.dc.html",
+      "x": 13160,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Transaction details — dark",
+      "page": "v2"
+    },
+    {
+      "file": "v2/BudgetsDark.dc.html",
+      "x": 13630,
+      "y": 1400,
+      "w": 390,
+      "h": 844,
+      "title": "Budgets and goals — dark",
+      "page": "v2"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "lightTitle",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 6970,
+      "text": "Light mode: Home → + → editor → sheets, then accounts, plan, loans, jewelry, insights, import, update",
+      "kind": "title1"
+    },
+    {
+      "id": "darkTitle",
+      "x": 0,
+      "y": 1100,
+      "w": 240,
+      "maxW": 6970,
+      "text": "Dark mode",
+      "kind": "title1"
+    },
+    {
+      "id": "versionNote",
+      "x": -460,
+      "y": -520,
+      "w": 360,
+      "text": "Version 1, saved 25 Nov 2026. Kept as-is for comparison; improvements go on a new page.",
+      "fill": "orange"
+    },
+    {
+      "id": "tokens",
+      "x": -460,
+      "y": 0,
+      "w": 360,
+      "text": "Ivy-style system\n\nIndigo primary: #4338CA light / #7B72F0 dark\nMint income: #2BD4A0 fill, #047857 text\nExpense / overdue: #D7263D\nUpcoming: #F5A524\nGold (jewelry, zakat): #E0B84F\nEach category and account owns a color; chips and cards use it.\n\nType: Inter 800 headings, tabular numerals, Noto Sans Bengali\nShapes: 24px cards, pill buttons and chips, 32px sheet tops\nAmounts: big whole number, small raised decimals\n\nFlow: + opens Income / Expense / Transfer. Editor is full screen. Amount and category open as bottom sheets. Menu drops from the top and holds the dark mode switch.\n\nPress Play on any top-row screen to click through.",
+      "fill": "blue"
+    },
+    {
+      "id": "v2Light",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 8000,
+      "text": "v2 Khata: fewer taps, everything visible",
+      "kind": "title1",
+      "page": "v2"
+    },
+    {
+      "id": "v2Dark",
+      "x": 0,
+      "y": 1100,
+      "w": 240,
+      "maxW": 6970,
+      "text": "Dark mode",
+      "kind": "title1",
+      "page": "v2"
+    },
+    {
+      "id": "v2Tokens",
+      "x": -460,
+      "y": 0,
+      "w": 360,
+      "text": "What changed from v1\n\nAdding: type \"bazar 1240 bkash\" in the bar on Today and press Enter (1 step). Repeat chips log daily items in 1 tap. SMS payments arrive as swipe cards. The + opens one screen with keypad, guessed category and account together, no sheets.\n\nScheduling: any entry can be scheduled with date, time, repeat and reminders. At the time, a popup lets you mark paid, change the amount or remind later.\n\nVisible: 4 tabs (Today, Wealth, Plan, Insights) replace the hidden menu. Today leads with safe-to-spend and live cards for bills, gold and loans.\n\nLook: ruled ledger lines, red double margin with a time column, PAID stamps. Paper #FFFDF8, khata red #B3261E, indigo #4338CA. 14px corners.",
+      "fill": "teal",
+      "page": "v2"
+    },
+    {
+      "id": "v2Old",
+      "x": 0,
+      "y": 2560,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Old versions, not in the flow (each sits under its screen)",
+      "kind": "title1",
+      "page": "v2"
+    },
+    {
+      "id": "v2DarkPalette",
+      "x": -460,
+      "y": 1400,
+      "w": 360,
+      "text": "Dark palette, refined\n\nSurfaces: near-black #0A0A0C, cards #151518, raised #1F1F24, lines #26262B. Customize has a pure black (#000) switch.\n\nText: #F4F1F2, secondary #A9A6AD.\n\nAccent: crimson #C9385A for fills with white text (5.0:1). Accent text and icons use #F48BA7 (7.9:1 on cards).\n\nSelected nav: tinted pill #3A1621 with #F48BA7, on a #17171A capsule. Buttons keep the crimson fill.\n\nUnchanged: expense and overdue coral #FF7A70, income mint #3EE0AE, upcoming amber. Light mode is untouched.",
+      "fill": "pink",
+      "page": "v2"
+    },
+    {
+      "id": "v2LightPalette",
+      "x": -460,
+      "y": 2000,
+      "w": 360,
+      "text": "Light palette, refined\n\nGround: blush #FAF6F7, replacing the cream. Cards #F2EBEE, raised #E9E0E5, lines #E9E1E6.\n\nText #1B1B2F, secondary #5B5B73.\n\nAccent: crimson #C9385A for fills with white text (5.0:1), and #B02A4B for accent text on the blush (6.0:1). Same crimson as dark mode. Indigo is still one tap away in Customize.\n\nNavbar: the active tab is the same maroon pill #3A1621 with a #F48BA7 label in both modes.\n\nCustomize is laid out as: Theme, pure black switch, category icon style (Classic or Simple), accent colors (4 main and 18 more), display options, then Money tab style.",
+      "fill": "pink",
+      "page": "v2"
+    }
+  ],
+  "launch": {
+    "view": "canvas",
+    "page": "v2"
+  },
+  "pages": [
+    {
+      "id": "v1",
+      "name": "v1 · Ivy flow (25 Nov)"
+    },
+    {
+      "id": "v2",
+      "name": "v2 · Khata (25 Nov)"
+    }
+  ]
+}

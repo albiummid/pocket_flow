@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payment due</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; color: var(--text)">
+  <div style="position: absolute; inset: 0">
+    <dc-import name="Today" dark="{{dark}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div style="position: absolute; inset: 0; background: var(--scrim)"></div>
+
+  <div role="dialog" aria-label="Payment due" style="position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--paper); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="width: 44px; height: 44px; border-radius: 12px; background: var(--red); color: var(--onRed); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+        <span style="font-size: 12px; font-weight: 700; color: var(--red)">Due now, 8:00 PM</span>
+        <span style="font-size: 18px; font-weight: 800">DESCO electricity</span>
+      </span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0">
+      <button aria-label="Less" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--card); color: var(--text); font: 800 22px Inter, sans-serif">−</button>
+      <label style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0">
+        <span style="font-size: 12px; font-weight: 700; color: var(--text2)">Amount, tap to change</span>
+        <input value="৳ 2,150" style="width: 100%; border: 0; background: transparent; color: var(--text); text-align: center; font: 800 32px Inter, sans-serif; font-variant-numeric: tabular-nums; outline-offset: 2px">
+      </label>
+      <button aria-label="More" style="width: 44px; height: 44px; border-radius: 12px; border: 0; background: var(--card); color: var(--text); font: 800 22px Inter, sans-serif">+</button>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Pay from</span>
+      <button style="height: 36px; padding: 0 10px 0 12px; border-radius: 10px; border: 0; background: var(--card); color: var(--text); display: flex; align-items: center; gap: 4px; font: 700 13px Inter, sans-serif">bKash, ৳ 18,350
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button>
+    </div>
+
+    <a href="Today.dc.html" style="height: 54px; border-radius: 14px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 16px; font-weight: 700">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Paid, record it</a>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Not now? Remind me</span>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{later}}" as="l" hint-placeholder-count="4">
+          <button style="height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--text); font: 700 12px Inter, sans-serif">{{l.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <button style="height: 40px; border: 0; background: transparent; color: var(--text2); font: 700 13px Inter, sans-serif">Skip this month</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', red:'#FF7A70', onRed:'#2A0705', scrim:'rgba(0,0,0,0.66)', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', red:'#B3261E', onRed:'#FFFFFF', scrim:'rgba(27,27,47,0.5)', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const later = [{ label:'In 1 hour' }, { label:'Tonight 10' }, { label:'Tomorrow' }, { label:'Pick…' }];
+    return { vars, dark, later };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Decisions
+
+Calls made on items the brief marks **proposed** or **open**, and on gaps it doesn't cover. Newest last. One entry per decision.
+
+Format:
+
+```
+## YYYY-MM-DD — <title>
+Context: why a call was needed (brief § if any).
+Decision: what we chose.
+Revisit if: what would change it.
+```
+
+---
+
+## 2026-11-26 — Package and platform targets
+Context: brief names the product but not the package or platforms.
+Decision: Dart package `pocket_flow` (app name Pocket Flow, replacing the earlier names Joma and waflow); Android and iOS targets. Android is the primary release channel (in-app update, SMS).
+Revisit if: desktop or web is requested.
+
+## 2026-11-26 — SQLCipher key storage
+Context: §9 says "key in the platform keystore" without naming a package.
+Decision: generate a random key on first launch and store it with `flutter_secure_storage` (Android Keystore / iOS Keychain).
+Revisit if: app lock needs to derive the key from the user's PIN.
+
+## 2026-11-27 — App name: Pocket Flow
+Context: the code used `joma`, docs said `waflow`; the owner calls the app Pocket Flow.
+Decision: product name Pocket Flow, Dart package `pocket_flow`, placeholder app id `dev.pocketflow.app` (change before publishing), database file `pocket_flow.db`, keystore entry `pocket_flow.db.key`, Bangla name পকেট ফ্লো. Old dev databases are not migrated (no released builds).
+Revisit if: the store listing needs a different id or name.

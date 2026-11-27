@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backup and data</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; overflow: hidden; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="font-size: 22px; font-weight: 800">Backup and data</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0 4px">
+    <span style="width: 64px; height: 64px; border-radius: 20px; background: var(--card); color: var(--primaryText); display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9M12 12v8M9 15l3-3 3 3"></path></svg></span>
+    <span style="font-size: 13px; font-weight: 600; color: var(--text2)">Last backup</span>
+    <span style="font-size: 16px; font-weight: 700">Today, 6:02 AM</span>
+    <span style="font-size: 12px; font-weight: 600; color: var(--mintText)">Google Drive, encrypted, 2.4 MB</span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button style="height: 50px; border-radius: 14px; border: 0; background: var(--primary); color: var(--onPrimary); font: 700 14px Inter, sans-serif">Back up now</button>
+    <button style="height: 50px; border-radius: 14px; border: 2px solid var(--primary); background: transparent; color: var(--primaryText); font: 700 14px Inter, sans-serif">Restore</button>
+  </div>
+
+  <div style="border-top: 1px solid var(--line)">
+    <sc-for list="{{toggles}}" as="tg" hint-placeholder-count="2">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line)">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700">{{tg.name}}</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--text2)">{{tg.sub}}</span>
+        </span>
+        <button role="switch" aria-checked="true" aria-label="{{tg.name}}" style="width: 48px; height: 30px; border-radius: 15px; border: 0; padding: 3px; background: var(--primary); display: flex; justify-content: flex-end">
+          <span style="width: 24px; height: 24px; border-radius: 12px; background: #FFFFFF"></span></button>
+      </div>
+    </sc-for>
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line)">
+      <span style="font-size: 15px; font-weight: 700">How often</span>
+      <span role="radiogroup" aria-label="Backup frequency" style="display: flex; background: var(--card); border-radius: 10px; padding: 3px; gap: 2px">
+        <button role="radio" aria-checked="true" style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--paper); color: var(--text); font: 700 12px Inter, sans-serif">Daily</button>
+        <button role="radio" aria-checked="false" style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--text2); font: 600 12px Inter, sans-serif">Weekly</button>
+      </span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column">
+    <span style="font-size: 13px; font-weight: 700; color: var(--text2); padding-bottom: 4px">Files</span>
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+      <a href="{{r.href}}" style="display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text)">
+        <span style="width: 36px; height: 36px; border-radius: 10px; background: var(--card); color: var(--primaryText); display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.i}}"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-size: 15px; font-weight: 700">{{r.name}}</span>
+          <span style="font-size: 12px; font-weight: 500; color: var(--text2)">{{r.sub}}</span>
+        </span>
+        <span style="color: var(--text2); font-size: 16px">›</span>
+      </a>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', mintText:'#3EE0AE', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', mintText:'#047857', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const toggles = [
+      { name:'Automatic backup', sub:'Signed in as lbtnvr, Google Drive' },
+      { name:'Encrypt with a password', sub:'Needed to restore on a new phone' }
+    ];
+    const rows = [
+      { name:'Save backup file', sub:'One file with everything, photos included', i:'M6 3h9l4 4v14H6zM12 11v6M9 14h6', href:'#' },
+      { name:'Restore from file', sub:'From this app or a copy you saved', i:'M6 3h9l4 4v14H6zM9 15a3 3 0 1 0 1-2.2M9 11v2h2', href:'#' },
+      { name:'Import from another app', sub:'Monefy, Spendee, Ivy Wallet, any CSV', i:'M12 3v12M7 10l5 5 5-5M4 17v3h16v-3', href:'/Import.dc.html' },
+      { name:'Export', sub:'Excel, CSV or a PDF report', i:'M12 15V3M7 8l5-5 5 5M4 17v3h16v-3', href:'#' }
+    ];
+    return { vars, toggles, rows };
+  }
+}
+</script>
+</body>
+</html>

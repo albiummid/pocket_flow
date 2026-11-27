@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New entry v1</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Today.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div role="tablist" aria-label="Entry type" style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--card); border-radius: 12px; padding: 3px">
+      <sc-for list="{{types}}" as="ty" hint-placeholder-count="4">
+        <button role="tab" aria-selected="{{ty.sel}}" style="height: 38px; border: 0; border-radius: 9px; background: {{ty.bg}}; color: {{ty.fg}}; font: {{ty.font}}">{{ty.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; padding: 4px 2px 2px; border-bottom: 2px solid var(--line)">
+    <span style="display: flex; align-items: flex-start; gap: 6px">
+      <span style="font-size: 22px; font-weight: 700; margin-top: 8px; color: var(--text2)">৳</span>
+      <span style="font-size: 46px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.15">1,240</span>
+    </span>
+    <span style="font-size: 12px; font-weight: 700; color: var(--text2); padding-bottom: 12px">BDT</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 700; color: var(--text2)">For</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="7">
+        <button style="height: 34px; padding: 0 10px; border-radius: 10px; border: 0; background: {{c.bg}}; color: {{c.fg}}; box-shadow: {{c.ring}}; font: 700 13px Inter, sans-serif">{{c.name}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 700; color: var(--text2)">From</span>
+    <div style="display: flex; gap: 6px">
+      <sc-for list="{{accts}}" as="a" hint-placeholder-count="4">
+        <button style="height: 34px; padding: 0 10px; border-radius: 10px; border: 0; background: {{a.bg}}; color: {{a.fg}}; font: 700 13px Inter, sans-serif">{{a.name}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 6px">
+    <button style="height: 40px; padding: 0 12px; border-radius: 10px; border: 0; background: var(--ink); color: var(--onInk); font: 700 13px Inter, sans-serif">Now, 7:40 PM</button>
+    <a href="Schedule.dc.html" style="height: 40px; padding: 0 12px; border-radius: 10px; border: 1.5px dashed var(--primary); box-sizing: border-box; color: var(--primary); display: flex; align-items: center; gap: 6px; text-decoration: none; font-size: 13px; font-weight: 700">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9 2h6"></path></svg>Schedule for later</a>
+    <button aria-label="Add a note" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></button>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{keys}}" as="k" hint-placeholder-count="12">
+      <button aria-label="{{k.aria}}" style="border: 0; border-radius: 12px; background: var(--card); color: var(--text); font: 700 22px Inter, sans-serif">{{k.label}}</button>
+    </sc-for>
+  </div>
+
+  <a href="Today.dc.html" style="height: 54px; flex-shrink: 0; border-radius: 14px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 16px; font-weight: 700">Save expense, ৳ 1,240 from bKash</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#121320', card:'#1B1D2E', line:'#2A2E46', text:'#F2EFE6', text2:'#ABA9BD', primary:'#8F88FF', onPrimary:'#121320', ink:'#F2EFE6', onInk:'#121320', red:'#FF7A70', onRed:'#2A0705' }
+      : { paper:'#FFFDF8', card:'#F6F2E8', line:'#DCE2F2', text:'#1B1B2F', text2:'#5B5B73', primary:'#4338CA', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', red:'#B3261E', onRed:'#FFFFFF' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const types = ['Expense','Income','Transfer','Loan'].map((label, i) => ({
+      label, sel: i === 0 ? 'true' : 'false',
+      bg: i === 0 ? 'var(--red)' : 'transparent', fg: i === 0 ? 'var(--onRed)' : 'var(--text2)',
+      font: i === 0 ? '700 13px Inter, sans-serif' : '600 13px Inter, sans-serif'
+    }));
+    const cats = [
+      { name:'Groceries, guessed', bg:'#2BD4A0', fg:'#062A1F', ring:'0 0 0 2px var(--paper), 0 0 0 4px var(--primary)' },
+      { name:'Eating out' }, { name:'Transport' }, { name:'Bills' }, { name:'Family' }, { name:'Shopping' }, { name:'More' }
+    ].map(c => Object.assign({ bg:'var(--card)', fg:'var(--text)', ring:'none' }, c));
+    const accts = ['bKash','Cash','Dutch-Bangla','Nagad'].map((name, i) => ({ name, bg: i === 0 ? 'var(--ink)' : 'var(--card)', fg: i === 0 ? 'var(--onInk)' : 'var(--text)' }));
+    const keys = ['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k => ({ label:k, aria: k === '⌫' ? 'Delete' : k === '.' ? 'Decimal point' : k }));
+    return { vars, types, cats, accts, keys };
+  }
+}
+</script>
+</body>
+</html>

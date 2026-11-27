@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insights</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="flex: 1; font-size: 24px; font-weight: 800">Insights</span>
+    <button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 700 14px Inter, sans-serif">November</button>
+  </div>
+
+  <div style="background: var(--ink); color: var(--onInk); border-radius: 28px; padding: 20px; display: flex; align-items: center; gap: 18px">
+    <div style="position: relative; width: 112px; height: 112px; flex-shrink: 0">
+      <svg role="img" aria-label="Health score 72 out of 100" width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="47" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="12"></circle><circle cx="56" cy="56" r="47" fill="none" stroke="var(--mint)" stroke-width="12" stroke-linecap="round" stroke-dasharray="212.6 295.3" transform="rotate(-90 56 56)"></circle></svg>
+      <span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+        <span style="font-size: 34px; font-weight: 800; line-height: 1">72</span>
+        <span style="font-size: 11px; font-weight: 600; opacity: 0.8">of 100</span>
+      </span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 19px; font-weight: 800; line-height: 1.2">Good, and improving</span>
+      <span style="align-self: flex-start; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--mint); color: #062A1F; font-size: 12px; font-weight: 800; display: flex; align-items: center">Up 6 from October</span>
+      <span style="font-size: 13px; line-height: 1.4; opacity: 0.85">A thin emergency fund is holding the score back.</span>
+    </div>
+  </div>
+
+  <sc-for list="{{factors}}" as="f" hint-placeholder-count="5">
+    <div style="background: var(--card); border-radius: 22px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin-top: -4px">
+      <span style="width: 40px; height: 40px; border-radius: 20px; background: {{f.c}}; color: {{f.on}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{f.i}}"></path></svg></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 800">{{f.name}}</span>
+        <span style="font-size: 12px; font-weight: 600; color: var(--text2)">{{f.detail}}</span>
+      </span>
+      <span style="height: 26px; padding: 0 10px; border-radius: 13px; background: {{f.c}}; color: {{f.on}}; font-size: 12px; font-weight: 800; display: flex; align-items: center">{{f.status}}</span>
+    </div>
+  </sc-for>
+
+  <a href="#" style="background: var(--primary); color: var(--onPrimary); border-radius: 28px; padding: 18px; display: flex; flex-direction: column; gap: 6px; text-decoration: none">
+    <span style="font-size: 17px; font-weight: 800">Your November review is ready</span>
+    <span style="font-size: 13px; line-height: 1.45; opacity: 0.9">Eating out went ৳ 1,400 over. Groceries stayed under for the third month. Rate 6 big purchases to finish.</span>
+    <span style="align-self: flex-start; margin-top: 4px; height: 40px; padding: 0 18px; border-radius: 20px; background: var(--onPrimary); color: var(--primary); font-size: 14px; font-weight: 800; display: flex; align-items: center">Start the 5-minute review</span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg:'#0B0C18', card:'#1C2036', border:'#2E3352', text:'#F1F2FA', text2:'#A9AECB', primary:'#7B72F0', onPrimary:'#0B0C18', ink:'#2A2F4D', onInk:'#F1F2FA', mint:'#3EE0AE' }
+      : { bg:'#FFFFFF', card:'#F1F2F7', border:'#E3E5EF', text:'#12142B', text2:'#5A5F7D', primary:'#4338CA', onPrimary:'#FFFFFF', ink:'#12142B', onInk:'#FFFFFF', mint:'#2BD4A0' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const tone = {
+      good: { c:'#2BD4A0', on:'#062A1F', status:'Strong' },
+      ok:   { c:'#F5A524', on:'#2E1C00', status:'Fair' },
+      weak: { c:'#D7263D', on:'#FFFFFF', status:'Needs work' }
+    };
+    const factors = [
+      { name:'Savings rate', detail:'22% saved, aim for 20%', tone:'good', i:'M12 3v18M7 8h7a3 3 0 0 1 0 6H8' },
+      { name:'Emergency fund', detail:'4.2 months, aim for 6', tone:'weak', i:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z' },
+      { name:'Debt load', detail:'15% of monthly income', tone:'good', i:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0' },
+      { name:'Budgets', detail:'4 of 5 on track', tone:'ok', i:'M4 19V10M10 19V5M16 19v-7M22 19H2' },
+      { name:'Spending stability', detail:'Within 10% of usual', tone:'good', i:'M3 12h4l3-7 4 14 3-7h4' }
+    ].map(f => Object.assign({ name:f.name, detail:f.detail, i:f.i }, tone[f.tone]));
+    return { vars, factors };
+  }
+}
+</script>
+</body>
+</html>

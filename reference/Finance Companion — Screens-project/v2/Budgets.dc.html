@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Budgets and goals</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Plan.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="flex: 1; font-size: 24px; font-weight: 800">Budgets</span>
+    <button style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: 700 14px Inter, sans-serif">November</button>
+  </div>
+
+  <div style="background: var(--ink); color: var(--onInk); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 13px; font-weight: 700; opacity: 0.8">Spent this month</span>
+    <span style="display: flex; align-items: baseline; gap: 8px">
+      <span style="font-size: 30px; font-weight: 800">৳ 41,270</span>
+      <span style="font-size: 13px; font-weight: 600; opacity: 0.8">of ৳ 60,000</span>
+    </span>
+    <span style="height: 10px; border-radius: 5px; background: rgba(255,255,255,0.16); display: block"><span style="display: block; width: 69%; height: 10px; border-radius: 5px; background: var(--mint)"></span></span>
+    <span style="font-size: 12px; font-weight: 600; opacity: 0.85">5 days left. ৳ 3,746 a day keeps you on plan.</span>
+  </div>
+
+  <sc-for list="{{budgets}}" as="b" hint-placeholder-count="3">
+    <div style="background: var(--card); border-radius: 24px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <span style="width: 34px; height: 34px; border-radius: 17px; background: {{b.c}}; color: {{b.on}}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{b.i}}"></path></svg></span>
+        <span style="flex: 1; font-size: 15px; font-weight: 700">{{b.name}}</span>
+        <span style="font-size: 14px; font-weight: 700; color: {{b.statusColor}}">{{b.status}}</span>
+      </div>
+      <span style="height: 10px; border-radius: 5px; background: var(--card2); display: block"><span style="display: block; width: {{b.pct}}; height: 10px; border-radius: 5px; background: {{b.bar}}"></span></span>
+      <span style="font-size: 12px; font-weight: 600; color: var(--text2)">{{b.detail}}</span>
+    </div>
+  </sc-for>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px">
+    <span style="font-size: 17px; font-weight: 700">Goals and reserved money</span>
+    <button aria-label="New goal" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+      <div style="background: {{g.c}}; color: {{g.on}}; border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+        <svg role="img" aria-label="{{g.aria}}" width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="5"></circle><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{g.dash}}" transform="rotate(-90 20 20)"></circle></svg>
+        <span style="font-size: 13px; font-weight: 700">{{g.name}}</span>
+        <span style="font-size: 12px; font-weight: 700">{{g.amount}}</span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg:'#0A0A0C', card:'#151518', card2:'#1C1C20', border:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#1F1F24', onInk:'#F4F1F2', mint:'#3EE0AE', overdue:'#FF7A70', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { bg:'#FAF6F7', card:'#F2EBEE', card2:'#E9E0E5', border:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', mint:'#2BD4A0', overdue:'#B3261E', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const fmt = n => '৳ ' + n.toLocaleString('en-IN');
+    const raw = [
+      { name:'Groceries', spent:13800, limit:15000, c:'#2BD4A0', on:'#062A1F', i:'M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01' },
+      { name:'Eating out', spent:6400, limit:5000, c:'#F26B5B', on:'#2E0A06', i:'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10' },
+      { name:'Transport', spent:4100, limit:6000, c:'#3BA4F5', on:'#04213A', i:'M5 16V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10M5 11h14M7 19v-3M17 19v-3M5 16h14' }
+    ];
+    const budgets = raw.map(b => {
+      const over = b.spent > b.limit;
+      return {
+        name:b.name, c:b.c, on:b.on, i:b.i,
+        pct: Math.min(100, Math.round(b.spent / b.limit * 100)) + '%',
+        bar: over ? 'var(--overdue)' : b.c,
+        status: over ? 'Over by ' + fmt(b.spent - b.limit) : fmt(b.limit - b.spent) + ' left',
+        statusColor: over ? 'var(--overdue)' : 'var(--text)',
+        detail: fmt(b.spent) + ' of ' + fmt(b.limit)
+      };
+    });
+    const C = 2 * Math.PI * 16;
+    const goals = [
+      { name:'Emergency fund', amount:'৳ 50,000', p:0.42, c:'#5B4FE6', on:'#FFFFFF' },
+      { name:'Eid shopping', amount:'৳ 20,000', p:0.67, c:'#F5A524', on:'#2E1C00' },
+      { name:'New laptop', amount:'৳ 15,000', p:0.25, c:'#EE5DA8', on:'#2E0618' }
+    ].map(g => Object.assign({}, g, { dash:(C * g.p).toFixed(1) + ' ' + C.toFixed(1), aria: Math.round(g.p * 100) + '% of goal saved' }));
+    return { vars, budgets, goals };
+  }
+}
+</script>
+</body>
+</html>

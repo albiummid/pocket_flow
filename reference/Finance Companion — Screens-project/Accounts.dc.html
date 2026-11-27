@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accounts</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+  <div style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between">
+      <span style="font-size: 28px; font-weight: 800">Accounts</span>
+      <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 1px">
+        <span style="font-size: 12px; font-weight: 600; color: var(--text2)">Total</span>
+        <span style="font-size: 17px; font-weight: 800">৳ 2,48,350</span>
+      </span>
+    </div>
+
+    <a href="Budgets.dc.html" style="height: 48px; border-radius: 24px; background: var(--card); color: var(--text); padding: 0 16px; display: flex; align-items: center; gap: 10px; text-decoration: none">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <span style="flex: 1; font-size: 13px; font-weight: 600"><b style="font-weight: 800">৳ 85,000 reserved</b> in 3 goals, ৳ 1,63,350 free</span>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+    <sc-for list="{{accounts}}" as="a" hint-placeholder-count="4">
+      <div style="border-radius: 24px; overflow: hidden; background: {{a.c}}; color: {{a.on}}">
+        <div style="padding: 14px 18px 12px; display: flex; flex-direction: column; gap: 6px">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{a.i}}"></path></svg>{{a.name}}</span>
+          <span style="display: flex; align-items: flex-start; gap: 4px">
+            <span style="font-size: 28px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1">{{a.whole}}</span>
+            <span style="font-size: 14px; font-weight: 800; margin-top: 3px">{{a.dec}}</span>
+            <span style="font-size: 14px; font-weight: 700; margin-top: 11px; margin-left: 4px">{{a.cur}}</span>
+          </span>
+        </div>
+        <div style="background: rgba(0,0,0,0.16); padding: 8px 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <span style="display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 11px; font-weight: 600">Income this month</span>
+            <span style="font-size: 13px; font-weight: 800">{{a.inc}}</span>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 11px; font-weight: 600">Spent this month</span>
+            <span style="font-size: 13px; font-weight: 800">{{a.exp}}</span>
+          </span>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--bg); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center">
+    <a href="Main.dc.html" style="justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 600; color: var(--text2)">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+    <a href="AddMenu.dc.html" aria-label="Add transaction" style="justify-self: center; width: 60px; height: 60px; border-radius: 30px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+    <a href="Accounts.dc.html" style="justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; font-size: 12px; font-weight: 800; color: var(--primary)">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="3"></rect><path d="M3 10h18"></path></svg>Accounts</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { bg:'#0B0C18', card:'#1C2036', border:'#2E3352', text:'#F1F2FA', text2:'#A9AECB', primary:'#7B72F0', onPrimary:'#0B0C18' }
+      : { bg:'#FFFFFF', card:'#F1F2F7', border:'#E3E5EF', text:'#12142B', text2:'#5A5F7D', primary:'#4338CA', onPrimary:'#FFFFFF' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const accounts = [
+      { name:'Dutch-Bangla Bank', c:'#5B4FE6', on:'#FFFFFF', i:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18', whole:'1,42,500', dec:'.00', cur:'BDT', inc:'৳ 85,000', exp:'৳ 12,400' },
+      { name:'bKash', c:'#EE5DA8', on:'#2E0618', i:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', whole:'18,350', dec:'.00', cur:'BDT', inc:'৳ 25,000', exp:'৳ 21,630' },
+      { name:'Cash', c:'#2BD4A0', on:'#062A1F', i:'M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13h.01', whole:'6,200', dec:'.00', cur:'BDT', inc:'৳ 10,000', exp:'৳ 7,240' },
+      { name:'Payoneer', c:'#3BA4F5', on:'#04213A', i:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', whole:'640', dec:'.00', cur:'USD', inc:'$ 640', exp:'$ 0' },
+      { name:'Nagad', c:'#F5A524', on:'#2E1C00', i:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', whole:'3,100', dec:'.00', cur:'BDT', inc:'৳ 5,000', exp:'৳ 1,900' }
+    ];
+    return { vars, accounts };
+  }
+}
+</script>
+</body>
+</html>

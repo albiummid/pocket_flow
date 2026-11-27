@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today v2</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+  <div style="position: absolute; inset: 0; padding: 16px 20px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; font-weight: 600; color: var(--text2)">Wednesday, 25 November</span>
+        <span style="font-size: 26px; font-weight: 800">Today</span>
+      </span>
+      <span style="display: flex; gap: 8px">
+        <button onClick="{{ toggleHide }}" aria-label="{{hideLabel}}" aria-pressed="{{hidePressed}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--text); display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="{{eyeI}}"></path></svg></button>
+        <a href="Settings.dc.html" aria-label="Settings" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); box-sizing: border-box; color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></a>
+      </span>
+    </div>
+
+    <a href="Insights.dc.html" style="background: var(--ink); color: var(--onInk); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; text-decoration: none">
+      <span style="display: flex; align-items: baseline; justify-content: space-between">
+        <span style="font-size: 13px; font-weight: 700; opacity: 0.8">Safe to spend today</span>
+        <span style="font-size: 12px; font-weight: 700; opacity: 0.8">of {{budgetT}}</span>
+      </span>
+      <span style="font-size: 40px; font-weight: 800; letter-spacing: -1px; line-height: 1">{{safeT}}</span>
+      <span style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.18); display: block"><span style="display: block; width: {{barW}}; height: 6px; border-radius: 3px; background: var(--mint)"></span></span>
+      <span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 2px">
+        <span style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 600; opacity: 0.75">Spent today</span><span style="font-size: 14px; font-weight: 700">{{spentT}}</span></span>
+        <span style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 600; opacity: 0.75">This month</span><span style="font-size: 14px; font-weight: 700">{{monthT}}</span></span>
+        <span style="display: flex; flex-direction: column"><span style="font-size: 12px; font-weight: 600; opacity: 0.75">Balance</span><span style="font-size: 14px; font-weight: 700">{{balT}}</span></span>
+      </span>
+    </a>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 15px; font-weight: 700">Needs you</span>
+      <div style="display: flex; gap: 10px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none">
+        <sc-for list="{{live}}" as="c" hint-placeholder-count="3">
+          <a href="{{c.href}}" style="scroll-snap-align: start; width: 146px; flex-shrink: 0; height: 100px; box-sizing: border-box; border-radius: 16px; background: {{c.bg}}; color: {{c.fg}}; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none">
+            <span style="font-size: 12px; font-weight: 700">{{c.label}}</span>
+            <span style="display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 18px; font-weight: 800">{{c.value}}</span>
+              <span style="font-size: 12px; font-weight: 600">{{c.sub}}</span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <span style="font-size: 15px; font-weight: 700">Today's ledger</span>
+        <span style="font-size: 13px; font-weight: 700; color: var(--text2)">{{ledgerT}}</span>
+      </div>
+      <div role="region" aria-label="Today's ledger" tabindex="0" style="flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; margin: 0 -20px; padding: 4px 20px 104px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ledger}}" as="l" hint-placeholder-count="3">
+          <div style="background: var(--card); border-radius: 16px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; align-items: center; gap: 6px">
+              <span style="height: 30px; padding: 0 12px 0 8px; border-radius: 10px; background: {{l.c}}; color: {{l.on}}; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.ci}}"></path></svg>{{l.cat}}</span>
+              <span style="height: 30px; padding: 0 12px 0 8px; border-radius: 10px; background: var(--paper); color: var(--text); display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.ai}}"></path></svg>{{l.acc}}</span>
+              <span style="flex: 1"></span>
+              <span style="font-size: 12px; font-weight: 700; color: var(--text2)">{{l.time}}</span>
+            </div>
+            <span style="font-size: 16px; font-weight: 700">{{l.title}}</span>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span style="width: 26px; height: 26px; border-radius: 13px; background: {{l.dotBg}}; color: {{l.dotFg}}; display: flex; align-items: center; justify-content: center">
+                <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{l.di}}"></path></svg></span>
+              <span style="font-size: 18px; font-weight: 800; color: {{l.color}}">{{l.amount}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 96px; bottom: 16px; height: 64px; box-sizing: border-box; border-radius: 32px; background: {{navBg}}; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: 0 10px 28px rgba(27,27,47,0.22)">
+    <sc-for list="{{navTabs}}" as="tb" hint-placeholder-count="3">
+      <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.cur}}" style="height: 48px; padding: 0 {{tb.pad}}; border-radius: 24px; background: {{tb.pill}}; color: {{tb.c}}; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tb.i}}"></path></svg>
+        <sc-if value="{{tb.on}}" hint-placeholder-val="{{ false }}"><span>{{tb.label}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <a href="AddMenu.dc.html" aria-label="Add" style="position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 32px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 28px rgba(67,56,202,0.35)">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#121320', card:'#1B1D2E', card2:'#24273B', line:'#2A2E46', margin:'#C2453C', text:'#F2EFE6', text2:'#ABA9BD', primary:'#8F88FF', onPrimary:'#121320', ink:'#24273B', onInk:'#F2EFE6', red:'#FF7A70', mint:'#3EE0AE', mintText:'#3EE0AE', onMint:'#062A1F', gold:'#E9C46A', onGold:'#2B2105', amber:'#FFB547', onAmber:'#2E1C00' }
+      : { paper:'#FFFDF8', card:'#F6F2E8', card2:'#ECE6D8', line:'#DCE2F2', margin:'#E2574C', text:'#1B1B2F', text2:'#5B5B73', primary:'#4338CA', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', red:'#B3261E', mint:'#2BD4A0', mintText:'#047857', onMint:'#062A1F', gold:'#E9C46A', onGold:'#2B2105', amber:'#F5A524', onAmber:'#2E1C00' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const tab = (label, href, i, on) => ({ label, href, i, c: on ? 'var(--primary)' : 'var(--text2)', w: on ? '800' : '600' });
+    const I = { today:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4', wealth:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18', plan:'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2', insights:'M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.5 9H15z' };
+    const st = this.state || {};
+    const hidden = !!st.hidden, added = st.added || [];
+    const fmt = (n) => '৳ ' + Math.abs(n).toLocaleString('en-IN');
+    const mask = (txt) => hidden ? '৳ ••••' : txt;
+    const extra = added.reduce((a, e) => a + e.amt, 0);
+    const budget = 3746, spent = 1300 + extra, safe = budget - spent;
+    const RP = { bus:'M5 16V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10M5 11h14M7 19v-3M17 19v-3M5 16h14', tea:'M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2', food:'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10', wallet:'M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13h.01', up:'M12 19V5M6 11l6-6 6 6' };
+    const repeatDefs = [
+      { title:'Rickshaw', amt:60, cat:'Transport', c:'#3BA4F5', on:'#04213A', ci:RP.bus },
+      { title:'Tea', amt:20, cat:'Food', c:'#F5A524', on:'#2E1C00', ci:RP.tea },
+      { title:'Lunch', amt:180, cat:'Food', c:'#F5A524', on:'#2E1C00', ci:RP.food } ];
+    const addedRows = added.map(e => ({ time:'Just now', title:e.title, cat:e.cat, c:e.c, on:e.on, ci:e.ci, acc:'Cash', ai:RP.wallet, amount: mask(fmt(e.amt)), dotBg:'var(--ink)', dotFg:'var(--onInk)', di:RP.up, color:'var(--text)' }));
+    return {
+      vars,
+      toggleHide: () => this.setState({ hidden: !hidden }),
+      hideLabel: hidden ? 'Show amounts' : 'Hide amounts', hidePressed: hidden ? 'true' : 'false',
+      eyeI: hidden ? 'M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2' : 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+      budgetT: mask(fmt(budget)), safeT: mask(fmt(safe)), spentT: mask(fmt(spent)),
+      monthT: mask(fmt(41270 + extra)), balT: mask(fmt(248350 - extra)), ledgerT: hidden ? '৳ ••••' : '−' + fmt(spent),
+      barW: Math.min(100, Math.round(spent / budget * 100)) + '%',
+      repeats: repeatDefs.map(d => ({ label: d.title + ' ৳' + d.amt, aria: 'Add ' + d.title + ', ' + d.amt + ' taka, paid by cash',
+        add: () => this.setState({ added: [d].concat((this.state && this.state.added) || []) }) })),
+      live: [
+        { label:'Due today, 8 PM', value: mask('৳ 2,150'), sub:'DESCO electricity', href:'DuePopup.dc.html', bg:'var(--red)', fg: dark ? '#2A0705' : '#FFFFFF' },
+        { label:'Owed to you', value: mask('৳ 27,000'), sub:'Karim is 12 days late', href:'Money.dc.html', bg:'var(--mint)', fg:'var(--onMint)' },
+        { label:'Gold', value:'4 ভরি 6 আনা', sub:'Rate updated 10 AM', href:'Money.dc.html', bg:'var(--gold)', fg:'var(--onGold)' }
+      ],
+      ledger: (() => {
+        const P = { cart:'M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01', bus:'M5 16V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10M5 11h14M7 19v-3M17 19v-3M5 16h14', work:'M3 8h18v12H3zM8 8V5h8v3M3 13h18', phone:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', wallet:'M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13h.01', globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', up:'M12 19V5M6 11l6-6 6 6', down:'M12 5v14M6 13l6 6 6-6' };
+        const out = { dotBg:'var(--ink)', dotFg:'var(--onInk)', di:P.up, color:'var(--text)' };
+        const inc = { dotBg:'var(--mint)', dotFg:'var(--onMint)', di:P.down, color:'var(--mintText)' };
+        return addedRows.concat([
+          Object.assign({ time:'7:40 PM', title:'Weekly bazar', cat:'Groceries', c:'#2BD4A0', on:'#062A1F', ci:P.cart, acc:'bKash', ai:P.phone, amount: mask('৳ 1,240') }, out),
+          Object.assign({ time:'9:10 AM', title:'Rickshaw', cat:'Transport', c:'#3BA4F5', on:'#04213A', ci:P.bus, acc:'Cash', ai:P.wallet, amount: mask('৳ 60') }, out),
+          Object.assign({ time:'9:00 AM', title:'Freelance payment', cat:'Work', c:'#7C3AED', on:'#FFFFFF', ci:P.work, acc:'Payoneer', ai:P.globe, amount: mask('+৳ 12,000') }, inc)
+        ]);
+      })(),
+      navBg: dark ? '#2A2E46' : '#1B1B2F',
+      navTabs: [['Today','Today.dc.html','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['Plan','Plan.dc.html','M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],['Money','Money.dc.html','M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18']].map(([label, href, i]) => {
+        const on = label === 'Today';
+        return { label, href, i, on, cur: on ? 'page' : 'false', pad: on ? '18px' : '14px',
+          pill: on ? (dark ? '#F2EFE6' : '#FFFDF8') : 'transparent', c: on ? '#1B1B2F' : (dark ? '#ABA9BD' : '#C9C7D6') };
+      }),
+      tabsL: [tab('Today','Today.dc.html',I.today,true), tab('Wealth','Wealth.dc.html',I.wealth,false)],
+      tabsR: [tab('Plan','Plan.dc.html',I.plan,false), tab('Insights','Insights.dc.html',I.insights,false)]
+    };
+  }
+}
+</script>
+</body>
+</html>

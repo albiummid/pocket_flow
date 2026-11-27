@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buying list</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; display: flex; flex-direction: column">
+  <div style="padding: 14px 20px 10px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Today.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+      <div role="tablist" aria-label="Mode" style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--card); border-radius: 12px; padding: 3px">
+        <a role="tab" aria-selected="false" href="Notepad.dc.html" style="height: 38px; border-radius: 9px; color: var(--text2); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 600">Note</a>
+        <a role="tab" aria-selected="true" href="BuyingList.dc.html" style="height: 38px; border-radius: 9px; background: var(--paper); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 13px; font-weight: 700">Buying list</a>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-end; justify-content: space-between">
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 12px; font-weight: 700; color: var(--text2)">Shared with Wife</span>
+        <span style="font-size: 26px; font-weight: 800">Monthly bazar</span>
+      </span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2); padding-bottom: 4px">{{progress}}</span>
+    </div>
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow: hidden; border-top: 1px solid var(--line)">
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="9">
+      <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 64px; align-items: center; gap: 6px; height: 54px; padding: 0 16px 0 12px; border-bottom: 1px solid var(--line)">
+        <button aria-pressed="{{it.pressed}}" aria-label="{{it.aria}}" onClick="{{it.toggle}}" style="width: 40px; height: 40px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0">
+          <span style="width: 24px; height: 24px; border-radius: 7px; box-sizing: border-box; border: {{it.boxBorder}}; background: {{it.boxBg}}; color: var(--onPrimary); display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span>
+        </button>
+        <span style="display: flex; flex-direction: column; gap: 1px; min-width: 0; opacity: {{it.op}}">
+          <span style="font-size: 15px; font-weight: 700; text-decoration: {{it.strike}}">{{it.name}}</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--text2)">{{it.unit}}</span>
+        </span>
+        <span style="display: flex; align-items: center; gap: 2px; background: var(--card); border-radius: 10px">
+          <button aria-label="Less" onClick="{{it.dec}}" style="width: 30px; height: 32px; border: 0; background: transparent; color: var(--text); font: 700 16px Inter, sans-serif">−</button>
+          <span style="min-width: 18px; text-align: center; font-size: 14px; font-weight: 700">{{it.qty}}</span>
+          <button aria-label="More" onClick="{{it.inc}}" style="width: 30px; height: 32px; border: 0; background: transparent; color: var(--text); font: 700 16px Inter, sans-serif">+</button>
+        </span>
+        <span style="text-align: right; font-size: 14px; font-weight: 700; opacity: {{it.op}}">{{it.line}}</span>
+      </div>
+    </sc-for>
+    <button style="height: 50px; width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--primaryText); text-align: left; padding: 0 20px; font: 700 14px Inter, sans-serif">+ Add item</button>
+  </div>
+
+  <div style="padding: 12px 20px 18px; background: var(--card); display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--text2)">
+      <span>In cart <b style="color: var(--text); font-size: 18px; font-weight: 800">{{cartLabel}}</b></span>
+      <span>Planned {{plannedLabel}}</span>
+    </div>
+    <a href="NoteSave.dc.html" style="height: 52px; border-radius: 14px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 15px; font-weight: 700">Done shopping, save {{cartLabel}}</a>
+    <span style="font-size: 12px; font-weight: 600; color: var(--text2); text-align: center">Unticked items move to your next list</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { items: [
+      { name:'Rice', unit:'5 kg bag', price:420, qty:1, done:true },
+      { name:'Soybean oil', unit:'2 L', price:380, qty:1, done:true },
+      { name:'Eggs', unit:'per dozen', price:156, qty:1, done:true },
+      { name:'Potato', unit:'per kg', price:60, qty:2, done:true },
+      { name:'Onion', unit:'per kg', price:90, qty:1, done:false },
+      { name:'Lentils', unit:'per kg', price:140, qty:1, done:false },
+      { name:'Dish soap', unit:'each', price:45, qty:2, done:false },
+      { name:'Milk', unit:'1 L pack', price:95, qty:2, done:false }
+    ] };
+  }
+  update(i, patch) {
+    const items = this.state.items.map((it, j) => j === i ? Object.assign({}, it, patch) : it);
+    this.setState({ items });
+  }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const fmt = n => '৳ ' + n.toLocaleString('en-IN');
+    let planned = 0, cart = 0, done = 0;
+    const items = this.state.items.map((it, i) => {
+      const line = it.price * it.qty;
+      planned += line;
+      if (it.done) { cart += line; done += 1; }
+      return {
+        name: it.name, qty: it.qty,
+        unit: it.qty + ' × ' + fmt(it.price) + ', ' + it.unit,
+        line: fmt(line),
+        pressed: it.done ? 'true' : 'false',
+        aria: (it.done ? 'Untick ' : 'Tick ') + it.name,
+        boxBg: it.done ? 'var(--primary)' : 'transparent',
+        boxBorder: it.done ? '0' : '2px solid var(--text2)',
+        op: it.done ? '0.55' : '1',
+        strike: it.done ? 'line-through' : 'none',
+        toggle: () => this.update(i, { done: !it.done }),
+        inc: () => this.update(i, { qty: it.qty + 1 }),
+        dec: () => this.update(i, { qty: Math.max(1, it.qty - 1) })
+      };
+    });
+    return {
+      vars, items,
+      progress: done + ' of ' + items.length + ' bought',
+      cartLabel: fmt(cart),
+      plannedLabel: fmt(planned)
+    };
+  }
+}
+</script>
+</body>
+</html>

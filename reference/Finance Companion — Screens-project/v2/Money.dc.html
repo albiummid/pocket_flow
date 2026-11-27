@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Money</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden">
+  <div style="position: absolute; inset: 0; padding: 16px 20px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+    <sc-if value="{{isMoney}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Money</span>
+        <span style="font-size: 36px; font-weight: 800; letter-spacing: -0.5px">৳ 2,39,950</span>
+        <span style="font-size: 13px; font-weight: 600; color: var(--text2)">Wallets, cash and banks, minus card dues</span>
+      </div>
+      <button aria-label="Add account" style="width: 48px; height: 48px; border-radius: 16px; border: 0; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+    </div>
+
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <span style="font-size: 15px; font-weight: 700">Mobile wallets and cash</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">৳ 27,650</span>
+    </div>
+    <div role="list" aria-label="Mobile wallets and cash, scroll sideways" style="display: flex; gap: 10px; margin: -4px -20px 0; padding: 0 20px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none">
+      <sc-for list="{{wallets}}" as="m" hint-placeholder-count="4">
+        <a role="listitem" href="AccountDetail.dc.html" style="scroll-snap-align: start; flex-shrink: 0; width: 170px; height: 104px; box-sizing: border-box; border-radius: 20px; background: {{m.g}}; color: {{m.on}}; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; box-shadow: 0 8px 20px {{m.sh}}">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{m.i}}"></path></svg>{{m.name}}</span>
+          <span style="display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 20px; font-weight: 800">{{m.total}}</span>
+            <span style="font-size: 12px; font-weight: 600">{{m.sub}}</span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <span style="font-size: 15px; font-weight: 700">Banks and cards</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Tap a card</span>
+    </div>
+    <div style="position: relative; height: {{stackH}}; margin-top: -2px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+        <div style="position: absolute; left: 0; right: 0; top: {{c.top}}; z-index: {{c.z}}; height: 196px; box-sizing: border-box; border-radius: 22px; background: {{c.g}}; color: {{c.on}}; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; transform: scale({{c.scale}}); transform-origin: top center; transition: top 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s; box-shadow: {{c.shadow}}">
+          <span style="display: flex; align-items: center; gap: 10px">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.i}}"></path></svg>
+            <span style="flex: 1; font-size: 15px; font-weight: 700">{{c.name}}</span>
+            <span style="font-size: 16px; font-weight: 700">{{c.total}}</span>
+          </span>
+          <span style="font-size: 12px; font-weight: 600">{{c.kind}}</span>
+          <span style="flex: 1"></span>
+          <span style="font-size: 18px; font-weight: 700; letter-spacing: 2px">{{c.num}}</span>
+          <span style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span>{{c.l1}}</span><span>{{c.l2}}</span></span>
+          <sc-if value="{{c.isFront}}" hint-placeholder-val="{{ false }}">
+            <a href="AccountDetail.dc.html" aria-label="{{c.openAria}}" style="position: absolute; inset: 0; border-radius: 22px"></a>
+          </sc-if>
+          <sc-if value="{{c.isBehind}}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{c.pick}}" aria-label="{{c.pickAria}}" style="position: absolute; inset: 0; border: 0; border-radius: 22px; background: transparent; cursor: pointer"></button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isAssets}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Net worth</span>
+        <span style="font-size: 36px; font-weight: 800; letter-spacing: -0.5px">৳ 3,74,450</span>
+        <span style="font-size: 13px; font-weight: 600; color: var(--text2)">Cash and accounts, minus card dues, plus wealth</span>
+      </div>
+      <button aria-label="Add asset" style="width: 48px; height: 48px; border-radius: 16px; border: 0; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+    </div>
+    <a href="Money.dc.html" style="width: 100%; text-decoration: none; border: 0; background: var(--card); color: var(--text); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; font-family: Inter, 'Noto Sans Bengali', sans-serif; box-sizing: border-box">
+      <span style="width: 40px; height: 40px; border-radius: 12px; background: {{moneyG}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"></path></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 700">Money</span><span style="font-size: 13px; font-weight: 500; color: var(--text2)">Wallets, cash, banks and cards</span></span>
+      <span style="font-size: 16px; font-weight: 700">৳ 2,39,950</span>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text2)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+
+    <div style="display: flex; align-items: baseline; justify-content: space-between; padding-top: 4px">
+      <span style="font-size: 15px; font-weight: 700">Wealth</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Gold rate 10 AM</span>
+    </div>
+    <div role="list" aria-label="Wealth, scroll sideways" style="display: flex; gap: 12px; margin: -4px -20px 0; padding: 0 20px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none">
+      <sc-for list="{{wealth}}" as="w" hint-placeholder-count="3">
+        <a role="listitem" href="/Jewelry.dc.html" style="scroll-snap-align: start; flex-shrink: 0; width: 232px; height: 132px; box-sizing: border-box; border-radius: 22px; background: {{w.g}}; color: {{w.on}}; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; box-shadow: 0 8px 20px {{w.sh}}">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{w.i}}"></path></svg>{{w.name}}
+            <span style="flex: 1"></span><span style="font-size: 12px; font-weight: 600">{{w.count}}</span></span>
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 22px; font-weight: 800">{{w.qty}}</span>
+            <span style="font-size: 13px; font-weight: 600">{{w.value}}</span>
+          </span>
+        </a>
+      </sc-for>
+      <button style="scroll-snap-align: start; flex-shrink: 0; width: 120px; height: 132px; border-radius: 22px; border: 1.5px dashed var(--line2); background: transparent; color: var(--text2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font: 700 13px Inter, sans-serif">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add type</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; padding-top: 4px">
+      <span style="font-size: 15px; font-weight: 700; padding-bottom: 4px">Savings and loans</span>
+      <sc-for list="{{others}}" as="o" hint-placeholder-count="2">
+        <div style="display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line)">
+          <span style="width: 40px; height: 40px; border-radius: 12px; background: {{o.g}}; color: {{o.on}}; display: flex; align-items: center; justify-content: center">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{o.i}}"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 700">{{o.name}}</span><span style="font-size: 13px; font-weight: 500; color: {{o.subC}}">{{o.sub}}</span></span>
+          <span style="font-size: 16px; font-weight: 700">{{o.total}}</span>
+        </div>
+      </sc-for>
+    </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 88px; bottom: 16px; height: 64px; box-sizing: border-box; border-radius: 32px; background: {{navBg}}; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-shadow: 0 10px 28px rgba(27,27,47,0.22)">
+    <sc-for list="{{navTabs}}" as="tb" hint-placeholder-count="4">
+      <a href="{{tb.href}}" aria-label="{{tb.label}}" aria-current="{{tb.cur}}" style="height: 48px; padding: 0 {{tb.pad}}; border-radius: 24px; background: {{tb.pill}}; color: {{tb.c}}; display: flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 700">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{tb.i}}"></path></svg>
+        <sc-if value="{{tb.on}}" hint-placeholder-val="{{ false }}"><span>{{tb.label}}</span></sc-if>
+      </a>
+    </sc-for>
+  </nav>
+  <a href="AddMenu.dc.html" aria-label="Add transaction" style="position: absolute; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 32px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 10px 28px var(--glow)">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["money","assets"],"default":"money"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { front: 'visa' };
+  }
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', line2:'#34343A', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', red:'#FF7A70', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', line2:'#CFC4CB', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', red:'#B3261E', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const lg = (a, b) => 'linear-gradient(135deg, ' + a + ' 0%, ' + b + ' 100%)';
+    const sh = dark ? 'rgba(0,0,0,0.35)' : 'rgba(27,27,47,0.12)';
+    const I = { gem:'M6 4h12l3 5-9 11L3 9zM3 9h18', ring:'M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9 9l-2-4h10l-2 4', medal:'M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8 3h8l-2 6h-4z', phone:'M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2', wallet:'M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13h.01', bank:'M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18', card:'M3 6h18v12H3zM3 10h18M7 15h4', globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', jar:'M8 3h8M7 6h10v13a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 11h10', users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6' };
+    const wealth = [
+      { name:'Gold', count:'4 items', qty:'4 ভরি 6 আনা', value:'Worth ৳ [VALUE]', i:I.ring, g: lg('#F8DB7E', '#C8922A'), on:'#2B2105' },
+      { name:'Diamond', count:'2 items', qty:'1.2 carat', value:'Worth ৳ [VALUE]', i:I.gem, g: lg('#E4F5FF', '#8FC4EE'), on:'#08243A' },
+      { name:'Bronze', count:'1 item', qty:'350 g', value:'Worth ৳ [VALUE]', i:I.medal, g: lg('#EDB98C', '#A8653A'), on:'#2A1206' }
+    ].map(w => Object.assign(w, { sh }));
+    const wallets = [
+      { name:'bKash', total:'৳ 18,350', sub:'Personal', i:I.phone, g: lg('#E6489A', '#A3124F'), on:'#FFFFFF' },
+      { name:'Nagad', total:'৳ 3,100', sub:'Personal', i:I.phone, g: lg('#FFB070', '#E8662C'), on:'#2A0E02' },
+      { name:'Cash', total:'৳ 6,200', sub:'In wallet', i:I.wallet, g: lg('#1FCF9C', '#5BF0CC'), on:'#062A1F' },
+      { name:'Rocket', total:'৳ 0', sub:'Add balance', i:I.phone, g: lg('#7B4BDB', '#4B2A99'), on:'#FFFFFF' }
+    ].map(m => Object.assign(m, { sh }));
+    const C = [
+      { key:'dbbl', name:'Dutch-Bangla', kind:'Savings account, debit card', total:'৳ 1,42,500', num:'••••  ••••  ••••  2210', l1:'Debit', l2:'Exp 08/29', i:I.bank, g: lg('#3A2FB8', '#6E5FF0'), on:'#FFFFFF' },
+      { key:'payoneer', name:'Payoneer', kind:'USD 640', total:'৳ 78,200', num:'••••  ••••  ••••  9031', l1:'Freelance income', l2:'Rate 122.2', i:I.globe, g: lg('#1B1B2F', '#8E8C99'), on:'#FFFFFF' },
+      { key:'visa', name:'Credit card', kind:'Limit ৳ 50,000', total:'−৳ 8,400', num:'••••  ••••  ••••  4417', l1:'Minimum ৳ 840', l2:'Due 28 Nov', i:I.card, g: lg('#D9483A', '#F59A6B'), on:'#2E0A06' }
+    ];
+    const front = this.state.front;
+    const behind = C.filter(c => c.key !== front);
+    const peek = 68;
+    const cards = C.map(c => {
+      const isFront = c.key === front;
+      const idx = isFront ? behind.length : behind.findIndex(b => b.key === c.key);
+      return Object.assign({}, c, { top: (idx * peek) + 'px', z: String(idx + 1), scale: isFront ? '1' : '0.96',
+        shadow: isFront ? '0 14px 30px ' + (dark ? 'rgba(0,0,0,0.45)' : 'rgba(27,27,47,0.22)') : '0 -4px 12px ' + sh,
+        isFront, isBehind: !isFront, openAria: 'Open ' + c.name, pickAria: 'Bring ' + c.name + ' to front',
+        pick: () => this.setState({ front: c.key }) });
+    });
+    const stackH = (behind.length * peek + 196) + 'px';
+    const others = [
+      { name:'DPS savings', sub:'24 of 60 paid, matures Mar 2028', total:'৳ 1,20,000', i:I.jar, g: lg('#9B6BF2', '#6D3FC0'), on:'#FFFFFF', subC:'var(--text2)' },
+      { name:'Loans', sub:'Karim is 12 days late', total:'+৳ 2,500', i:I.users, g: lg('#6CC0FA', '#2E86D6'), on:'#04213A', subC:'var(--red)' }
+    ];
+    const view = this.props.view ?? 'money';
+    const navTabs = [['Today','Today.dc.html','M3 5h18v16H3zM3 10h18M8 3v4M16 3v4'],['Plan','Plan.dc.html','M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'],['Money','Money.dc.html','M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18'],['Assets','MoneyAssets.dc.html','M6 4h12l3 5-9 11L3 9zM3 9h18']].map(([label, href, i]) => {
+      const on = (label === 'Money' && view === 'money') || (label === 'Assets' && view === 'assets');
+      return { label, href, i, on, cur: on ? 'page' : 'false', pad: on ? '16px' : '12px', pill: on ? '#3A1621' : 'transparent', c: on ? '#F48BA7' : (dark ? '#A9A6AD' : '#C9C7D6') };
+    });
+    return { vars, wealth, wallets, cards, stackH, others, navTabs, navBg: dark ? '#17171A' : '#1B1B2F', isMoney: view === 'money', isAssets: view === 'assets', moneyG: lg('#3A2FB8', '#6E5FF0') };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Categories</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Settings.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="flex: 1; font-size: 22px; font-weight: 800">Categories</span>
+    <button style="height: 40px; padding: 0 12px; border-radius: 12px; border: 0; background: var(--card); color: var(--text); font: 700 13px Inter, sans-serif">Reorder</button>
+  </div>
+
+  <div role="tablist" aria-label="Category type" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--card); border-radius: 12px; padding: 3px">
+    <button role="tab" aria-selected="true" style="height: 38px; border: 0; border-radius: 9px; background: var(--paper); color: var(--text); font: 700 13px Inter, sans-serif">Expense, 14</button>
+    <button role="tab" aria-selected="false" style="height: 38px; border: 0; border-radius: 9px; background: transparent; color: var(--text2); font: 600 13px Inter, sans-serif">Income, 4</button>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text2)">
+    <span>November</span><span>Spent / budget</span>
+  </div>
+
+  <div style="border-top: 1px solid var(--line); margin-top: -6px">
+    <sc-for list="{{cats}}" as="c" hint-placeholder-count="9">
+      <a href="/CategoryDetail.dc.html" style="display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text)">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: {{c.c}}; color: {{c.on}}; display: flex; align-items: center; justify-content: center">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{c.i}}"></path></svg></span>
+        <span style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
+          <span style="display: flex; align-items: baseline; gap: 6px">
+            <span style="font-size: 15px; font-weight: 700">{{c.name}}</span>
+            <span style="font-size: 12px; font-weight: 600; color: var(--text2)">{{c.subs}}</span>
+          </span>
+          <span style="height: 5px; border-radius: 3px; background: var(--card); display: block"><span style="display: block; height: 5px; border-radius: 3px; width: {{c.pct}}; background: {{c.bar}}"></span></span>
+        </span>
+        <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 1px">
+          <span style="font-size: 14px; font-weight: 700; color: {{c.amtColor}}">{{c.spent}}</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--text2)">{{c.limit}}</span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+
+  <button style="margin-top: auto; height: 52px; border-radius: 14px; border: 1.5px dashed var(--primary); background: transparent; color: var(--primaryText); font: 700 15px Inter, sans-serif">+ New category</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', red:'#FF7A70', amber:'#FFB547', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', red:'#B3261E', amber:'#C77700', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const fmt = n => '৳ ' + n.toLocaleString('en-IN');
+    const raw = [
+      { name:'Rent', subs:'', spent:18000, limit:18000, c:'#7C3AED', on:'#FFFFFF', i:'M3 11l9-7 9 7v9H3z' },
+      { name:'Groceries', subs:'3 sub', spent:13800, limit:15000, c:'#2BD4A0', on:'#062A1F', i:'M3 4h2l2.4 11h10.2L20 8H6.2M9 20h.01M17 20h.01' },
+      { name:'Family', subs:'2 sub', spent:8000, limit:10000, c:'#F5A524', on:'#2E1C00', i:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6' },
+      { name:'Bills', subs:'4 sub', spent:7250, limit:9000, c:'#5B4FE6', on:'#FFFFFF', i:'M13 2L4 14h7l-1 8 9-12h-7z' },
+      { name:'Eating out', subs:'', spent:6400, limit:5000, c:'#F26B5B', on:'#2E0A06', i:'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10' },
+      { name:'Transport', subs:'2 sub', spent:4100, limit:6000, c:'#3BA4F5', on:'#04213A', i:'M5 16V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10M5 11h14M7 19v-3M17 19v-3M5 16h14' },
+      { name:'Health', subs:'', spent:1850, limit:0, c:'#FF8FA3', on:'#330A14', i:'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z' },
+      { name:'Shopping', subs:'', spent:1200, limit:4000, c:'#EE5DA8', on:'#2E0618', i:'M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0' },
+      { name:'Zakat and sadaqah', subs:'', spent:500, limit:0, c:'#E9C46A', on:'#2B2105', i:'M12 3v18M7 8h7a3 3 0 0 1 0 6H8' }
+    ];
+    const cats = raw.map(c => {
+      const has = c.limit > 0;
+      const r = has ? c.spent / c.limit : 0;
+      const over = has && c.spent > c.limit;
+      return {
+        name:c.name, subs:c.subs, c:c.c, on:c.on, i:c.i,
+        spent: fmt(c.spent),
+        limit: has ? 'of ' + fmt(c.limit) : 'No budget',
+        pct: has ? Math.min(100, Math.round(r * 100)) + '%' : '0%',
+        bar: over ? 'var(--red)' : r > 0.85 ? 'var(--amber)' : c.c,
+        amtColor: over ? 'var(--red)' : 'var(--text)'
+      };
+    });
+    return { vars, cats };
+  }
+}
+</script>
+</body>
+</html>

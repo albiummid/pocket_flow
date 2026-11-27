@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Schedule a payment</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; box-sizing: border-box; background: var(--paper); color: var(--text); font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; overflow: hidden; padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 10px">
+    <a href="Entry.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 12px; background: var(--card); color: var(--text); display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <span style="font-size: 22px; font-weight: 800">Schedule a payment</span>
+  </div>
+
+  <div style="background: var(--card); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between">
+    <span style="display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 16px; font-weight: 700">DESCO electricity</span>
+      <span style="font-size: 12px; font-weight: 600; color: var(--text2)">Bills, from bKash</span>
+    </span>
+    <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+      <span style="font-size: 18px; font-weight: 800">৳ 2,150</span>
+      <span style="font-size: 12px; font-weight: 700; color: var(--text2)">about, varies</span>
+    </span>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button style="border: 0; border-radius: 14px; background: var(--ink); color: var(--onInk); padding: 12px; text-align: left; display: flex; flex-direction: column; gap: 2px; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 700; opacity: 0.8">Date</span><span style="font-size: 16px; font-weight: 700">Sat, 5 Dec</span></button>
+    <button style="border: 0; border-radius: 14px; background: var(--ink); color: var(--onInk); padding: 12px; text-align: left; display: flex; flex-direction: column; gap: 2px; font-family: Inter, sans-serif">
+      <span style="font-size: 12px; font-weight: 700; opacity: 0.8">Time</span><span style="font-size: 16px; font-weight: 700">8:00 PM</span></button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 700">Repeat</span>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; background: var(--card); border-radius: 12px; padding: 3px">
+      <sc-for list="{{repeat}}" as="r" hint-placeholder-count="4">
+        <button style="height: 38px; border: 0; border-radius: 9px; background: {{r.bg}}; color: {{r.fg}}; font: {{r.font}}">{{r.label}}</button>
+      </sc-for>
+    </div>
+    <span style="font-size: 12px; font-weight: 600; color: var(--text2)">Next three: 5 Dec, 5 Jan, 5 Feb</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 700">Remind me</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px">
+      <sc-for list="{{remind}}" as="m" hint-placeholder-count="4">
+        <button aria-pressed="{{m.on}}" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 0; background: {{m.bg}}; color: {{m.fg}}; font: 700 13px Inter, sans-serif">{{m.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 700">When it's due</span>
+    <sc-for list="{{modes}}" as="o" hint-placeholder-count="2">
+      <label style="border-radius: 14px; border: {{o.border}}; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start">
+        <input type="radio" name="due-mode" checked="{{o.checked}}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primaryText)">
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 14px; font-weight: 700">{{o.title}}</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--text2); line-height: 1.4">{{o.sub}}</span>
+        </span>
+      </label>
+    </sc-for>
+  </div>
+
+  <a href="Plan.dc.html" style="margin-top: auto; height: 54px; border-radius: 14px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 700">Schedule monthly payment</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#F4F1F2', onInk:'#0A0A0C', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', ink:'#1B1B2F', onInk:'#FFFDF8', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const repeat = ['Once','Weekly','Monthly','Custom'].map(label => {
+      const on = label === 'Monthly';
+      return { label, bg: on ? 'var(--paper)' : 'transparent', fg: on ? 'var(--text)' : 'var(--text2)', font: on ? '700 13px Inter, sans-serif' : '600 13px Inter, sans-serif' };
+    });
+    const remind = [['At 8:00 PM',true],['1 day before',true],['1 hour before',false],['+ Custom',false]].map(([label, on]) => ({
+      label, on: on ? 'true' : 'false', bg: on ? 'var(--primary)' : 'var(--card)', fg: on ? 'var(--onPrimary)' : 'var(--text)'
+    }));
+    const modes = [
+      { title:'Ask me to confirm', sub:'A popup lets you pay, change the amount or reschedule.', checked:true, border:'2px solid var(--primary)' },
+      { title:'Record it automatically', sub:'Good for fixed amounts like rent. You can still undo.', checked:false, border:'1px solid var(--line)' }
+    ];
+    return { vars, repeat, remind, modes };
+  }
+}
+</script>
+</body>
+</html>

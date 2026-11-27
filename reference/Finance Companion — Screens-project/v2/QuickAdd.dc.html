@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quick add</title>
+<script src="../_runtime/react.js"></script>
+<script src="../_runtime/react-dom.js"></script>
+<script src="../_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Bengali:wght@400;500;600;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="{{vars}}; position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; color: var(--text)">
+  <div style="position: absolute; inset: 0">
+    <dc-import name="Today" dark="{{dark}}" hint-size="390px,844px"></dc-import>
+  </div>
+  <div style="position: absolute; inset: 0; background: var(--scrim)"></div>
+
+  <div role="dialog" aria-label="Quick add" style="position: absolute; left: 0; right: 0; top: 150px; background: var(--paper); border-radius: 20px 20px 0 0; bottom: 0; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+    <label style="height: 54px; border-radius: 14px; border: 2px solid var(--primary); box-sizing: border-box; padding: 0 6px 0 14px; display: flex; align-items: center; gap: 10px">
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">What did you spend or earn?</span>
+      <input value="bazar 1240 bkash" style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: 600 17px Inter, 'Noto Sans Bengali', sans-serif; outline: none">
+      <a href="Today.dc.html" aria-label="Save" style="width: 40px; height: 40px; border-radius: 10px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; text-decoration: none">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></a>
+    </label>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">Will be saved as</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{parsed}}" as="p" hint-placeholder-count="4">
+          <button style="height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: {{p.bg}}; color: {{p.fg}}; display: flex; align-items: center; gap: 6px; font: 700 14px Inter, sans-serif">
+            <span style="font-size: 12px; font-weight: 700; opacity: 0.8">{{p.k}}</span>{{p.v}}</button>
+        </sc-for>
+      </div>
+      <span style="font-size: 12px; font-weight: 600; color: var(--text2)">Tap any part to change it. Press Enter to save.</span>
+    </div>
+
+    <div style="border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; font-weight: 700; color: var(--text2)">You can also write</span>
+      <sc-for list="{{examples}}" as="e" hint-placeholder-count="4">
+        <button style="height: 42px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); display: flex; align-items: center; justify-content: space-between; padding: 0; font: 600 14px Inter, 'Noto Sans Bengali', sans-serif; text-align: left">
+          <span>{{e.text}}</span>
+          <span style="font-size: 12px; font-weight: 700; color: var(--primaryText)">{{e.does}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <a href="Entry.dc.html" style="align-self: flex-start; height: 40px; padding: 0 14px; border-radius: 10px; background: var(--card); color: var(--text); display: flex; align-items: center; text-decoration: none; font-size: 13px; font-weight: 700">Open full entry with keypad</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? false;
+    const t = dark
+      ? { paper:'#0A0A0C', card:'#151518', line:'#26262B', text:'#F4F1F2', text2:'#A9A6AD', primary:'#C9385A', onPrimary:'#FFFFFF', scrim:'rgba(0,0,0,0.62)', primaryText:'#F48BA7', glow:'rgba(201,56,90,0.4)' }
+      : { paper:'#FAF6F7', card:'#F2EBEE', line:'#E9E1E6', text:'#1B1B2F', text2:'#5B5B73', primary:'#C9385A', onPrimary:'#FFFFFF', scrim:'rgba(27,27,47,0.45)', primaryText:'#B02A4B', glow:'rgba(201,56,90,0.35)' };
+    const vars = Object.keys(t).map(k => '--' + k + ':' + t[k]).join(';');
+    const parsed = [
+      { k:'Expense', v:'৳ 1,240', bg: dark ? '#FF7A70' : '#B3261E', fg: dark ? '#2A0705' : '#FFFFFF' },
+      { k:'For', v:'Groceries', bg:'#2BD4A0', fg:'#062A1F' },
+      { k:'From', v:'bKash', bg:'var(--card)', fg:'var(--text)' },
+      { k:'When', v:'Now, 7:40 PM', bg:'var(--card)', fg:'var(--text)' }
+    ];
+    const examples = [
+      { text:'salary 85000 dbbl', does:'Income' },
+      { text:'lent karim 500', does:'Loan' },
+      { text:'desco 2150 5 dec 8pm', does:'Schedule' },
+      { text:'চা ২০', does:'Bangla works' }
+    ];
+    return { vars, dark, parsed, examples };
+  }
+}
+</script>
+</body>
+</html>
