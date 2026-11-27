@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/app/di.dart';
+import 'package:pocket_flow/core/clock.dart';
 import 'package:pocket_flow/core/formatting.dart';
 import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/design/app_icons.dart';
@@ -12,9 +14,14 @@ import 'package:pocket_flow/design/widgets/circle_icon_button.dart';
 import 'package:pocket_flow/design/widgets/pill_chip.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/design/widgets/tinted_tile.dart';
-import 'package:pocket_flow/features/plan/domain/plan_item.dart';
+import 'package:pocket_flow/features/categories/domain/category.dart';
+import 'package:pocket_flow/features/categories/presentation/category_providers.dart';
+import 'package:pocket_flow/features/plan/domain/planned_payment.dart';
+import 'package:pocket_flow/features/plan/presentation/due_popup.dart';
 import 'package:pocket_flow/features/plan/presentation/plan_providers.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
+import 'package:pocket_flow/features/speed_entry/domain/buying_list_item.dart';
+import 'package:pocket_flow/features/speed_entry/presentation/speed_entry_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
 /// Plan tab (v2): header, 10-day two-tone picker strip, filter chips row,
@@ -36,22 +43,33 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
     final now = ref.watch(clockProvider).now();
-    final items = ref.watch(planItemsProvider);
+    final payments =
+        ref.watch(plannedPaymentsProvider).value ?? const <PlannedPayment>[];
+    final buyingList =
+        ref.watch(buyingListItemsProvider).value ?? const <BuyingListItem>[];
+    final budgetProgress = ref.watch(budgetProgressProvider).value;
+    final categories = {
+      for (final k in ref.watch(categoriesProvider).value ?? const <Category>[])
+        k.id: k,
+    };
     final base = ref.watch(baseCurrencyProvider);
     final fmt = ref.watch(amountFormatProvider);
     final locale = Localizations.localeOf(context).toString();
     final bangla = fmt.bangla;
     String digits(String s) => bangla ? toBanglaDigits(s) : s;
 
-    void soon() => ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
+    void soon() =>
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
 
     // 10 days starting from yesterday (-1 .. +8), matching Plan.dc.html.
     final days = [
       for (var offset = -1; offset < 9; offset++)
         DateTime(now.year, now.month, now.day + offset),
     ];
+
+    final onTrackCount = budgetProgress?.onTrackCount ?? 0;
+    final overCount = budgetProgress?.overCount ?? 0;
 
     return SafeArea(
       bottom: false,
@@ -85,7 +103,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                     size: AppIconSize.nav,
                     color: c.text,
                     label: l10n.planMonthView,
-                    onTap: soon,
+                    onTap: () => context.push('/planned'),
                   ),
                   _HeaderIconButton(
                     icon: AppIcon.help,
@@ -114,25 +132,25 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
           SizedBox(
             height: 53,
             child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                itemCount: days.length,
-                itemBuilder: (_, idx) {
-                  final offset = idx - 1;
-                  final date = days[idx];
-                  final selected = offset == _selectedDayOffset;
-                  final dow = DateFormat.E(locale).format(date);
-                  final dayNum = digits('${date.day}');
-                  return _DayPill(
-                    dow: dow,
-                    dayNum: dayNum,
-                    selected: selected,
-                    ariaLabel: DateFormat.MMMEd(locale).format(date),
-                    onTap: () => setState(() => _selectedDayOffset = offset),
-                  );
-                },
-              ),
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              itemCount: days.length,
+              itemBuilder: (_, idx) {
+                final offset = idx - 1;
+                final date = days[idx];
+                final selected = offset == _selectedDayOffset;
+                final dow = DateFormat.E(locale).format(date);
+                final dayNum = digits('${date.day}');
+                return _DayPill(
+                  dow: dow,
+                  dayNum: dayNum,
+                  selected: selected,
+                  ariaLabel: DateFormat.MMMEd(locale).format(date),
+                  onTap: () => setState(() => _selectedDayOffset = offset),
+                );
+              },
             ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
             child: LayoutBuilder(
@@ -156,7 +174,7 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                           PillChip(
                             label: l10n.planNewList,
                             icon: AppIcon.listAdd.data,
-                            onPressed: soon,
+                            onPressed: () => context.push('/buying-list'),
                           ),
                         ],
                       ),
@@ -191,20 +209,42 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(8, 8, 8, 120),
               children: [
-                for (final item in items)
-                  _PlanItemRow(
-                    item: item,
+                for (final payment in payments)
+                  if (payment.status != PlannedStatus.skipped)
+                    _PlanPaymentRow(
+                      payment: payment,
+                      category: categories[payment.categoryId],
+                      now: now,
+                      locale: locale,
+                      base: base,
+                      fmt: fmt,
+                      onTapItem: () => showDuePopup(context, payment),
+                      onToggleDone: () async {
+                        if (payment.status == PlannedStatus.pending) {
+                          await ref.read(payPlannedPaymentProvider)(payment);
+                        } else if (payment.status == PlannedStatus.paid) {
+                          await ref
+                              .read(plannedPaymentRepositoryProvider)
+                              .upsert(
+                                payment.copyWith(
+                                  status: PlannedStatus.pending,
+                                  paidAt: null,
+                                ),
+                              );
+                        }
+                      },
+                    ),
+                if (buyingList.isNotEmpty)
+                  _BuyingListPlanRow(
+                    items: buyingList,
                     base: base,
                     fmt: fmt,
-                    onTapItem: soon,
-                    onToggleDone: () => ref
-                        .read(planItemsProvider.notifier)
-                        .toggleDone(item.id),
+                    onTap: () => context.push('/buying-list'),
                   ),
                 const SizedBox(height: 12),
                 Pressable(
                   radius: AppRadius.chip,
-                  onTap: soon,
+                  onTap: () => context.push('/budgets'),
                   child: Container(
                     height: 44,
                     padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -224,10 +264,14 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                                 fontWeight: FontWeight.w600,
                               ),
                               children: [
-                                TextSpan(text: l10n.planBudgetsPrefix(4)),
                                 TextSpan(
-                                  text: l10n.planBudgetsOver(1),
-                                  style: TextStyle(color: c.expense),
+                                  text: l10n.planBudgetsPrefix(onTrackCount),
+                                ),
+                                TextSpan(
+                                  text: l10n.planBudgetsOver(overCount),
+                                  style: TextStyle(
+                                    color: overCount > 0 ? c.expense : c.text2,
+                                  ),
                                 ),
                               ],
                             ),
@@ -397,59 +441,52 @@ class _DayPill extends StatelessWidget {
   }
 }
 
-class _PlanItemRow extends StatelessWidget {
-  const _PlanItemRow({
-    required this.item,
+class _PlanPaymentRow extends StatelessWidget {
+  const _PlanPaymentRow({
+    required this.payment,
+    required this.category,
+    required this.now,
+    required this.locale,
     required this.base,
     required this.fmt,
     required this.onTapItem,
     required this.onToggleDone,
   });
 
-  final PlanItem item;
+  final PlannedPayment payment;
+  final Category? category;
+  final DateTime now;
+  final String locale;
   final Currency base;
   final AmountFormat fmt;
   final VoidCallback onTapItem;
   final VoidCallback onToggleDone;
 
-  CategoryTone _toneFor(PlanTone tone) => switch (tone) {
-    PlanTone.blue => categoryTone('blue'),
-    PlanTone.violet => categoryTone('violet'),
-    PlanTone.green => categoryTone('mint'),
-    PlanTone.gold => categoryTone('amber'),
-    PlanTone.orange => categoryTone('coral'),
-    PlanTone.red => categoryTone('rose'),
-  };
-
-  AppIcon _iconFor(PlanIconKind kind) => switch (kind) {
-    PlanIconKind.phone => AppIcon.phone,
-    PlanIconKind.bolt => AppIcon.bolt,
-    PlanIconKind.cart => AppIcon.cart,
-    PlanIconKind.jar => AppIcon.budgets,
-    PlanIconKind.flame => AppIcon.flame,
-  };
-
-  String _tagLabel(AppLocalizations l10n, PlanTagKind kind) => switch (kind) {
-    PlanTagKind.overdue => l10n.planTagOverdue,
-    PlanTagKind.bill => l10n.planTagBill,
-    PlanTagKind.list => l10n.planTagList,
-    PlanTagKind.goal => l10n.planTagGoal,
-  };
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    final tileTone = _toneFor(item.tone);
-    final isRedTag = item.tagTone == PlanTone.red;
-    final tagTone = _toneFor(item.tagTone ?? item.tone);
-    final tagBg = isRedTag
+    final done = payment.status == PlannedStatus.paid;
+    final overdue = payment.isOverdue(now);
+    final tileTone = categoryTone(category?.colorKey ?? 'violet');
+    final icon = category != null
+        ? categoryAppIcon(category!.iconKey)
+        : AppIcon.bolt;
+
+    final tagBg = overdue
         ? c.expense.withValues(alpha: 0.15)
-        : tagTone.tone.withValues(alpha: 0.15);
-    final tagFg = isRedTag ? c.expense : tagTone.fg(c.brightness);
-    final metaIcon = item.metaKind == PlanMetaKind.alarm
-        ? AppIcon.clockHand
-        : AppIcon.repeat;
+        : tileTone.tone.withValues(alpha: 0.15);
+    final tagFg = overdue ? c.expense : tileTone.fg(c.brightness);
+    final tagLabel = overdue ? l10n.planTagOverdue : l10n.planTagBill;
+
+    final isToday = payment.dueDate.startOfDay == now.startOfDay;
+    final metaIcon = (overdue || isToday) ? AppIcon.clockHand : AppIcon.repeat;
+    final rawMeta = overdue
+        ? DateFormat('d MMM', locale).format(payment.dueDate)
+        : (isToday
+              ? DateFormat('h:mm a', locale).format(payment.dueDate)
+              : DateFormat('E d MMM', locale).format(payment.dueDate));
+    final metaText = fmt.bangla ? toBanglaDigits(rawMeta) : rawMeta;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(4, 11, 0, 11),
@@ -459,7 +496,7 @@ class _PlanItemRow extends StatelessWidget {
       child: Row(
         children: [
           TintedTile(
-            icon: _iconFor(item.iconKind).data,
+            icon: icon.data,
             tone: tileTone.tone,
             onTone: tileTone.onTone,
             fg: tileTone.fg(c.brightness),
@@ -470,59 +507,35 @@ class _PlanItemRow extends StatelessWidget {
               radius: 8,
               onTap: onTapItem,
               child: Opacity(
-                opacity: item.done ? 0.5 : 1,
+                opacity: done ? 0.5 : 1,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Flexible(
-                          child: Text(
-                            item.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: context.type.body.copyWith(
-                              decoration: item.done
-                                  ? TextDecoration.lineThrough
-                                  : null,
-                            ),
-                          ),
-                        ),
-                        if (item.countLabel.isNotEmpty) ...[
-                          const SizedBox(width: 6),
-                          Text(
-                            item.countLabel,
-                            style: context.type.body.copyWith(
-                              fontSize: 15,
-                              color: c.text2,
-                            ),
-                          ),
-                        ],
-                      ],
+                    Text(
+                      payment.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.type.body.copyWith(
+                        decoration: done ? TextDecoration.lineThrough : null,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Wrap(
                       spacing: 5,
                       runSpacing: 4,
                       children: [
-                        _MiniChip(
-                          bg: tagBg,
-                          fg: tagFg,
-                          label: _tagLabel(l10n, item.tagKind),
-                        ),
+                        _MiniChip(bg: tagBg, fg: tagFg, label: tagLabel),
                         _MiniChip(
                           bg: c.well,
                           fg: c.text2,
                           icon: metaIcon,
-                          label: item.metaText,
+                          label: metaText,
                         ),
                         _MiniChip(
                           bg: c.well,
-                          fg: item.overdue && !item.done ? c.expense : c.text,
+                          fg: overdue && !done ? c.expense : c.text,
                           bold: true,
-                          label: fmt.format(Money(item.amountMinor, base)),
+                          label: fmt.format(payment.amount),
                         ),
                       ],
                     ),
@@ -534,8 +547,8 @@ class _PlanItemRow extends StatelessWidget {
           const SizedBox(width: 14),
           Semantics(
             button: true,
-            toggled: item.done,
-            label: 'Toggle ${item.title}',
+            toggled: done,
+            label: 'Toggle ${payment.title}',
             child: Pressable(
               circle: true,
               onTap: onToggleDone,
@@ -547,16 +560,16 @@ class _PlanItemRow extends StatelessWidget {
                     width: 25,
                     height: 25,
                     decoration: BoxDecoration(
-                      color: item.done ? c.primary : c.well,
+                      color: done ? c.primary : c.well,
                       shape: BoxShape.circle,
-                      border: item.done
+                      border: done
                           ? null
                           : Border.all(
-                              color: item.overdue ? c.expense : c.edge,
+                              color: overdue ? c.expense : c.edge,
                               width: 2,
                             ),
                     ),
-                    child: item.done
+                    child: done
                         ? Center(
                             child: AppIconView(
                               AppIcon.check,
@@ -613,6 +626,126 @@ class _MiniChip extends StatelessWidget {
               color: fg,
               fontWeight: bold ? FontWeight.w600 : FontWeight.w500,
               height: 1.1,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BuyingListPlanRow extends StatelessWidget {
+  const _BuyingListPlanRow({
+    required this.items,
+    required this.base,
+    required this.fmt,
+    required this.onTap,
+  });
+
+  final List<BuyingListItem> items;
+  final Currency base;
+  final AmountFormat fmt;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    final doneCount = items.where((i) => i.done).length;
+    final totalMinor = items.fold<int>(0, (sum, i) => sum + i.lineMinor);
+    final tileTone = categoryTone('mint');
+    final countText = fmt.bangla
+        ? '${toBanglaDigits('$doneCount')}/${toBanglaDigits('${items.length}')}'
+        : '$doneCount/${items.length}';
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(4, 11, 0, 11),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: c.line)),
+      ),
+      child: Row(
+        children: [
+          TintedTile(
+            icon: AppIcon.cart.data,
+            tone: tileTone.tone,
+            onTone: tileTone.onTone,
+            fg: tileTone.fg(c.brightness),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Pressable(
+              radius: 8,
+              onTap: onTap,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          l10n.buyingListTitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: context.type.body,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        countText,
+                        style: context.type.body.copyWith(
+                          fontSize: 15,
+                          color: c.text2,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 5,
+                    runSpacing: 4,
+                    children: [
+                      _MiniChip(
+                        bg: tileTone.tone.withValues(alpha: 0.15),
+                        fg: tileTone.fg(c.brightness),
+                        label: l10n.planTagList,
+                      ),
+                      _MiniChip(
+                        bg: c.well,
+                        fg: c.text2,
+                        icon: AppIcon.repeat,
+                        label: l10n.buyingListSubtitle,
+                      ),
+                      _MiniChip(
+                        bg: c.well,
+                        fg: c.text,
+                        bold: true,
+                        label: fmt.format(Money(totalMinor, base)),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Semantics(
+            button: true,
+            label: l10n.buyingListTitle,
+            excludeSemantics: true,
+            child: Pressable(
+              circle: true,
+              onTap: onTap,
+              child: SizedBox(
+                width: kMinTapTarget,
+                height: kMinTapTarget,
+                child: Center(
+                  child: AppIconView(
+                    AppIcon.chevronRight,
+                    size: AppIconSize.control,
+                    color: c.text2,
+                  ),
+                ),
+              ),
             ),
           ),
         ],

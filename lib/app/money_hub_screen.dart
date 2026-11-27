@@ -25,9 +25,9 @@ class _MoneyHubScreenState extends State<MoneyHubScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    void soon() => ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
+    void soon() =>
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
 
     return SafeArea(
       bottom: false,

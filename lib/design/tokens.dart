@@ -387,3 +387,34 @@ const double kMinTapTarget = 44;
 extension AppColorsContext on BuildContext {
   AppColors get colors => Theme.of(this).extension<AppColors>()!;
 }
+
+/// Curated accent swatches from `Customize.dc.html` (4 primary + 18 extra).
+abstract final class AppAccentPalette {
+  static const main = <(String, Color)>[
+    ('Crimson', Color(0xFFC9385A)),
+    ('Indigo', Color(0xFF4338CA)),
+    ('Teal', Color(0xFF0F766E)),
+    ('Amber', Color(0xFFB45309)),
+  ];
+
+  static const more = <(String, Color)>[
+    ('Brick', Color(0xFFB3261E)),
+    ('Rose', Color(0xFFD6456F)),
+    ('Orange', Color(0xFFD9631E)),
+    ('Gold', Color(0xFFB8860B)),
+    ('Olive', Color(0xFF6B8E23)),
+    ('Green', Color(0xFF2E9E5B)),
+    ('Jade', Color(0xFF0F9D84)),
+    ('Cyan', Color(0xFF1294B8)),
+    ('Blue', Color(0xFF1E6FD0)),
+    ('Royal', Color(0xFF3B5BDB)),
+    ('Purple', Color(0xFF7C3AED)),
+    ('Orchid', Color(0xFFA24FD8)),
+    ('Magenta', Color(0xFFC2417F)),
+    ('Cocoa', Color(0xFF8B5E3C)),
+    ('Slate', Color(0xFF5B6B82)),
+    ('Wine', Color(0xFF9C2F4E)),
+    ('Moss', Color(0xFF55795A)),
+    ('Lilac', Color(0xFF7D6AA8)),
+  ];
+}

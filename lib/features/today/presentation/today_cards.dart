@@ -1,39 +1,41 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/app/di.dart';
+import 'package:pocket_flow/core/clock.dart';
+import 'package:pocket_flow/core/formatting.dart';
 import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/gradients.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
-import 'package:pocket_flow/design/widgets/app_sheet.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
-import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
-import 'package:pocket_flow/features/accounts/presentation/account_providers.dart';
-import 'package:pocket_flow/features/plan/domain/plan_item.dart';
+import 'package:pocket_flow/features/plan/domain/planned_payment.dart';
 import 'package:pocket_flow/features/plan/presentation/plan_providers.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/today/domain/today_summary.dart';
 import 'package:pocket_flow/features/today/presentation/hideable_amount.dart';
 import 'package:pocket_flow/features/today/presentation/today_providers.dart';
-import 'package:pocket_flow/features/transactions/domain/add_transaction.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
 /// Wraps a card so that, while amounts are hidden, tapping it reveals (or
-/// hides again) just that card. With amounts shown the tap does nothing yet;
-/// it will open Insights.
+/// hides again) just that card. With amounts shown, an optional [onOpen]
+/// callback runs (e.g. opening Insights from the hero card).
 class RevealTap extends ConsumerWidget {
   const RevealTap({
     super.key,
     required this.id,
     required this.radius,
     required this.child,
+    this.onOpen,
   });
 
   final String id;
   final double radius;
   final Widget child;
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,7 +43,7 @@ class RevealTap extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final visible = ref.watch(amountVisibleProvider(id));
     return Semantics(
-      button: hide,
+      button: hide || onOpen != null,
       container: true,
       hint: hide
           ? (visible ? l10n.amountsShownHint : l10n.amountsHiddenHint)
@@ -51,8 +53,8 @@ class RevealTap extends ConsumerWidget {
         effectColor: AppGradients.onHero,
         onTap: hide
             ? () => ref.read(revealedCardsProvider.notifier).toggle(id)
-            : null,
-        haptic: hide,
+            : onOpen,
+        haptic: hide || onOpen != null,
         child: child,
       ),
     );
@@ -111,6 +113,7 @@ class HeroCard extends ConsumerWidget {
     return RevealTap(
       id: 'bal',
       radius: 22,
+      onOpen: () => context.push('/insights'),
       child: Container(
         padding: const EdgeInsets.all(AppSpace.s16),
         decoration: BoxDecoration(
@@ -355,11 +358,26 @@ class _UpcomingOverdueBarsState extends ConsumerState<UpcomingOverdueBars> {
 
   @override
   Widget build(BuildContext context) {
-    final items = ref.watch(planItemsProvider);
-    final upcoming = items
-        .where((i) => !i.done && !i.overdue && i.tagKind == PlanTagKind.bill)
+    final payments =
+        ref.watch(plannedPaymentsProvider).value ?? const <PlannedPayment>[];
+    final now = ref.watch(clockProvider).now();
+    final today = now.startOfDay;
+    final overdue = payments
+        .where((p) => p.kind == TransactionKind.expense && p.isOverdue(now))
         .toList();
-    final overdue = items.where((i) => !i.done && i.overdue).toList();
+    final upcoming = payments.where((p) {
+      if (p.kind != TransactionKind.expense ||
+          p.status != PlannedStatus.pending ||
+          p.isOverdue(now)) {
+        return false;
+      }
+      final daysAhead = DateTime.utc(
+        p.dueDate.year,
+        p.dueDate.month,
+        p.dueDate.day,
+      ).difference(DateTime.utc(today.year, today.month, today.day)).inDays;
+      return daysAhead >= 0 && daysAhead <= 5;
+    }).toList();
     if (upcoming.isEmpty && overdue.isEmpty) return const SizedBox.shrink();
 
     final l10n = AppLocalizations.of(context);
@@ -389,9 +407,10 @@ class _UpcomingOverdueBarsState extends ConsumerState<UpcomingOverdueBars> {
               icon: AppIcon.clock,
               expanded: _upcomingOpen,
               rows: upcoming,
+              now: now,
               onToggleExpand: () =>
                   setState(() => _upcomingOpen = !_upcomingOpen),
-              onPay: (item) => _openPayPopup(context, item),
+              onPay: (item) => context.push('/due', extra: item),
             ),
           if (upcoming.isNotEmpty && overdue.isNotEmpty)
             const SizedBox(height: AppSpace.s8),
@@ -405,19 +424,13 @@ class _UpcomingOverdueBarsState extends ConsumerState<UpcomingOverdueBars> {
               icon: AppIcon.alertCircle,
               expanded: _overdueOpen,
               rows: overdue,
+              now: now,
               onToggleExpand: () =>
                   setState(() => _overdueOpen = !_overdueOpen),
-              onPay: (item) => _openPayPopup(context, item),
+              onPay: (item) => context.push('/due', extra: item),
             ),
         ],
       ),
-    );
-  }
-
-  Future<void> _openPayPopup(BuildContext context, PlanItem item) async {
-    await showAppDialog<void>(
-      context: context,
-      builder: (_) => _DueDialog(item: item),
     );
   }
 }
@@ -432,6 +445,7 @@ class _DueBar extends ConsumerWidget {
     required this.icon,
     required this.expanded,
     required this.rows,
+    required this.now,
     required this.onToggleExpand,
     required this.onPay,
   });
@@ -443,9 +457,35 @@ class _DueBar extends ConsumerWidget {
   final Color foreground;
   final AppIcon icon;
   final bool expanded;
-  final List<PlanItem> rows;
+  final List<PlannedPayment> rows;
+  final DateTime now;
   final VoidCallback onToggleExpand;
-  final ValueChanged<PlanItem> onPay;
+  final ValueChanged<PlannedPayment> onPay;
+
+  String _whenLabel(
+    BuildContext context,
+    AppLocalizations l10n,
+    PlannedPayment row,
+    AmountFormat fmt,
+  ) {
+    final locale = Localizations.localeOf(context).toString();
+    final today = now.startOfDay;
+    final dueDay = row.dueDate.startOfDay;
+    final String raw;
+    if (row.isOverdue(now)) {
+      final days = today.difference(dueDay).inDays;
+      raw =
+          '${DateFormat('d MMM', locale).format(dueDay)}, ${l10n.plannedDaysLate(days)}';
+    } else if (dueDay == today) {
+      raw = l10n.todayAt(DateFormat('h:mm a', locale).format(row.dueDate));
+    } else if (row.autoRecord) {
+      raw =
+          '${DateFormat('E d MMM', locale).format(dueDay)}, ${l10n.plannedRecordsItself}';
+    } else {
+      raw = DateFormat('E d MMM', locale).format(dueDay);
+    }
+    return fmt.bangla ? toBanglaDigits(raw) : raw;
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -547,9 +587,7 @@ class _DueBar extends ConsumerWidget {
                         height: 44,
                         child: Center(
                           child: AppIconView(
-                            expanded
-                                ? AppIcon.chevronUp
-                                : AppIcon.chevronDown,
+                            expanded ? AppIcon.chevronUp : AppIcon.chevronDown,
                             size: AppIconSize.control,
                             color: foreground,
                           ),
@@ -590,7 +628,7 @@ class _DueBar extends ConsumerWidget {
                                     ),
                                   ),
                                   Text(
-                                    row.upcomingWhen ?? row.metaText,
+                                    _whenLabel(context, l10n, row, fmt),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: context.type.label.copyWith(
@@ -604,7 +642,7 @@ class _DueBar extends ConsumerWidget {
                             const SizedBox(width: 10),
                             Text(
                               visible
-                                  ? fmt.format(Money(row.amountMinor, base))
+                                  ? fmt.format(row.amount)
                                   : maskedAmount(base),
                               style: context.type.section.copyWith(
                                 fontSize: 14,
@@ -644,166 +682,6 @@ class _DueBar extends ConsumerWidget {
               ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _DueDialog extends ConsumerWidget {
-  const _DueDialog({required this.item});
-
-  final PlanItem item;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final c = context.colors;
-    final base = ref.watch(baseCurrencyProvider);
-    final fmt = ref.watch(amountFormatProvider);
-    final accounts = (ref.watch(balancesProvider).value ?? const <AccountWithBalance>[])
-        .where((b) => b.account.type.isSpendable && !b.account.archived)
-        .toList();
-    final payWith = accounts.isNotEmpty ? accounts.first : null;
-
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: c.expense,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Center(
-                  child: AppIconView(
-                    AppIcon.bell,
-                    size: 22,
-                    color: c.onExpense,
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      item.upcomingWhen ?? l10n.dueNowLabel,
-                      style: context.type.label.copyWith(
-                        color: c.expense,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    Text(
-                      item.title,
-                      style: context.type.section.copyWith(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            decoration: BoxDecoration(
-              border: Border.symmetric(
-                horizontal: BorderSide(color: c.line),
-              ),
-            ),
-            child: Center(
-              child: Text(
-                fmt.format(Money(item.amountMinor, base)),
-                style: context.type.amountL.copyWith(fontSize: 32),
-              ),
-            ),
-          ),
-          if (payWith != null) ...[
-            const SizedBox(height: 14),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  l10n.payFrom,
-                  style: context.type.label.copyWith(fontWeight: FontWeight.w700),
-                ),
-                Container(
-                  height: 36,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: c.paper,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text(
-                    '${payWith.account.name}, ${fmt.format(payWith.balance)}',
-                    style: context.type.label.copyWith(
-                      color: c.text,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-          const SizedBox(height: 16),
-          Pressable(
-            radius: 14,
-            onTap: () async {
-              ref.read(planItemsProvider.notifier).markPaid(item.id);
-              if (payWith != null) {
-                await ref.read(addTransactionProvider)(
-                  AddTransactionInput(
-                    kind: TransactionKind.expense,
-                    amount: Money(item.amountMinor, base),
-                    accountId: payWith.account.id,
-                    title: item.title,
-                  ),
-                );
-              }
-              if (context.mounted) Navigator.of(context).pop();
-            },
-            child: Container(
-              height: 54,
-              decoration: BoxDecoration(
-                color: c.primary,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  AppIconView(
-                    AppIcon.check,
-                    size: AppIconSize.control,
-                    color: c.onPrimary,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    l10n.paidRecordIt,
-                    style: context.type.section.copyWith(color: c.onPrimary),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(
-              l10n.skipThisMonth,
-              style: context.type.label.copyWith(color: c.text2),
-            ),
-          ),
-        ],
       ),
     );
   }

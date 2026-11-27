@@ -23,6 +23,24 @@ final class DriftTransactionRepository implements TransactionRepository {
     return query.watch().map((rows) => rows.map(_toDomain).toList());
   }
 
+  @override
+  Stream<List<Transaction>> watchByAccount(String accountId) {
+    final query = _db.select(_db.transactions)
+      ..where(
+        (t) => t.accountId.equals(accountId) | t.toAccountId.equals(accountId),
+      )
+      ..orderBy([(t) => OrderingTerm.desc(t.occurredAt)]);
+    return query.watch().map((rows) => rows.map(_toDomain).toList());
+  }
+
+  @override
+  Future<Transaction?> byId(String id) async {
+    final row = await (_db.select(
+      _db.transactions,
+    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    return row == null ? null : _toDomain(row);
+  }
+
   /// Folds every transaction in Dart. Fine for a personal ledger; if it ever
   /// shows up in a profile, move it into a SQL view.
   ///
@@ -72,6 +90,31 @@ final class DriftTransactionRepository implements TransactionRepository {
               recurringId: Value(t.recurringId),
             ),
           );
+    });
+  }
+
+  @override
+  Future<void> update(Transaction t) {
+    return _db.transaction(() async {
+      await (_db.update(
+        _db.transactions,
+      )..where((row) => row.id.equals(t.id))).write(
+        TransactionsCompanion(
+          kind: Value(t.kind.name),
+          amountMinor: Value(t.amountMinor),
+          currencyCode: Value(t.currencyCode),
+          accountId: Value(t.accountId),
+          toAccountId: Value(t.toAccountId),
+          categoryId: Value(t.categoryId),
+          title: Value(t.title),
+          note: Value(t.note),
+          occurredAt: Value(t.occurredAt),
+          createdAt: Value(t.createdAt),
+          source: Value(t.source.name),
+          importBatchId: Value(t.importBatchId),
+          recurringId: Value(t.recurringId),
+        ),
+      );
     });
   }
 

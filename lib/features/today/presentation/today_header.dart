@@ -127,9 +127,9 @@ class TodayHeader extends ConsumerWidget {
           icon: AppIcon.bell,
           label: l10n.notificationsLabel,
           showDot: true,
-          onTap: () => ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
+          onTap: () =>
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
         ),
         const SizedBox(width: AppSpace.s8),
         CircleIconButton(

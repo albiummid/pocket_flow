@@ -13,6 +13,8 @@ import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
 import 'package:pocket_flow/features/accounts/presentation/account_providers.dart';
 import 'package:pocket_flow/features/assets/domain/net_worth.dart';
+import 'package:pocket_flow/features/jewelry/presentation/jewelry_providers.dart';
+import 'package:pocket_flow/features/loans/presentation/loan_providers.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
@@ -30,6 +32,8 @@ class AssetsScreen extends ConsumerWidget {
     final fmt = ref.watch(amountFormatProvider);
     final base = ref.watch(baseCurrencyProvider);
     final balances = ref.watch(balancesProvider);
+    final loans = ref.watch(loansSummaryProvider);
+    final jewelry = ref.watch(jewelrySummaryProvider);
 
     return balances.when(
       loading: () => const SizedBox.shrink(),
@@ -39,17 +43,16 @@ class AssetsScreen extends ConsumerWidget {
         final savingsAccounts = items
             .where(
               (i) =>
-                  !i.account.archived &&
-                  i.account.type == AccountType.savings,
+                  !i.account.archived && i.account.type == AccountType.savings,
             )
             .toList();
         final worth = computeNetWorth(
           spendable: spendableTotal(items, base),
           cardDues: creditCardDues(items, base),
           savings: savings,
-          goldValue: Money.zero(base), // TODO(jewelry)
-          loansLent: Money.zero(base), // TODO(loans)
-          loansBorrowed: Money.zero(base), // TODO(loans)
+          goldValue: jewelry.marketValue,
+          loansLent: loans.lentRemaining,
+          loansBorrowed: loans.borrowedRemaining,
         );
         return ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
@@ -165,11 +168,7 @@ class AssetsScreen extends ConsumerWidget {
                       style: context.type.section,
                     ),
                     const SizedBox(width: 8),
-                    AppIconView(
-                      AppIcon.chevronRight,
-                      size: 16,
-                      color: c.text2,
-                    ),
+                    AppIconView(AppIcon.chevronRight, size: 16, color: c.text2),
                   ],
                 ),
               ),
@@ -206,13 +205,21 @@ class AssetsScreen extends ConsumerWidget {
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                   children: [
-                    _WealthCard(
-                      title: l10n.goldLabel,
-                      count: l10n.itemCountLabel(0),
-                      qty: '0 g',
-                      value: l10n.worthLabel(fmt.format(Money.zero(base))),
-                      icon: AppIcon.gem,
-                      style: AppGradients.goldCard,
+                    Pressable(
+                      radius: 22,
+                      onTap: () => context.push('/jewelry'),
+                      child: _WealthCard(
+                        title: l10n.goldLabel,
+                        count: l10n.itemCountLabel(jewelry.goldCount),
+                        qty: jewelry.goldWeightMg > 0
+                            ? jewelry.goldWeight.toVori().format(
+                                bangla: fmt.bangla,
+                              )
+                            : '0 ${l10n.jewelryUnitGram}',
+                        value: l10n.worthLabel(fmt.format(jewelry.goldValue)),
+                        icon: AppIcon.gem,
+                        style: AppGradients.goldCard,
+                      ),
                     ),
                     const SizedBox(width: 12),
                     _WealthCard(
@@ -235,9 +242,7 @@ class AssetsScreen extends ConsumerWidget {
                     const SizedBox(width: 12),
                     _AddWealthButton(
                       label: l10n.addType,
-                      onTap: () => ScaffoldMessenger.of(
-                        context,
-                      ).showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
+                      onTap: () => context.push('/jewelry'),
                     ),
                   ],
                 ),
@@ -270,11 +275,17 @@ class AssetsScreen extends ConsumerWidget {
                 ),
             _AssetRow(
               title: l10n.loansLabel,
-              subtitle: l10n.comingSoon,
-              amount: Money.zero(base),
+              subtitle: loans.lentCount == 0 && loans.borrowedCount == 0
+                  ? l10n.loansSubtitleEmpty
+                  : l10n.loansSubtitleSummary(
+                      loans.lentCount,
+                      loans.borrowedCount,
+                    ),
+              amount: loans.net,
               fmt: fmt,
               style: AppGradients.loansTile,
               icon: AppIcon.family,
+              onTap: () => context.push('/loans'),
             ),
           ],
         );
@@ -424,6 +435,7 @@ class _AssetRow extends StatelessWidget {
     required this.fmt,
     required this.style,
     required this.icon,
+    this.onTap,
   });
 
   final String title;
@@ -432,11 +444,12 @@ class _AssetRow extends StatelessWidget {
   final AmountFormat fmt;
   final MenuTileStyle style;
   final AppIcon icon;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Container(
+    final row = Container(
       padding: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: c.line)),
@@ -473,6 +486,13 @@ class _AssetRow extends StatelessWidget {
           AmountText(money: amount, format: fmt, style: context.type.section),
         ],
       ),
+    );
+    if (onTap == null) return row;
+    return Semantics(
+      button: true,
+      label: title,
+      excludeSemantics: true,
+      child: Pressable(radius: 12, onTap: onTap, child: row),
     );
   }
 }

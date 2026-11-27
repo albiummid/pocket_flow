@@ -340,11 +340,7 @@ class AddButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final icon = AppIconView(
-      AppIcon.plus,
-      size: 26,
-      color: c.onPrimary,
-    );
+    final icon = AppIconView(AppIcon.plus, size: 26, color: c.onPrimary);
     return Semantics(
       button: true,
       label: semanticLabel,

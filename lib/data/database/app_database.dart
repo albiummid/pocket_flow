@@ -61,18 +61,171 @@ class Transactions extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [Accounts, Categories, Transactions])
+@DataClassName('LoanRow')
+class Loans extends Table {
+  TextColumn get id => text()();
+  TextColumn get personName => text()();
+  TextColumn get direction => text()();
+  IntColumn get principalMinor => integer()();
+  IntColumn get paidMinor => integer().withDefault(const Constant(0))();
+  TextColumn get currencyCode => text().withDefault(const Constant('BDT'))();
+  DateTimeColumn get dueDate => dateTime().nullable()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('PlannedPaymentRow')
+class PlannedPayments extends Table {
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  TextColumn get kind => text()();
+  IntColumn get amountMinor => integer()();
+  TextColumn get currencyCode => text().withDefault(const Constant('BDT'))();
+  TextColumn get accountId => text()();
+  TextColumn get categoryId => text().nullable()();
+  DateTimeColumn get dueDate => dateTime()();
+  TextColumn get repeat => text().withDefault(const Constant('once'))();
+  BoolColumn get autoRecord => boolean().withDefault(const Constant(false))();
+  TextColumn get status => text().withDefault(const Constant('pending'))();
+  DateTimeColumn get paidAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('BudgetRow')
+class Budgets extends Table {
+  TextColumn get id => text()();
+  TextColumn get categoryId => text()();
+  IntColumn get limitMinor => integer()();
+  TextColumn get currencyCode => text().withDefault(const Constant('BDT'))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('GoalRow')
+class Goals extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get targetMinor => integer()();
+  IntColumn get savedMinor => integer().withDefault(const Constant(0))();
+  TextColumn get currencyCode => text().withDefault(const Constant('BDT'))();
+  TextColumn get accountId => text().nullable()();
+  TextColumn get colorKey => text().withDefault(const Constant('violet'))();
+  DateTimeColumn get deadline => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('BuyingListItemRow')
+class BuyingListItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get unit => text().withDefault(const Constant(''))();
+  IntColumn get unitPriceMinor => integer()();
+  IntColumn get qty => integer().withDefault(const Constant(1))();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+  TextColumn get currencyCode => text().withDefault(const Constant('BDT'))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('JewelryItemRow')
+class JewelryItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get metal => text()();
+  TextColumn get purity => text()();
+  IntColumn get weightMg => integer()();
+  IntColumn get stoneWeightMg => integer().withDefault(const Constant(0))();
+  IntColumn get makingChargeMinor => integer().nullable()();
+  IntColumn get purchasePriceMinor => integer().nullable()();
+  DateTimeColumn get purchasedAt => dateTime().nullable()();
+  TextColumn get ownerId => text().withDefault(const Constant('household'))();
+  TextColumn get location => text().nullable()();
+  TextColumn get photosJson => text().withDefault(const Constant('[]'))();
+  TextColumn get model3dRef => text().nullable()();
+  TextColumn get nfcTagId => text().nullable()();
+  TextColumn get notes => text().withDefault(const Constant(''))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('GoldRateRow')
+class GoldRates extends Table {
+  TextColumn get id => text()();
+  TextColumn get metal => text()();
+  IntColumn get ratePerGramMinor => integer()();
+  TextColumn get currencyCode => text().withDefault(const Constant('BDT'))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ImportBatchRow')
+class ImportBatches extends Table {
+  TextColumn get id => text()();
+  TextColumn get sourceApp => text()();
+  TextColumn get fileName => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  IntColumn get rowCount => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DriftDatabase(
+  tables: [
+    Accounts,
+    Categories,
+    Transactions,
+    Loans,
+    PlannedPayments,
+    Budgets,
+    Goals,
+    BuyingListItems,
+    JewelryItems,
+    GoldRates,
+    ImportBatches,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    // Add one step per schema bump here, with a test per step:
-    // onUpgrade: stepByStep(from1To2: (m, schema) async { ... }),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(loans);
+      }
+      if (from < 3) {
+        await m.createTable(plannedPayments);
+        await m.createTable(budgets);
+        await m.createTable(goals);
+      }
+      if (from < 4) {
+        await m.createTable(buyingListItems);
+      }
+      if (from < 5) {
+        await m.createTable(jewelryItems);
+        await m.createTable(goldRates);
+      }
+      if (from < 6) {
+        await m.createTable(importBatches);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

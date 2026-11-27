@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/app/di.dart';
@@ -9,6 +10,7 @@ import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/category_palette.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/presentation/account_providers.dart';
 import 'package:pocket_flow/features/categories/domain/category.dart';
@@ -26,9 +28,10 @@ import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 /// Transactions in the selected range, grouped by day (newest first), each as
 /// a card with category and account chips, the title and the amount.
 class TodayLedger extends ConsumerWidget {
-  const TodayLedger({super.key, required this.range});
+  const TodayLedger({super.key, required this.range, this.onOpenQuickAdd});
 
   final DateRange range;
+  final VoidCallback? onOpenQuickAdd;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,6 +59,8 @@ class TodayLedger extends ConsumerWidget {
           return ListView(
             padding: padding,
             children: [
+              if (onOpenQuickAdd != null)
+                _QuickAddTriggerBar(onTap: onOpenQuickAdd!),
               const UpcomingOverdueBars(),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 32),
@@ -74,6 +79,8 @@ class TodayLedger extends ConsumerWidget {
         return ListView(
           padding: padding,
           children: [
+            if (onOpenQuickAdd != null)
+              _QuickAddTriggerBar(onTap: onOpenQuickAdd!),
             const UpcomingOverdueBars(),
             for (final day in days)
               _DayGroup(
@@ -211,93 +218,164 @@ class _TxCard extends ConsumerWidget {
         ? tx.title
         : (cat?.name(bangla: bangla) ?? '');
 
-    final dotBg = isTransfer
-        ? c.transfer
-        : (isIncome ? c.income : c.ink);
-    final dotFg = isTransfer
-        ? c.onTransfer
-        : (isIncome ? c.onIncome : c.onInk);
+    final dotBg = isTransfer ? c.transfer : (isIncome ? c.income : c.ink);
+    final dotFg = isTransfer ? c.onTransfer : (isIncome ? c.onIncome : c.onInk);
     final dotIcon = isTransfer
         ? AppIcon.swap
         : (isIncome ? AppIcon.arrowDown : AppIcon.arrowUp);
 
-    return RevealTapRow(
-      id: id,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-        decoration: BoxDecoration(
-          color: c.card,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Flexible(
-                  child: _CategoryChip(
-                    cat: cat,
-                    isTransfer: isTransfer,
-                    transferLabel: l10n.kindTransfer,
-                    bangla: bangla,
-                    style: settings.iconStyle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                if (account != null)
+    final hide = ref.watch(settingsProvider.select((s) => s.hideAmounts));
+    final visible = ref.watch(amountVisibleProvider(id));
+
+    return Semantics(
+      button: true,
+      child: Pressable(
+        radius: 18,
+        onTap: () {
+          if (hide && !visible) {
+            ref.read(revealedCardsProvider.notifier).toggle(id);
+          } else {
+            context.push('/transactions/${tx.id}', extra: tx);
+          }
+        },
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+          decoration: BoxDecoration(
+            color: c.card,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
                   Flexible(
-                    child: _AccountPill(
-                      account: account,
-                      to: isTransfer ? accounts[tx.toAccountId] : null,
+                    child: _CategoryChip(
+                      cat: cat,
+                      isTransfer: isTransfer,
+                      transferLabel: l10n.kindTransfer,
+                      bangla: bangla,
+                      style: settings.iconStyle,
                     ),
                   ),
-                const Spacer(),
-                Text(
-                  bangla ? toBanglaDigits(time) : time,
-                  style: context.type.label.copyWith(
-                    fontWeight: FontWeight.w700,
+                  const SizedBox(width: 6),
+                  if (account != null)
+                    Flexible(
+                      child: _AccountPill(
+                        account: account,
+                        to: isTransfer ? accounts[tx.toAccountId] : null,
+                      ),
+                    ),
+                  const Spacer(),
+                  Text(
+                    bangla ? toBanglaDigits(time) : time,
+                    style: context.type.label.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
+                ],
+              ),
+              if (title.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Text(
+                  title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.type.section,
                 ),
               ],
-            ),
-            if (title.isNotEmpty) ...[
               const SizedBox(height: 10),
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: context.type.section,
+              Row(
+                children: [
+                  Container(
+                    width: 26,
+                    height: 26,
+                    decoration: BoxDecoration(
+                      color: dotBg,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: AppIconView(dotIcon, size: 13, color: dotFg),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: HideableAmount(
+                      id: id,
+                      money: tx.amount,
+                      prefix: isIncome ? '+' : '',
+                      style: context.type.amountM.copyWith(fontSize: 18),
+                      color: isIncome ? c.incomeText : null,
+                    ),
+                  ),
+                  const Spacer(),
+                  if (hide)
+                    Pressable(
+                      circle: true,
+                      onTap: () =>
+                          ref.read(revealedCardsProvider.notifier).toggle(id),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: CardEye(id: id, color: c.text2, size: 20),
+                      ),
+                    ),
+                ],
               ),
             ],
-            const SizedBox(height: 10),
-            Row(
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickAddTriggerBar extends StatelessWidget {
+  const _QuickAddTriggerBar({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Semantics(
+        button: true,
+        label: l10n.quickAddTrigger,
+        excludeSemantics: true,
+        child: Pressable(
+          radius: 14,
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: kMinTapTarget),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: c.card,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: c.line),
+            ),
+            child: Row(
               children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  decoration: BoxDecoration(
-                    color: dotBg,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: AppIconView(dotIcon, size: 13, color: dotFg),
+                AppIconView(
+                  AppIcon.edit,
+                  size: AppIconSize.tile,
+                  color: c.primaryText,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    l10n.quickAddTrigger,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.type.meta.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: HideableAmount(
-                    id: id,
-                    money: tx.amount,
-                    prefix: isIncome ? '+' : '',
-                    style: context.type.amountM.copyWith(fontSize: 18),
-                    color: isIncome ? c.incomeText : null,
-                  ),
-                ),
-                const Spacer(),
-                CardEye(id: id, color: c.text2, size: 20),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );

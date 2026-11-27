@@ -6,7 +6,14 @@ import 'package:pocket_flow/app/di.dart';
 import 'package:pocket_flow/core/clock.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/categories/domain/category.dart';
+import 'package:pocket_flow/features/jewelry/domain/gold_rate.dart';
+import 'package:pocket_flow/features/jewelry/domain/jewelry_item.dart';
+import 'package:pocket_flow/features/plan/domain/budget.dart';
+import 'package:pocket_flow/features/plan/domain/goal.dart';
+import 'package:pocket_flow/features/plan/domain/planned_payment.dart';
 import 'package:pocket_flow/features/settings/domain/app_settings.dart';
+import 'package:pocket_flow/features/speed_entry/domain/buying_list_item.dart';
+import 'package:pocket_flow/features/speed_entry/presentation/quick_add_sheet.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 
 import '../support/fakes.dart';
@@ -14,6 +21,15 @@ import '../support/fakes.dart';
 void main() {
   final now = DateTime(2026, 11, 25, 20);
   late InMemoryTransactionRepository txRepo;
+  late InMemoryLoanRepository loanRepo;
+  late InMemoryPlannedPaymentRepository plannedRepo;
+  late InMemoryBudgetRepository budgetRepo;
+  late InMemoryGoalRepository goalRepo;
+  late InMemoryBuyingListRepository buyingListRepo;
+  late InMemoryJewelryRepository jewelryRepo;
+  late InMemoryGoldRateRepository goldRateRepo;
+  late InMemoryImportBatchRepository importBatchRepo;
+  late InMemoryBackupRepository backupRepo;
   late InMemorySettingsStore settingsStore;
 
   Widget app({Brightness? forceBrightness}) {
@@ -30,39 +46,129 @@ void main() {
         createdAt: DateTime(2026, 11, 25, 19, 40),
       ),
     ]);
+    loanRepo = InMemoryLoanRepository();
+    plannedRepo = InMemoryPlannedPaymentRepository([
+      PlannedPayment(
+        id: 'plan_recharge',
+        title: 'Mobile recharge',
+        kind: TransactionKind.expense,
+        amountMinor: 65000,
+        accountId: 'bkash',
+        categoryId: 'cat_bills',
+        dueDate: DateTime(2026, 11, 20, 9),
+        repeat: RepeatRule.monthly,
+      ),
+      PlannedPayment(
+        id: 'plan_desco',
+        title: 'DESCO electricity',
+        kind: TransactionKind.expense,
+        amountMinor: 215000,
+        accountId: 'bkash',
+        categoryId: 'cat_bills',
+        dueDate: DateTime(2026, 11, 25, 20),
+        repeat: RepeatRule.monthly,
+      ),
+      PlannedPayment(
+        id: 'plan_internet',
+        title: 'Internet',
+        kind: TransactionKind.expense,
+        amountMinor: 100000,
+        accountId: 'bkash',
+        categoryId: 'cat_bills',
+        dueDate: DateTime(2026, 11, 27, 9),
+        repeat: RepeatRule.monthly,
+        autoRecord: true,
+      ),
+      PlannedPayment(
+        id: 'plan_titas',
+        title: 'Titas gas',
+        kind: TransactionKind.expense,
+        amountMinor: 108000,
+        accountId: 'bkash',
+        categoryId: 'cat_bills',
+        dueDate: DateTime(2026, 11, 24, 10),
+        repeat: RepeatRule.once,
+        status: PlannedStatus.paid,
+        paidAt: DateTime(2026, 11, 24, 10),
+      ),
+    ]);
+    budgetRepo = InMemoryBudgetRepository(const [
+      Budget(
+        id: 'bud_groceries',
+        categoryId: 'cat_groceries',
+        limitMinor: 1500000,
+      ),
+    ]);
+    goalRepo = InMemoryGoalRepository(const [
+      Goal(
+        id: 'goal_emergency',
+        name: 'Emergency fund',
+        targetMinor: 5000000,
+        savedMinor: 2100000,
+        colorKey: 'indigo',
+      ),
+    ]);
+    buyingListRepo = InMemoryBuyingListRepository(const [
+      BuyingListItem(
+        id: 'buy_rice',
+        name: 'Rice',
+        unit: '5 kg bag',
+        unitPriceMinor: 42000,
+        qty: 1,
+        done: true,
+      ),
+      BuyingListItem(
+        id: 'buy_onion',
+        name: 'Onion',
+        unit: 'per kg',
+        unitPriceMinor: 9000,
+        qty: 1,
+        done: false,
+      ),
+    ]);
+    jewelryRepo = InMemoryJewelryRepository();
+    goldRateRepo = InMemoryGoldRateRepository([
+      GoldRate(
+        id: 'rate_gold',
+        metal: Metal.gold,
+        ratePerGramMinor: 1000000,
+        updatedAt: now,
+      ),
+    ]);
+    final accountRepo = InMemoryAccountRepository(const [
+      Account(
+        id: 'bkash',
+        name: 'bKash',
+        type: AccountType.wallet,
+        openingMinor: 4359000,
+      ),
+      Account(
+        id: 'dbbl',
+        name: 'Dutch-Bangla',
+        type: AccountType.bank,
+        openingMinor: 10000000,
+      ),
+      Account(
+        id: 'cash',
+        name: 'Cash',
+        type: AccountType.cash,
+        openingMinor: 1800000,
+      ),
+      Account(
+        id: 'visa',
+        name: 'City Visa',
+        type: AccountType.creditCard,
+        openingMinor: -840000,
+      ),
+    ]);
+    importBatchRepo = InMemoryImportBatchRepository(accountRepo, txRepo);
+    backupRepo = InMemoryBackupRepository(accountRepo, txRepo);
     settingsStore = InMemorySettingsStore();
     return ProviderScope(
       overrides: [
         settingsStoreProvider.overrideWithValue(settingsStore),
         clockProvider.overrideWithValue(FixedClock(now)),
-        accountRepositoryProvider.overrideWithValue(
-          InMemoryAccountRepository(const [
-            Account(
-              id: 'bkash',
-              name: 'bKash',
-              type: AccountType.wallet,
-              openingMinor: 4359000,
-            ),
-            Account(
-              id: 'dbbl',
-              name: 'Dutch-Bangla',
-              type: AccountType.bank,
-              openingMinor: 10000000,
-            ),
-            Account(
-              id: 'cash',
-              name: 'Cash',
-              type: AccountType.cash,
-              openingMinor: 1800000,
-            ),
-            Account(
-              id: 'visa',
-              name: 'City Visa',
-              type: AccountType.creditCard,
-              openingMinor: -840000,
-            ),
-          ]),
-        ),
+        accountRepositoryProvider.overrideWithValue(accountRepo),
         categoryRepositoryProvider.overrideWithValue(
           InMemoryCategoryRepository(const [
             Category(
@@ -73,9 +179,34 @@ void main() {
               iconKey: 'cart',
               colorKey: 'mint',
             ),
+            Category(
+              id: 'cat_bills',
+              nameEn: 'Bills',
+              nameBn: 'বিল',
+              kind: CategoryKind.expense,
+              iconKey: 'bolt',
+              colorKey: 'indigo',
+            ),
+            Category(
+              id: 'cat_eating_out',
+              nameEn: 'Eating out',
+              nameBn: 'বাইরে খাওয়া',
+              kind: CategoryKind.expense,
+              iconKey: 'restaurant',
+              colorKey: 'coral',
+            ),
           ]),
         ),
         transactionRepositoryProvider.overrideWithValue(txRepo),
+        loanRepositoryProvider.overrideWithValue(loanRepo),
+        plannedPaymentRepositoryProvider.overrideWithValue(plannedRepo),
+        budgetRepositoryProvider.overrideWithValue(budgetRepo),
+        goalRepositoryProvider.overrideWithValue(goalRepo),
+        buyingListRepositoryProvider.overrideWithValue(buyingListRepo),
+        jewelryRepositoryProvider.overrideWithValue(jewelryRepo),
+        goldRateRepositoryProvider.overrideWithValue(goldRateRepo),
+        importBatchRepositoryProvider.overrideWithValue(importBatchRepo),
+        backupRepositoryProvider.overrideWithValue(backupRepo),
       ],
       child: const PocketFlowApp(),
     );
@@ -487,4 +618,585 @@ void main() {
     expect(find.text('Banks and cards'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('TransactionDetails edits and deletes a transaction from Today', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Weekly bazar'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Description'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'Groceries run');
+    await tester.tap(find.bySemanticsLabel('Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Groceries run'), findsOneWidget);
+    expect(txRepo.items.single.title, 'Groceries run');
+
+    await tester.tap(find.text('Groceries run'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Delete'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete transaction?'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+
+    expect(txRepo.items, isEmpty);
+    expect(find.text('Groceries run'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'AccountDetail shows stats, corrects balance, archives and launches add',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('bKash'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Income this month'), findsOneWidget);
+      expect(find.text('Spent this month'), findsOneWidget);
+      expect(find.text('Weekly bazar'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Correct balance'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '50000');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('৳ 50,000'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Archive account'));
+      await tester.pumpAndSettle();
+      expect(find.text('Archived'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Expense'));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Enter'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Close'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('Classic Money view renders ruled sections and opens accounts', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Open menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Classic Money view'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(settingsStore.saved.moneyTabStyle, MoneyTabStyle.classic);
+    await tester.tapAt(const Offset(195, 820));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.pumpAndSettle();
+    expect(find.text('Available'), findsOneWidget);
+    expect(find.text('Card owed'), findsOneWidget);
+    expect(find.text('Accounts'), findsOneWidget);
+    expect(find.text('Credit card'), findsOneWidget);
+
+    await tester.tap(find.text('bKash'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(find.text('Correct balance'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'Loans screen adds loans, records payments, updates Assets net worth',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Assets'));
+      await tester.pumpAndSettle();
+
+      // Base net worth before loans: 1,60,350 - 8,400 = 1,51,950.
+      expect(find.text('৳ 1,51,950'), findsNWidgets(2));
+
+      await tester.ensureVisible(find.bySemanticsLabel('Loans'));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Loans'));
+      await tester.pumpAndSettle();
+      expect(find.text('People owe you'), findsOneWidget);
+      expect(find.text('You owe'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('New loan'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'Karim');
+      await tester.enterText(find.byType(TextField).at(1), '15000');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Karim'), findsOneWidget);
+      expect(find.text('৳ 15,000'), findsWidgets);
+      expect(find.text('1 person'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Record payment'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '5000');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('৳ 10,000'), findsWidgets);
+
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+      // Net worth grows by 10,000: 1,51,950 + 10,000 = 1,61,950.
+      expect(find.text('৳ 1,61,950'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Budgets screen shows hero, budgets, goals, and adds budget and goal',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Plan'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Budgets:'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Budgets'), findsOneWidget);
+      expect(find.text('Spent this month'), findsOneWidget);
+      expect(find.text('Groceries'), findsOneWidget);
+      expect(find.text('Goals and reserved money'), findsOneWidget);
+      expect(find.bySemanticsLabel('New goal'), findsOneWidget);
+      expect(find.text('Emergency fund'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Add budget'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Choose category'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Eating out'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '5000');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Add budget'), findsOneWidget);
+      expect(find.text('Eating out'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('New goal'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'New laptop');
+      await tester.enterText(find.byType(TextField).at(1), '15000');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('New laptop'), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Emergency fund'));
+      await tester.pump();
+      await tester.tap(find.text('Emergency fund'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, '5000');
+      await tester.tap(find.widgetWithText(FilledButton, 'Add to goal'));
+      await tester.pumpAndSettle();
+      expect(
+        goalRepo.items.firstWhere((g) => g.id == 'goal_emergency').savedMinor,
+        2600000,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Planned screen shows sections, schedules a payment, and DuePopup pays it',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Plan'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Month view'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Planned payments'), findsOneWidget);
+      expect(find.text('Overdue'), findsWidgets);
+      expect(find.text('Coming up'), findsOneWidget);
+      expect(find.text('Done this month'), findsOneWidget);
+      expect(find.text('PAID'), findsOneWidget);
+
+      // Schedule a new payment.
+      await tester.tap(find.bySemanticsLabel('+ Plan a payment'));
+      await tester.pumpAndSettle();
+      expect(find.text('Schedule a payment'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'Water bill');
+      await tester.enterText(find.byType(TextField).at(1), '450');
+      await tester.tap(find.bySemanticsLabel('Once'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Schedule payment'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Water bill'), findsOneWidget);
+
+      // Open DuePopup for Water bill, step amount +100 -> 550, and pay it.
+      await tester.tap(find.bySemanticsLabel('Pay Water bill'));
+      await tester.pumpAndSettle();
+      expect(find.text('Paid, record it'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('More'));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Paid, record it'));
+      await tester.pumpAndSettle();
+
+      expect(
+        txRepo.items.any(
+          (t) => t.title == 'Water bill' && t.amountMinor == 55000,
+        ),
+        isTrue,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'QuickAddSheet parses live input, applies examples, and saves transaction',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.bySemanticsLabel('Quick add (e.g. bazar 1240 bkash)'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Will be saved as'), findsOneWidget);
+      expect(find.text('Open full entry with keypad'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField).first, 'bazar 1240 bkash');
+      await tester.pump();
+      expect(find.text('৳ 1,240'), findsWidgets);
+      expect(
+        find.descendant(
+          of: find.byType(QuickAddSheet),
+          matching: find.text('Groceries'),
+        ),
+        findsOneWidget,
+      );
+
+      // Tap example row -> switches to income on Dutch-Bangla.
+      await tester.ensureVisible(
+        find.bySemanticsLabel('salary 85000 dbbl, Income'),
+      );
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('salary 85000 dbbl, Income'));
+      await tester.pump();
+      expect(find.text('৳ 85,000'), findsOneWidget);
+      expect(find.text('Dutch-Bangla'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Save'));
+      await tester.pumpAndSettle();
+
+      expect(
+        txRepo.items.any(
+          (t) =>
+              t.kind == TransactionKind.income &&
+              t.amountMinor == 8500000 &&
+              t.accountId == 'dbbl' &&
+              t.source == TransactionSource.quickAdd,
+        ),
+        isTrue,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'NotepadScreen calculates line totals and NoteSaveSheet records expense',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.bySemanticsLabel('Quick add (e.g. bazar 1240 bkash)'),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Notepad'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bazar'), findsOneWidget);
+      await tester.enterText(
+        find.byType(TextField).last,
+        'Potato 2kg - 120\nEggs 12 x 13\nTea',
+      );
+      await tester.pump();
+
+      expect(find.text('120'), findsOneWidget);
+      expect(find.text('156'), findsOneWidget);
+      expect(find.text('no price'), findsOneWidget);
+      expect(find.text('2 items total'), findsOneWidget);
+      expect(find.text('৳ 276'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Save as expense'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bazar, 2 items'), findsOneWidget);
+      expect(find.text('Paid from'), findsOneWidget);
+      expect(find.text('Save ৳ 276 from bKash'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Save ৳ 276 from bKash'));
+      await tester.pumpAndSettle();
+
+      expect(
+        txRepo.items.any(
+          (t) =>
+              t.title == 'Bazar' &&
+              t.amountMinor == 27600 &&
+              t.source == TransactionSource.notepad,
+        ),
+        isTrue,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'BuyingListScreen toggles, steps qty, adds item, and checks out cart',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Plan'));
+      await tester.pumpAndSettle();
+      expect(find.text('Monthly bazar'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('New list'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 of 2 bought'), findsOneWidget);
+      expect(find.text('Done shopping, save ৳ 420'), findsOneWidget);
+
+      // Increment Onion qty from 1 to 2, then tick Onion -> 420 + 180 = 600.
+      await tester.tap(find.bySemanticsLabel('Increase quantity Onion'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Onion'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('2 of 2 bought'), findsOneWidget);
+      expect(find.text('Done shopping, save ৳ 600'), findsOneWidget);
+
+      // Add a new item (stays unticked).
+      await tester.tap(find.bySemanticsLabel('+ Add item'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'Milk');
+      await tester.enterText(find.byType(TextField).at(1), '95');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Milk'), findsOneWidget);
+      expect(find.text('2 of 3 bought'), findsOneWidget);
+
+      // Save cart -> clears done items and leaves Milk unticked.
+      await tester.tap(find.bySemanticsLabel('Done shopping, save ৳ 600'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Save ৳ 600 from bKash'));
+      await tester.pumpAndSettle();
+
+      expect(
+        txRepo.items.any(
+          (t) =>
+              t.title == 'Monthly bazar' &&
+              t.amountMinor == 60000 &&
+              t.source == TransactionSource.buyingList,
+        ),
+        isTrue,
+      );
+      expect(buyingListRepo.items.length, 1);
+      expect(buyingListRepo.items.single.name, 'Milk');
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'JewelryScreen adds item, updates gold valuation, opens detail, and updates Assets net worth',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Open menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Jewelry'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Total gold'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Add jewelry'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'Gold chain');
+      // Set 1 vori (22K default) -> 11.664 g x 22/24 x 10,000 = ৳ 1,06,920.
+      await tester.enterText(find.byType(TextField).at(1), '1');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Gold chain'), findsOneWidget);
+      expect(find.text('1 vori'), findsWidgets);
+      expect(find.text('৳ 1,06,920'), findsOneWidget);
+
+      await tester.tap(find.text('Gold chain'), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.text('11.66 g'), findsOneWidget);
+      expect(find.text('1.00'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Assets'));
+      await tester.pumpAndSettle();
+      // Base net worth 1,51,950 + 1,06,920 = 2,58,870.
+      expect(find.text('৳ 2,58,870'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'ImportScreen previews CSV, commits batch, undoes it, and BackupScreen exports backup',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Open menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Import'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Where is your data coming from?'), findsOneWidget);
+      await tester.enterText(
+        find.byType(TextField).first,
+        'date,account,category,amount,currency,description\n'
+        '25/11/2026,bKash,Food,-250,BDT,Morning snacks\n',
+      );
+      await tester.tap(find.bySemanticsLabel('Continue with Monefy'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Preview import'), findsOneWidget);
+      expect(find.text('Morning snacks'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Import 1 transactions'));
+      await tester.pumpAndSettle();
+
+      expect(txRepo.items.any((t) => t.title == 'Morning snacks'), isTrue);
+      expect(find.text('Monefy (1)'), findsOneWidget);
+
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+      expect(txRepo.items.any((t) => t.title == 'Morning snacks'), isFalse);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'Phase 7 screens: Insights, Categories, Zakat, Settings, Customize, and SMS inbox work end-to-end',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      // Tapping hero card opens Insights.
+      await tester.tap(find.text('Safe to spend today'));
+      await tester.pumpAndSettle();
+      expect(find.text('Insights'), findsOneWidget);
+      expect(find.text('Spending by day'), findsOneWidget);
+      expect(find.text('Where it went'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+
+      // Open Menu -> Categories, add a new category.
+      await tester.tap(find.bySemanticsLabel('Open menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Categories'));
+      await tester.pumpAndSettle();
+      expect(find.text('Categories'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('+ New category'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'Books');
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Books'));
+      expect(find.text('Books'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+
+      // Open Menu -> Zakat.
+      await tester.tap(find.bySemanticsLabel('Open menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Zakat'));
+      await tester.pumpAndSettle();
+      expect(find.text('Estimated Zakat (2.5%)'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+
+      // Open Menu -> All settings -> Customize + SMS inbox.
+      await tester.tap(find.bySemanticsLabel('Open menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('All settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('Settings'), findsOneWidget);
+
+      await tester.ensureVisible(find.bySemanticsLabel('Customize'));
+      await tester.tap(find.bySemanticsLabel('Customize'));
+      await tester.pumpAndSettle();
+      expect(find.text('Accent color'), findsOneWidget);
+      await tester.ensureVisible(
+        find.bySemanticsLabel('Pure black in dark mode'),
+      );
+      await tester.tap(find.bySemanticsLabel('Pure black in dark mode'));
+      await tester.pumpAndSettle();
+      expect(settingsStore.saved.pureBlack, isTrue);
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.bySemanticsLabel('SMS inbox'));
+      await tester.tap(find.bySemanticsLabel('SMS inbox'));
+      await tester.pumpAndSettle();
+      expect(find.text('From your SMS'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Paste SMS'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byType(TextField).at(1),
+        'You have paid Tk 450.00 to Shwapno. TrxID BKA778899',
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Shwapno'), findsOneWidget);
+
+      await tester.tap(find.bySemanticsLabel('Save'));
+      await tester.pumpAndSettle();
+      expect(
+        txRepo.items.any(
+          (t) =>
+              t.title == 'Shwapno' &&
+              t.amountMinor == 45000 &&
+              t.source == TransactionSource.sms,
+        ),
+        isTrue,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

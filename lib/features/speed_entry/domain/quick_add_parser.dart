@@ -40,6 +40,15 @@ final class QuickAddParser {
     caseSensitive: false,
   );
 
+  static const _incomeKeywords = <String>{
+    'salary',
+    'বেতন',
+    'bonus',
+    'বোনাস',
+    'income',
+    'আয়',
+  };
+
   QuickAddResult parse(String input, {List<AccountAlias> accounts = const []}) {
     var text = fromBanglaDigits(input.trim());
     var kind = TransactionKind.expense;
@@ -65,6 +74,11 @@ final class QuickAddParser {
       for (var i = 0; i < tokens.length; i++)
         if (i != amountIndex) tokens[i],
     ];
+
+    if (kind == TransactionKind.expense &&
+        rest.any((t) => _incomeKeywords.contains(t.toLowerCase()))) {
+      kind = TransactionKind.income;
+    }
 
     String? accountId;
     for (final alias in accounts) {

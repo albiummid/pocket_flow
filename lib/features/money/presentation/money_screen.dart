@@ -13,6 +13,7 @@ import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
 import 'package:pocket_flow/features/accounts/presentation/account_providers.dart';
+import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
@@ -35,12 +36,16 @@ class _MoneyScreenState extends ConsumerState<MoneyScreen> {
     final c = context.colors;
     final fmt = ref.watch(amountFormatProvider);
     final base = ref.watch(baseCurrencyProvider);
+    final tabStyle = ref.watch(settingsProvider.select((s) => s.moneyTabStyle));
     final balances = ref.watch(balancesProvider);
 
     return balances.when(
       loading: () => const SizedBox.shrink(),
       error: (e, _) => Text('$e'),
       data: (items) {
+        if (tabStyle == MoneyTabStyle.classic) {
+          return _ClassicMoneyView(items: items, fmt: fmt, base: base);
+        }
         final active = items.where((i) => !i.account.archived).toList();
         final total = spendableTotal(items, base) - creditCardDues(items, base);
         final wallets = active
@@ -241,69 +246,78 @@ class _WalletCard extends StatelessWidget {
         ? l10n.addBalance
         : (isCash ? l10n.inWallet : l10n.personal);
 
-    return Container(
-      width: 170,
-      height: 104,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        gradient: style.gradient,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppGradients.cardShadow(context.colors.brightness),
-            blurRadius: 20,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              AppIconView(
-                accountAppIcon(item.account),
-                size: AppIconSize.tile,
-                color: style.on,
+    return Semantics(
+      button: true,
+      label: item.account.name,
+      child: Pressable(
+        radius: 20,
+        effectColor: style.on,
+        onTap: () => context.push('/accounts/${item.account.id}'),
+        child: Container(
+          width: 170,
+          height: 104,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            gradient: style.gradient,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: [
+              BoxShadow(
+                color: AppGradients.cardShadow(context.colors.brightness),
+                blurRadius: 20,
+                offset: const Offset(0, 8),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  item.account.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.type.section.copyWith(
-                    fontSize: 14,
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  AppIconView(
+                    accountAppIcon(item.account),
+                    size: AppIconSize.tile,
                     color: style.on,
                   ),
-                ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      item.account.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.type.section.copyWith(
+                        fontSize: 14,
+                        color: style.on,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AmountText(
+                    money: item.balance,
+                    format: fmt,
+                    style: context.type.amountM.copyWith(
+                      fontSize: 20,
+                      color: style.on,
+                    ),
+                  ),
+                  Text(
+                    sub,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.type.label.copyWith(
+                      fontSize: 12,
+                      color: style.on,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AmountText(
-                money: item.balance,
-                format: fmt,
-                style: context.type.amountM.copyWith(
-                  fontSize: 20,
-                  color: style.on,
-                ),
-              ),
-              Text(
-                sub,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: context.type.label.copyWith(
-                  fontSize: 12,
-                  color: style.on,
-                ),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -395,13 +409,13 @@ class _CardStack extends StatelessWidget {
                     duration: animDuration,
                     curve: animCurve,
                     child: Semantics(
-                      button: !isFront,
+                      button: true,
                       label: item.account.name,
                       child: Pressable(
                         radius: 22,
                         effectColor: style.on,
                         onTap: isFront
-                            ? null
+                            ? () => context.push('/accounts/${item.account.id}')
                             : () => onSelectFront(item.account.id),
                         child: AnimatedContainer(
                           duration: animDuration,
@@ -416,7 +430,10 @@ class _CardStack extends StatelessWidget {
                             borderRadius: BorderRadius.circular(22),
                             boxShadow: [
                               BoxShadow(
-                                color: AppGradients.cardShadow(b, front: isFront),
+                                color: AppGradients.cardShadow(
+                                  b,
+                                  front: isFront,
+                                ),
                                 blurRadius: isFront ? 30 : 12,
                                 offset: Offset(0, isFront ? 14 : -4),
                               ),
@@ -505,6 +522,449 @@ class _CardStack extends StatelessWidget {
             }(),
         ],
       ),
+    );
+  }
+}
+
+/// Classic ledger-paper Money layout (`MoneyClassic.dc.html`): dark ink summary
+/// card and ruled sections with double red vertical margin lines.
+class _ClassicMoneyView extends StatelessWidget {
+  const _ClassicMoneyView({
+    required this.items,
+    required this.fmt,
+    required this.base,
+  });
+
+  final List<AccountWithBalance> items;
+  final AmountFormat fmt;
+  final Currency base;
+
+  String _monogram(Account a) {
+    if (a.type == AccountType.cash) return a.currency.symbol;
+    final words = a.name
+        .trim()
+        .split(RegExp(r'[\s\-]+'))
+        .where((w) => w.isNotEmpty)
+        .toList();
+    if (words.length >= 2) {
+      return '${words[0][0]}${words[1][0]}'.toUpperCase();
+    }
+    final clean = a.name.trim();
+    if (clean.length >= 2) return clean.substring(0, 2);
+    return clean.isEmpty ? '?' : clean;
+  }
+
+  MenuTileStyle _tagStyle(Account a, int index) {
+    if (a.type == AccountType.wallet || a.type == AccountType.cash) {
+      return AppGradients.walletStyle(
+        a.name,
+        isCash: a.type == AccountType.cash,
+      );
+    }
+    return AppGradients.bankCardStyle(
+      a.name,
+      isCreditCard: a.type == AccountType.creditCard,
+      index: index,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    final active = items.where((i) => !i.account.archived).toList();
+    final spendable = spendableTotal(items, base);
+    final cardDues = creditCardDues(items, base);
+    final available = spendable - cardDues;
+
+    final spendableAccounts = active
+        .where((i) => i.account.type.isSpendable)
+        .toList();
+    final creditCards = active
+        .where((i) => i.account.type == AccountType.creditCard)
+        .toList();
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 120),
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: c.ink,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.classicAvailable,
+                          style: context.type.label.copyWith(
+                            color: c.onInk.withValues(alpha: 0.8),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        AmountText(
+                          money: available,
+                          format: fmt,
+                          style: context.type.amountL.copyWith(color: c.onInk),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.classicAvailableSubtitle,
+                          style: context.type.label.copyWith(
+                            color: c.onInk.withValues(alpha: 0.8),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Tooltip(
+                    message: l10n.addAccount,
+                    child: Semantics(
+                      button: true,
+                      label: l10n.addAccount,
+                      excludeSemantics: true,
+                      child: Pressable(
+                        radius: 16,
+                        effectColor: c.onInk,
+                        onTap: () => context.push('/accounts/new'),
+                        child: Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: c.onInk.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Center(
+                            child: AppIconView(
+                              AppIcon.plus,
+                              size: AppIconSize.control,
+                              color: c.onInk,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: _ClassicSummaryCol(
+                      label: l10n.free,
+                      money: spendable,
+                      fmt: fmt,
+                      color: c.onInk,
+                    ),
+                  ),
+                  Expanded(
+                    child: _ClassicSummaryCol(
+                      label: l10n.reserved,
+                      money: Money.zero(base),
+                      fmt: fmt,
+                      color: c.onInk,
+                    ),
+                  ),
+                  Expanded(
+                    child: _ClassicSummaryCol(
+                      label: l10n.classicCardOwed,
+                      money: cardDues,
+                      fmt: fmt,
+                      color: c.onInk,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        if (active.isEmpty) ...[
+          const SizedBox(height: 20),
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.noAccountsYet, style: context.type.body),
+                const SizedBox(height: AppSpace.s12),
+                FilledButton(
+                  onPressed: () => context.push('/accounts/new'),
+                  child: Text(l10n.addAccount),
+                ),
+              ],
+            ),
+          ),
+        ],
+        if (spendableAccounts.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          _ClassicSection(
+            title: l10n.classicAccounts,
+            total: fmt.format(spendable),
+            rows: [
+              for (var i = 0; i < spendableAccounts.length; i++)
+                _ClassicRowData(
+                  item: spendableAccounts[i],
+                  tag: _monogram(spendableAccounts[i].account),
+                  style: _tagStyle(spendableAccounts[i].account, i),
+                  subtitle: switch (spendableAccounts[i].account.type) {
+                    AccountType.bank => l10n.accountTypeBank,
+                    AccountType.wallet => l10n.accountTypeWallet,
+                    AccountType.cash => l10n.accountTypeCash,
+                    _ => l10n.accountTypeSavings,
+                  },
+                ),
+            ],
+            fmt: fmt,
+          ),
+        ],
+        if (creditCards.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          _ClassicSection(
+            title: l10n.accountTypeCreditCard,
+            total: '',
+            rows: [
+              for (var i = 0; i < creditCards.length; i++)
+                _ClassicRowData(
+                  item: creditCards[i],
+                  tag: _monogram(creditCards[i].account),
+                  style: _tagStyle(creditCards[i].account, i),
+                  subtitle: creditCards[i].balance.isNegative
+                      ? l10n.classicOwedLabel
+                      : l10n.classicNoDue,
+                  highlightExpense: creditCards[i].balance.isNegative,
+                ),
+            ],
+            fmt: fmt,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ClassicSummaryCol extends StatelessWidget {
+  const _ClassicSummaryCol({
+    required this.label,
+    required this.money,
+    required this.fmt,
+    required this.color,
+  });
+
+  final String label;
+  final Money money;
+  final AmountFormat fmt;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: context.type.label.copyWith(
+            color: color.withValues(alpha: 0.8),
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        AmountText(
+          money: money,
+          format: fmt,
+          style: context.type.section.copyWith(fontSize: 14, color: color),
+        ),
+      ],
+    );
+  }
+}
+
+class _ClassicRowData {
+  const _ClassicRowData({
+    required this.item,
+    required this.tag,
+    required this.style,
+    required this.subtitle,
+    this.highlightExpense = false,
+  });
+
+  final AccountWithBalance item;
+  final String tag;
+  final MenuTileStyle style;
+  final String subtitle;
+  final bool highlightExpense;
+}
+
+class _ClassicSection extends StatelessWidget {
+  const _ClassicSection({
+    required this.title,
+    required this.total,
+    required this.rows,
+    required this.fmt,
+  });
+
+  final String title;
+  final String total;
+  final List<_ClassicRowData> rows;
+  final AmountFormat fmt;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final marginColor = c.expense.withValues(alpha: 0.45);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: context.type.section.copyWith(fontSize: 15),
+                ),
+              ),
+              if (total.isNotEmpty)
+                Text(
+                  total,
+                  style: context.type.label.copyWith(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Container(
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: c.line)),
+          ),
+          child: Stack(
+            children: [
+              PositionedDirectional(
+                start: 40,
+                top: 0,
+                bottom: 0,
+                width: 1,
+                child: ColoredBox(color: marginColor),
+              ),
+              PositionedDirectional(
+                start: 44,
+                top: 0,
+                bottom: 0,
+                width: 1,
+                child: ColoredBox(color: marginColor),
+              ),
+              Column(
+                children: [
+                  for (final row in rows)
+                    Semantics(
+                      button: true,
+                      label: row.item.account.name,
+                      child: Pressable(
+                        radius: 6,
+                        onTap: () =>
+                            context.push('/accounts/${row.item.account.id}'),
+                        child: Container(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          decoration: BoxDecoration(
+                            border: Border(bottom: BorderSide(color: c.line)),
+                          ),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 40,
+                                child: Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  child: Container(
+                                    width: 26,
+                                    height: 26,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      gradient: row.style.gradient,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text(
+                                      row.tag,
+                                      style: context.type.label.copyWith(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: row.style.on,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsetsDirectional.only(
+                                    start: 16,
+                                    end: 8,
+                                    top: 6,
+                                    bottom: 6,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        row.item.account.name,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: context.type.section.copyWith(
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      Text(
+                                        row.subtitle,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: context.type.label.copyWith(
+                                          color: row.highlightExpense
+                                              ? c.expense
+                                              : c.text2,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              AmountText(
+                                money: row.item.balance,
+                                format: fmt,
+                                style: context.type.section.copyWith(
+                                  fontSize: 14,
+                                  color: row.highlightExpense
+                                      ? c.expense
+                                      : c.text,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

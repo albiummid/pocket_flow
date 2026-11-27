@@ -12,7 +12,9 @@ import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 /// Today (v2): date pill and menu on top, then the hero card, income and
 /// expense cards, expandable upcoming/overdue bars, and the ledger grouped by day.
 class TodayScreen extends ConsumerWidget {
-  const TodayScreen({super.key});
+  const TodayScreen({super.key, this.onOpenQuickAdd});
+
+  final VoidCallback? onOpenQuickAdd;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -82,7 +84,9 @@ class TodayScreen extends ConsumerWidget {
               ),
             ),
           ),
-          Expanded(child: TodayLedger(range: range)),
+          Expanded(
+            child: TodayLedger(range: range, onOpenQuickAdd: onOpenQuickAdd),
+          ),
         ],
       ),
     );

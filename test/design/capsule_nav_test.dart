@@ -65,9 +65,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('all tabs show their labels and tabs still tap', (
-    tester,
-  ) async {
+  testWidgets('all tabs show their labels and tabs still tap', (tester) async {
     int? picked;
     await tester.pumpWidget(bar(1, (i) => picked = i));
     await tester.pumpAndSettle();
@@ -83,9 +81,7 @@ void main() {
     tester,
   ) async {
     int? picked;
-    await tester.pumpWidget(
-      bar(1, (i) => picked = i, selectedLabelOnly: true),
-    );
+    await tester.pumpWidget(bar(1, (i) => picked = i, selectedLabelOnly: true));
     await tester.pumpAndSettle();
     expect(find.text('Plan'), findsOneWidget);
     for (final other in ['Home', 'Money', 'Assets']) {

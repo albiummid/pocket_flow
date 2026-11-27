@@ -66,7 +66,9 @@ enum AppIcon {
   creditCard(LucideIcons.creditCard),
   medal(LucideIcons.award),
   flame(LucideIcons.flame),
-  repeat(LucideIcons.repeat);
+  repeat(LucideIcons.repeat),
+  archive(LucideIcons.archive),
+  unarchive(LucideIcons.archiveRestore);
 
   const AppIcon(this.data);
 
