@@ -105,6 +105,47 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the keypad sheet opens over the screen you came from', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Add'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Expense'));
+    await tester.pumpAndSettle();
+
+    expect(find.bySemanticsLabel('Enter'), findsOneWidget); // sheet is open
+    expect(find.text('Safe to spend today'), findsOneWidget); // Today behind
+    expect(find.byType(BackdropFilter), findsOneWidget); // blurred
+  });
+
+  testWidgets('closing the keypad returns to the tab you started from', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Add'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Expense'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Close'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Wallets, cash and banks, minus card dues'),
+      findsOneWidget,
+    );
+    expect(find.text('Safe to spend today'), findsNothing);
+    expect(find.bySemanticsLabel('Enter'), findsNothing);
+  });
+
   testWidgets('the four tabs switch screens', (tester) async {
     await phone(tester);
     await tester.pumpWidget(app());

@@ -38,6 +38,7 @@ Future<EntryResult?> showEntrySheet(
   required TransactionKind kind,
   String initialAmount = '',
   String? accountId,
+  ValueNotifier<double>? progress,
 }) {
   return showAppSheet<EntryResult>(
     context: context,
@@ -45,6 +46,7 @@ Future<EntryResult?> showEntrySheet(
       initialKind: kind,
       initialAmount: initialAmount,
       initialAccountId: accountId,
+      progress: progress,
     ),
   );
 }
@@ -55,11 +57,16 @@ class EntrySheet extends ConsumerStatefulWidget {
     required this.initialKind,
     this.initialAmount = '',
     this.initialAccountId,
+    this.progress,
   });
 
   final TransactionKind initialKind;
   final String initialAmount;
   final String? initialAccountId;
+
+  /// Receives 0..1 as the sheet slides in and out, so the screen behind can
+  /// fade its blur in step with the sheet.
+  final ValueNotifier<double>? progress;
 
   @override
   ConsumerState<EntrySheet> createState() => _EntrySheetState();
@@ -72,6 +79,27 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
   bool _calc = false;
   String _expr = '';
   bool _showError = false;
+  Animation<double>? _routeAnimation;
+
+  void _reportProgress() {
+    widget.progress?.value = _routeAnimation?.value ?? 1;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_routeAnimation == null) {
+      _routeAnimation = ModalRoute.of(context)?.animation
+        ?..addListener(_reportProgress);
+      _reportProgress();
+    }
+  }
+
+  @override
+  void dispose() {
+    _routeAnimation?.removeListener(_reportProgress);
+    super.dispose();
+  }
 
   Color _kindColor(TransactionKind k) {
     final c = context.colors;

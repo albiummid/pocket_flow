@@ -14,14 +14,19 @@ Future<T?> showAppSheet<T>({
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: context.colors.paper,
-    barrierColor: context.colors.scrim,
+    barrierColor: context.colors.scrim.withValues(
+      alpha: context.colors.scrim.a * 0.7,
+    ),
     constraints: fullHeight
         ? BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height)
         : null,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
+    // A hairline on the top edge keeps the sheet readable against a dark,
+    // dimmed screen where paper and backdrop are almost the same colour.
+    shape: RoundedRectangleBorder(
+      borderRadius: const BorderRadius.vertical(
         top: Radius.circular(AppRadius.sheet),
       ),
+      side: BorderSide(color: context.colors.edge),
     ),
     builder: (ctx) => AppSheetFrame(child: builder(ctx)),
   );

@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -49,6 +52,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   String? _categoryId;
   DateTime? _occurredAt;
   FailureCode? _error;
+  final _backdrop = ValueNotifier<double>(0);
 
   @override
   void initState() {
@@ -58,6 +62,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
 
   @override
   void dispose() {
+    _backdrop.dispose();
     _title.dispose();
     _note.dispose();
     super.dispose();
@@ -69,10 +74,16 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       kind: _kind,
       initialAmount: _amountPlain ?? '',
       accountId: _accountId,
+      progress: _backdrop,
     );
     if (!mounted) return;
     if (result == null) {
-      if (_amountPlain == null) context.pop();
+      if (_amountPlain == null) {
+        // Let the sheet finish sliding out (the blur fades with it) so
+        // leaving feels like a plain sheet dismissal, then drop this page.
+        await _waitForBackdropToClear();
+        if (mounted) context.pop();
+      }
       return;
     }
     setState(() {
@@ -82,6 +93,19 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       _accountId = result.accountId;
       _error = null;
     });
+  }
+
+  Future<void> _waitForBackdropToClear() {
+    if (_backdrop.value <= 0.01) return Future.value();
+    final done = Completer<void>();
+    void check() {
+      if (_backdrop.value <= 0.01 && !done.isCompleted) done.complete();
+    }
+
+    _backdrop.addListener(check);
+    return done.future
+        .timeout(const Duration(milliseconds: 500), onTimeout: () {})
+        .whenComplete(() => _backdrop.removeListener(check));
   }
 
   Future<void> _pickCategory(bool bangla) async {
@@ -196,7 +220,18 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     // Until the keypad returns an amount the route stays see-through, so the
     // screen underneath shows behind the sheet like the artboard.
     if (_amountPlain == null) {
-      return const Scaffold(backgroundColor: Colors.transparent);
+      return Scaffold(
+        backgroundColor: Colors.transparent,
+        body: ValueListenableBuilder<double>(
+          valueListenable: _backdrop,
+          builder: (_, t, _) => t <= 0
+              ? const SizedBox.expand()
+              : BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 4 * t, sigmaY: 4 * t),
+                  child: const SizedBox.expand(),
+                ),
+        ),
+      );
     }
     final l10n = AppLocalizations.of(context);
     final fmt = ref.watch(amountFormatProvider);
