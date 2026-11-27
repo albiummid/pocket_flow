@@ -4,6 +4,7 @@ A personal finance companion built around the khata (ledger): fast entry, every 
 
 - Product and design brief: [`CLAUDE.md`](CLAUDE.md)
 - Structure rules: [`ARCHITECTURE.md`](ARCHITECTURE.md)
+- Every build, check and run command: [`docs/COMMANDS.md`](docs/COMMANDS.md)
 
 ## Run it
 
