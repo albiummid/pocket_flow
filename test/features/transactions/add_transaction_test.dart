@@ -19,6 +19,7 @@ void main() {
     seq = 0;
     add = AddTransaction(
       repository: repo,
+      accounts: InMemoryAccountRepository(),
       clock: FixedClock(now),
       newId: () => 'id${++seq}',
     );

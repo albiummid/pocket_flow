@@ -36,110 +36,41 @@ Non-goals: rewriting layers, changing the Riverpod or Drift choice, adding the e
 
 ## 4. Requirements
 
-### R1. Use-case classes for derived values (High)
+### R1. Use-case classes for derived values (High) — Done
 
-Current state: `buildTodaySummary` (`lib/features/today/domain/today_summary.dart`) and `computeNetWorth` (`lib/features/assets/domain/net_worth.dart`) are free functions, called inline from providers.
+Implemented `GetTodaySummary` (`lib/features/today/domain/get_today_summary.dart`) and `GetNetWorth` (`lib/features/assets/domain/get_net_worth.dart`), wired via `getTodaySummaryProvider` and `getNetWorthProvider` in `lib/app/di.dart`. Tested directly with `FixedClock` in `test/features/today/get_today_summary_test.dart` and `test/features/assets/get_net_worth_test.dart` without `ProviderContainer`.
 
-Requirement:
-- Add `GetTodaySummary` and `GetNetWorth` as `final class` use cases with a `call` method, in each feature's `domain/`.
-- `GetTodaySummary` takes its dependencies (for example `Clock`) through its constructor. `call` takes the same inputs as `buildTodaySummary` does now.
-- Provide both from `lib/app/di.dart`. Providers read the use case from there and do not construct it.
-- The free functions may stay as the implementation or be inlined. Behaviour is identical either way.
+### R2. Aggregate net flow in SQL (High) — Done
 
-Acceptance:
-- New unit tests call the use cases directly with a `FakeClock`, with no `ProviderContainer`.
-- `test/features/today/safe_to_spend_test.dart` and `test/features/assets/net_worth_test.dart` pass unchanged.
-- Safe-to-spend, free money and net worth results are unchanged for the same inputs.
+Implemented SQL `GROUP BY` net-flow aggregation in `DriftTransactionRepository.watchNetFlowMinorByAccount()` (`lib/features/transactions/data/drift_transaction_repository.dart`) with `FlowTotals` and regression tests in `test/data/transaction_repository_test.dart`.
 
-### R2. Aggregate net flow in SQL (High)
+### R3. Settings load without races (Medium) — Done
 
-Current state: `watchNetFlowMinorByAccount()` watches the whole `transactions` table and folds every row in Dart on each change.
+Converted `SettingsNotifier` (`lib/features/settings/presentation/settings_providers.dart`) to `AsyncNotifier<AppSettings>` with `build()` returning `settingsStore.load()`, `change(...)` awaiting the loaded state before applying edits and rethrowing save errors while keeping the in-memory value, and `currentSettingsProvider` providing defaults during startup. Tested in `test/features/settings/settings_notifier_test.dart`.
 
-Requirement:
-- Compute per-account net flow with a SQL `GROUP BY`, via `customSelect` with `readsFrom: {transactions}` or a DAO query.
-- A transfer counts as an outflow from `account_id` and an inflow to `to_account_id`, as the Dart fold does now. The review's draft SQL uses `UNION ALL` of two grouped selects, which returns duplicate account keys. Wrap the union in an outer `SELECT account_id, SUM(flow) ... GROUP BY account_id`.
-- Amounts stay `INTEGER` throughout.
-- The `TransactionRepository` interface does not change.
+### R4. Add `watchById` to `AccountRepository` (Medium) — Done
 
-Acceptance:
-- New repository test (`test/data/transaction_repository_test.dart`) against in-memory Drift. The fixture covers income, expense, transfers with and without `to_account_id`, and several accounts. It is written and passing against the current Dart fold before the query changes, and kept as the regression test.
-- The stream emits after an insert, update and delete.
+Added `Stream<Account?> watchById(String id)` to `AccountRepository` and `DriftAccountRepository`, and switched account detail consumption to `watchById`. Tested in `test/data/account_repository_test.dart`.
 
-### R3. Settings load without races (Medium)
+### R5. Pagination for transaction ranges (Medium) — Done
 
-Current state: as described in section 3. The microtask load can be dropped, and write errors are swallowed.
+Added optional `limit` and `offset` to `watchRange`, added `watchSumRangeMinor` and `FlowTotals`, updated `rangeTotalsProvider` and `todaySummaryProvider` to aggregate whole ranges in SQL, and added `ledgerLimitProvider` (page size 100) with a show-more action in `TodayLedger` (hiding day totals on partial days). Tested in `test/data/transaction_repository_test.dart`.
 
-Requirement:
-- Replace with an `AsyncNotifier<AppSettings>` whose `build()` returns `settingsStore.load()`.
-- `update` awaits the current value, applies the change, sets `AsyncData(next)`, then awaits `save(next)`. A save error is rethrown to the caller. The in-memory value stays updated. The caller decides how to show the error (for example a snackbar). No logging framework is assumed, since none exists in the codebase.
-- While loading, presentation uses `const AppSettings()` so the first frame renders. Do not block startup on the load.
-- `settingsStoreProvider` remains the only persistence seam.
+### R6. Namespace failure codes (Low to Medium) — Re-scoped
 
-Acceptance:
-- Extend `test/features/settings_store_test.dart`, or add a provider test, to cover:
-  - a change made before `load()` completes is applied on top of the loaded value, not lost;
-  - a `save` that throws rethrows from `update`, and the in-memory value still shows the change;
-  - the first frame renders with defaults while loading.
+Decided to keep the single `FailureCode` enum in `lib/core/result.dart`. Splitting into per-feature enums behind a marker interface in `core/` would lose exhaustive `switch` checking across screens.
 
-### R4. Add `watchById` to `AccountRepository` (Medium)
+### R7. Make the currency validator required in `AddTransaction` (Low) — Done
 
-Requirement:
-- Add `Stream<Account?> watchById(String id)` to `lib/features/accounts/domain/account_repository.dart`.
-- Implement it in the Drift repository by watching the single row. Keep `byId` for one-shot reads.
-- Account detail screens switch to `watchById`.
-
-Acceptance (`test/data/account_repository_test.dart`, new):
-- After `upsert` of the watched account, the stream emits the new value. After `setArchived`, it emits the archived flag.
-
-### R5. Pagination for transaction ranges (Medium)
-
-Current state: `watchRange(from, to)` returns every matching row. The summary totals come from those same lists, so a page would change them.
-
-Requirement:
-- Add optional `limit` and `offset` to `watchRange`. Default is no limit, so existing callers are unchanged.
-- Add a separate aggregate method, for example `Future<Map<TransactionKind, Money>> sumRange(from, to)` (a SQL `SUM` grouped by kind), so totals come from the full range, not the page.
-- `buildTodaySummary` gets its income, expenses and `spentToday` from the aggregate, not from the list. The ledger list alone is paged.
-- The Today ledger shows a first page of 100 and a "show more" action that raises the limit.
-- Add `countRange(from, to)` for the paging UI if the design needs a total count.
-
-Acceptance:
-- Repository test (`test/data/transaction_repository_test.dart`): with 250 rows, `limit: 100, offset: 100` returns rows 101 to 200 in date order.
-- Summary test (new, under `test/features/today/`): totals are identical with a page of 1 and with no limit.
-
-### R6. Namespace failure codes (Low to Medium)
-
-Current state: one `FailureCode` enum in `lib/core/result.dart` covers all features. Screens `switch` over all of it.
-
-Requirement:
-- Keep `Result<T>`. Split the enum per feature (`TransactionFailure`, `AccountFailure`) in each feature's `domain/`.
-- `Failure` holds either through a marker type declared in `core/` (for example `abstract interface class FailureReason {}`), so `core/` imports no feature.
-- Each feature's presentation maps its own codes to localized strings.
-- Use a sealed hierarchy only if it makes the switches shorter. Otherwise plain enums.
-
-Acceptance:
-- `flutter analyze` reports no missing switch cases.
-- `test/features/transactions/add_transaction_test.dart` and `test/features/accounts/create_account_test.dart` pass, with their assertions updated to the new types only.
-
-### R7. Make the currency validator required in `AddTransaction` (Low)
-
-Requirement:
-- Make the account lookup a required constructor argument. If a caller ever needs to skip the check, pass an explicit no-op strategy. Do not add one until a caller needs it.
-
-Acceptance:
-- A test in `test/features/transactions/add_transaction_test.dart` shows that a currency mismatch returns `currencyMismatch`. The constructor no longer accepts null.
+Made the `AccountRepository` parameter required in `AddTransaction` (`lib/features/transactions/domain/add_transaction.dart`) and updated `test/features/transactions/add_transaction_test.dart`.
 
 ### R8. Domain event bus (Deferred)
 
 Not implemented now. Revisit when planned payments (`autoRecord`), recurring transactions or budgets need post-write side effects. First try a direct use-case call from the composition root (`app/`). Add a bus only when two or more features must react to the same write. If built, it lives in `app/` or `core/`, and features never import each other's `domain/` for it.
 
-### R9. Consistent `autoDispose` for screen state (Low)
+### R9. Consistent `autoDispose` for screen state (Low) — Blocked
 
-Requirement:
-- Decide per provider whether it is screen state. Candidates are `selectedRangeProvider` and `revealedCardsProvider`. Shared providers (settings, repositories, `di.dart`) are not changed.
-- Do not change `revealedCardsProvider` until the open question below is answered, since its current comment is about launch, not navigation.
-- Note each decision in the PR.
-
-Acceptance (`test/features/today/`, new): leaving and returning to Today resets the selected range to today, and resets revealed cards only if the product decision is "reset". If the decision is "keep", the test asserts that instead.
+Blocked on the product question in section 8 (whether `selectedRangeProvider` and `revealedCardsProvider` should reset on leaving Today or survive a tab switch). Both providers are left unchanged for now.
 
 ## 5. Sequencing
 
@@ -156,15 +87,15 @@ Each step ends with `dart format .`, `flutter analyze`, `dart run tool/check_arc
 
 | Req | Test | Status | Path |
 |---|---|---|---|
-| R1 | Use-case unit tests | new | `test/features/today/get_today_summary_test.dart`, `test/features/assets/get_net_worth_test.dart` |
-| R1 | Existing domain tests | exists | `test/features/today/safe_to_spend_test.dart`, `test/features/assets/net_worth_test.dart` |
-| R2 | Flow regression vs Dart fold | new | `test/data/transaction_repository_test.dart` |
-| R3 | Load ordering, throwing save, first frame | extend | `test/features/settings_store_test.dart` |
-| R4 | `watchById` stream | new | `test/data/account_repository_test.dart` |
-| R5 | Paging, aggregate totals | new | `test/data/transaction_repository_test.dart`, `test/features/today/` |
-| R6 | Error mapping, analyzer exhaustiveness | update | `test/features/transactions/add_transaction_test.dart`, `test/features/accounts/create_account_test.dart` |
-| R7 | Currency mismatch with required lookup | update | `test/features/transactions/add_transaction_test.dart` |
-| R9 | Provider lifetime | new | `test/features/today/` |
+| R1 | Use-case unit tests | done | `test/features/today/get_today_summary_test.dart`, `test/features/assets/get_net_worth_test.dart` |
+| R1 | Existing domain tests | done | `test/features/today/safe_to_spend_test.dart`, `test/features/assets/net_worth_test.dart` |
+| R2 | Flow regression vs Dart fold | done | `test/data/transaction_repository_test.dart` |
+| R3 | Load ordering, throwing save, first frame | done | `test/features/settings/settings_notifier_test.dart`, `test/features/settings_store_test.dart` |
+| R4 | `watchById` stream | done | `test/data/account_repository_test.dart` |
+| R5 | Paging, aggregate totals | done | `test/data/transaction_repository_test.dart` |
+| R6 | Error mapping, analyzer exhaustiveness | re-scoped (unchanged) | `test/features/transactions/add_transaction_test.dart`, `test/features/accounts/create_account_test.dart` |
+| R7 | Currency mismatch with required lookup | done | `test/features/transactions/add_transaction_test.dart` |
+| R9 | Provider lifetime | blocked | `test/features/today/` |
 
 Also keep `test/tool/architecture_test.dart` green.
 

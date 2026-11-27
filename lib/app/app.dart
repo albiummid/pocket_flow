@@ -11,7 +11,7 @@ class PocketFlowApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final s = ref.watch(settingsProvider);
+    final s = ref.watch(currentSettingsProvider);
     final platform = s.uiStyle == UiStyle.cupertino
         ? TargetPlatform.iOS
         : TargetPlatform.android;

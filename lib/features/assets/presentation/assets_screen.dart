@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/app/di.dart';
 import 'package:pocket_flow/core/formatting.dart';
 import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/design/app_icons.dart';
@@ -12,7 +13,6 @@ import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
 import 'package:pocket_flow/features/accounts/presentation/account_providers.dart';
-import 'package:pocket_flow/features/assets/domain/net_worth.dart';
 import 'package:pocket_flow/features/jewelry/presentation/jewelry_providers.dart';
 import 'package:pocket_flow/features/loans/presentation/loan_providers.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
@@ -46,7 +46,7 @@ class AssetsScreen extends ConsumerWidget {
                   !i.account.archived && i.account.type == AccountType.savings,
             )
             .toList();
-        final worth = computeNetWorth(
+        final worth = ref.read(getNetWorthProvider)(
           spendable: spendableTotal(items, base),
           cardDues: creditCardDues(items, base),
           savings: savings,

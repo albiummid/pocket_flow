@@ -22,7 +22,7 @@ class CustomizeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    final s = ref.watch(settingsProvider);
+    final s = ref.watch(currentSettingsProvider);
     final fmt = ref.watch(amountFormatProvider);
     final notifier = ref.read(settingsProvider.notifier);
 
@@ -145,7 +145,7 @@ class CustomizeScreen extends ConsumerWidget {
                   ),
                   Pressable(
                     radius: 0,
-                    onTap: () => notifier.update(
+                    onTap: () => notifier.change(
                       (cur) => cur.copyWith(
                         theme: switch (cur.theme) {
                           ThemePreference.auto => ThemePreference.light,
@@ -198,7 +198,7 @@ class CustomizeScreen extends ConsumerWidget {
                     subtitle: l10n.customizePureBlackSub,
                     value: s.pureBlack,
                     onChanged: (v) =>
-                        notifier.update((cur) => cur.copyWith(pureBlack: v)),
+                        notifier.change((cur) => cur.copyWith(pureBlack: v)),
                   ),
                   Container(
                     padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
@@ -221,7 +221,7 @@ class CustomizeScreen extends ConsumerWidget {
                                 classic: true,
                                 selected:
                                     s.iconStyle == CategoryIconStyle.classic,
-                                onTap: () => notifier.update(
+                                onTap: () => notifier.change(
                                   (cur) => cur.copyWith(
                                     iconStyle: CategoryIconStyle.classic,
                                   ),
@@ -235,7 +235,7 @@ class CustomizeScreen extends ConsumerWidget {
                                 classic: false,
                                 selected:
                                     s.iconStyle == CategoryIconStyle.simple,
-                                onTap: () => notifier.update(
+                                onTap: () => notifier.change(
                                   (cur) => cur.copyWith(
                                     iconStyle: CategoryIconStyle.simple,
                                   ),
@@ -274,7 +274,7 @@ class CustomizeScreen extends ConsumerWidget {
                                   selected: activeAccent == color.toARGB32(),
                                   excludeSemantics: true,
                                   child: GestureDetector(
-                                    onTap: () => notifier.update(
+                                    onTap: () => notifier.change(
                                       (cur) => cur.copyWith(
                                         accentArgb: color.toARGB32(),
                                       ),
@@ -317,7 +317,7 @@ class CustomizeScreen extends ConsumerWidget {
                                 selected: activeAccent == color.toARGB32(),
                                 excludeSemantics: true,
                                 child: GestureDetector(
-                                  onTap: () => notifier.update(
+                                  onTap: () => notifier.change(
                                     (cur) => cur.copyWith(
                                       accentArgb: color.toARGB32(),
                                     ),
@@ -345,13 +345,13 @@ class CustomizeScreen extends ConsumerWidget {
                     subtitle: l10n.customizeLedgerLinesSub,
                     value: s.ledgerLines,
                     onChanged: (v) =>
-                        notifier.update((cur) => cur.copyWith(ledgerLines: v)),
+                        notifier.change((cur) => cur.copyWith(ledgerLines: v)),
                   ),
                   _CustomSwitchRow(
                     title: l10n.customizeShowPaisa,
                     subtitle: l10n.customizeShowPaisaSub,
                     value: s.minorDisplay == MinorDisplay.always,
-                    onChanged: (v) => notifier.update(
+                    onChanged: (v) => notifier.change(
                       (cur) => cur.copyWith(
                         minorDisplay: v
                             ? MinorDisplay.always
@@ -388,7 +388,7 @@ class CustomizeScreen extends ConsumerWidget {
                               _SegmentButton(
                                 label: '1,00,000',
                                 selected: s.numberStyle == NumberStyle.lakh,
-                                onTap: () => notifier.update(
+                                onTap: () => notifier.change(
                                   (cur) => cur.copyWith(
                                     numberStyle: NumberStyle.lakh,
                                   ),
@@ -398,7 +398,7 @@ class CustomizeScreen extends ConsumerWidget {
                                 label: '100,000',
                                 selected:
                                     s.numberStyle == NumberStyle.international,
-                                onTap: () => notifier.update(
+                                onTap: () => notifier.change(
                                   (cur) => cur.copyWith(
                                     numberStyle: NumberStyle.international,
                                   ),
@@ -432,7 +432,7 @@ class CustomizeScreen extends ConsumerWidget {
                                 subtitle: l10n.customizeClassicSub,
                                 selected:
                                     s.moneyTabStyle == MoneyTabStyle.classic,
-                                onTap: () => notifier.update(
+                                onTap: () => notifier.change(
                                   (cur) => cur.copyWith(
                                     moneyTabStyle: MoneyTabStyle.classic,
                                   ),
@@ -446,7 +446,7 @@ class CustomizeScreen extends ConsumerWidget {
                                 subtitle: l10n.customizeModernSub,
                                 selected:
                                     s.moneyTabStyle == MoneyTabStyle.modern,
-                                onTap: () => notifier.update(
+                                onTap: () => notifier.change(
                                   (cur) => cur.copyWith(
                                     moneyTabStyle: MoneyTabStyle.modern,
                                   ),
@@ -481,7 +481,7 @@ class CustomizeScreen extends ConsumerWidget {
                                       label: l10n.customizeLayoutBento,
                                       selected:
                                           s.modernLayout == ModernLayout.bento,
-                                      onTap: () => notifier.update(
+                                      onTap: () => notifier.change(
                                         (cur) => cur.copyWith(
                                           modernLayout: ModernLayout.bento,
                                         ),
@@ -491,7 +491,7 @@ class CustomizeScreen extends ConsumerWidget {
                                       label: l10n.customizeLayoutStack,
                                       selected:
                                           s.modernLayout == ModernLayout.stack,
-                                      onTap: () => notifier.update(
+                                      onTap: () => notifier.change(
                                         (cur) => cur.copyWith(
                                           modernLayout: ModernLayout.stack,
                                         ),
@@ -501,7 +501,7 @@ class CustomizeScreen extends ConsumerWidget {
                                       label: l10n.customizeLayoutMixed,
                                       selected:
                                           s.modernLayout == ModernLayout.mixed,
-                                      onTap: () => notifier.update(
+                                      onTap: () => notifier.change(
                                         (cur) => cur.copyWith(
                                           modernLayout: ModernLayout.mixed,
                                         ),

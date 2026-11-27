@@ -4,36 +4,45 @@ import 'package:pocket_flow/core/formatting.dart';
 import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 
-class SettingsNotifier extends Notifier<AppSettings> {
+/// Loads the saved settings once, then applies changes in order.
+///
+/// Every change waits for the load to finish first, so a change made during
+/// startup is applied on top of the saved values instead of being lost.
+class SettingsNotifier extends AsyncNotifier<AppSettings> {
   @override
-  AppSettings build() {
-    final initial = const AppSettings();
-    Future.microtask(() => _load(initial));
-    return initial;
+  Future<AppSettings> build() => ref.read(settingsStoreProvider).load();
+
+  /// Applies [change] in memory at once, then saves it. A failed save is
+  /// rethrown so the caller can show it; the in-memory value stays applied.
+  Future<void> change(AppSettings Function(AppSettings current) edit) async {
+    final current = await _loaded();
+    final next = edit(current);
+    state = AsyncData(next);
+    await ref.read(settingsStoreProvider).save(next);
   }
 
-  Future<void> _load(AppSettings initial) async {
+  Future<AppSettings> _loaded() async {
     try {
-      final saved = await ref.read(settingsStoreProvider).load();
-      // Keep any change made while loading.
-      if (ref.mounted && identical(state, initial)) state = saved;
+      return await future;
     } on Object {
-      // Defaults stay; settings are never worth crashing for.
+      // A failed load leaves the defaults in place.
+      return const AppSettings();
     }
-  }
-
-  void update(AppSettings Function(AppSettings current) change) {
-    state = change(state);
-    ref.read(settingsStoreProvider).save(state).ignore();
   }
 }
 
-final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(
+final settingsProvider = AsyncNotifierProvider<SettingsNotifier, AppSettings>(
   SettingsNotifier.new,
 );
 
+/// The settings for synchronous readers. Defaults until the first load
+/// completes, so the first frame always renders.
+final currentSettingsProvider = Provider<AppSettings>(
+  (ref) => ref.watch(settingsProvider).value ?? const AppSettings(),
+);
+
 final amountFormatProvider = Provider<AmountFormat>((ref) {
-  final s = ref.watch(settingsProvider);
+  final s = ref.watch(currentSettingsProvider);
   return AmountFormat(
     style: s.numberStyle,
     minor: s.minorDisplay,
@@ -42,5 +51,5 @@ final amountFormatProvider = Provider<AmountFormat>((ref) {
 });
 
 final baseCurrencyProvider = Provider<Currency>(
-  (ref) => Currency.byCode(ref.watch(settingsProvider).baseCurrencyCode),
+  (ref) => Currency.byCode(ref.watch(currentSettingsProvider).baseCurrencyCode),
 );

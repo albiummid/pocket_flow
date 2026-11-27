@@ -36,8 +36,9 @@ class TodayLedger extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final limit = ref.watch(ledgerLimitProvider);
     final rows = ref.watch(
-      rangeLedgerProvider((start: range.start, end: range.end)),
+      rangeLedgerProvider((start: range.start, end: range.end, limit: limit)),
     );
     final accounts = {
       for (final a in ref.watch(accountsProvider).value ?? const <Account>[])
@@ -76,6 +77,9 @@ class TodayLedger extends ConsumerWidget {
           byDay.putIfAbsent(tx.occurredAt.startOfDay, () => []).add(tx);
         }
         final days = byDay.keys.toList()..sort((a, b) => b.compareTo(a));
+        // A full page may cut the oldest day short, so that day's total would
+        // be wrong and is left out until every row is loaded.
+        final hasMore = txs.length == limit;
         return ListView(
           padding: padding,
           children: [
@@ -90,6 +94,11 @@ class TodayLedger extends ConsumerWidget {
                   ..sort((a, b) => b.occurredAt.compareTo(a.occurredAt))),
                 accounts: accounts,
                 cats: cats,
+                partial: hasMore && day == days.last,
+              ),
+            if (hasMore)
+              _ShowMoreButton(
+                onTap: () => ref.read(ledgerLimitProvider.notifier).showMore(),
               ),
           ],
         );
@@ -105,6 +114,7 @@ class _DayGroup extends ConsumerWidget {
     required this.txs,
     required this.accounts,
     required this.cats,
+    this.partial = false,
   });
 
   final DateTime day;
@@ -112,6 +122,9 @@ class _DayGroup extends ConsumerWidget {
   final List<Transaction> txs;
   final Map<String, Account> accounts;
   final Map<String, Category> cats;
+
+  /// True when the page may not hold every row of this day.
+  final bool partial;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -145,8 +158,8 @@ class _DayGroup extends ConsumerWidget {
         TransactionKind.transfer => net,
       };
     }
-    final total = allVisible
-        ? '${net.isNegative ? '−' : '+'}${fmt.format(net.abs())}'
+    final total = allVisible && !partial
+        ? '${net.isNegative ? 'âˆ’' : '+'}${fmt.format(net.abs())}'
         : maskedAmount(base);
 
     return Padding(
@@ -203,7 +216,7 @@ class _TxCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
-    final settings = ref.watch(settingsProvider);
+    final settings = ref.watch(currentSettingsProvider);
     final bangla = settings.languageCode == 'bn';
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toString();
@@ -224,7 +237,9 @@ class _TxCard extends ConsumerWidget {
         ? AppIcon.swap
         : (isIncome ? AppIcon.arrowDown : AppIcon.arrowUp);
 
-    final hide = ref.watch(settingsProvider.select((s) => s.hideAmounts));
+    final hide = ref.watch(
+      currentSettingsProvider.select((s) => s.hideAmounts),
+    );
     final visible = ref.watch(amountVisibleProvider(id));
 
     return Semantics(
@@ -322,6 +337,42 @@ class _TxCard extends ConsumerWidget {
                 ],
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Loads the next page of the Today ledger.
+class _ShowMoreButton extends StatelessWidget {
+  const _ShowMoreButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Pressable(
+        radius: 14,
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: kMinTapTarget),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: c.card,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: c.line),
+          ),
+          child: Text(
+            l10n.showMore,
+            style: context.type.meta.copyWith(
+              fontWeight: FontWeight.w600,
+              color: c.primaryText,
+            ),
           ),
         ),
       ),
@@ -471,7 +522,7 @@ class _AccountPill extends StatelessWidget {
           const SizedBox(width: 6),
           Flexible(
             child: Text(
-              to == null ? account.name : '${account.name} → ${to!.name}',
+              to == null ? account.name : '${account.name} â†’ ${to!.name}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: context.type.label.copyWith(

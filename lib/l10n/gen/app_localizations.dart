@@ -200,6 +200,12 @@ abstract class AppLocalizations {
   /// **'Nothing recorded for this day yet.'**
   String get noTransactions;
 
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
   /// No description provided for @newExpense.
   ///
   /// In en, this message translates to:

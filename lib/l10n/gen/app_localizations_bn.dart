@@ -63,6 +63,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get noTransactions => 'এই দিনে এখনো কিছু লেখা হয়নি।';
 
   @override
+  String get showMore => 'আরও দেখুন';
+
+  @override
   String get newExpense => 'নতুন খরচ';
 
   @override

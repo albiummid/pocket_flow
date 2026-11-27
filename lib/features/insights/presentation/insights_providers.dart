@@ -16,7 +16,13 @@ final monthlyInsightsProvider = Provider<InsightsReport>((ref) {
   final monthEnd = DateTime(now.year, now.month + 1);
   final txs =
       ref
-          .watch(rangeLedgerProvider((start: monthStart, end: monthEnd)))
+          .watch(
+            rangeLedgerProvider((
+              start: monthStart,
+              end: monthEnd,
+              limit: null,
+            )),
+          )
           .value ??
       const <Transaction>[];
   final categories = ref.watch(categoriesProvider).value ?? const <Category>[];

@@ -35,16 +35,17 @@ final class AddTransaction {
     required this._repository,
     required this._clock,
     required this._newId,
-    this._accounts,
+    required this._accounts,
   });
 
   final TransactionRepository _repository;
   final Clock _clock;
   final String Function() _newId;
 
-  /// When given, the amount's currency must match the account(s) it touches.
-  /// (Cross-currency transfers need an explicit rate and are not supported.)
-  final AccountRepository? _accounts;
+  /// The amount's currency must match the account(s) it touches. Required, so
+  /// no caller can skip the check by omission. (Cross-currency transfers need
+  /// an explicit rate and are not supported.)
+  final AccountRepository _accounts;
 
   Future<Result<Transaction>> call(AddTransactionInput input) async {
     if (!input.amount.isPositive) {
@@ -61,15 +62,12 @@ final class AddTransaction {
       }
     }
 
-    final accounts = _accounts;
-    if (accounts != null) {
-      final ids = [input.accountId, if (isTransfer) input.toAccountId!];
-      for (final id in ids) {
-        final account = await accounts.byId(id);
-        if (account != null &&
-            account.currencyCode != input.amount.currency.code) {
-          return const Err(Failure(FailureCode.currencyMismatch));
-        }
+    final ids = [input.accountId, if (isTransfer) input.toAccountId!];
+    for (final id in ids) {
+      final account = await _accounts.byId(id);
+      if (account != null &&
+          account.currencyCode != input.amount.currency.code) {
+        return const Err(Failure(FailureCode.currencyMismatch));
       }
     }
 

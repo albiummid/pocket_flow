@@ -30,7 +30,7 @@ class _MenuContent extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    final settings = ref.watch(settingsProvider);
+    final settings = ref.watch(currentSettingsProvider);
     final base = ref.watch(baseCurrencyProvider);
     final isDark = c.brightness == Brightness.dark;
 
@@ -182,7 +182,7 @@ class _MenuContent extends ConsumerWidget {
                   value: isDark,
                   onChanged: (v) => ref
                       .read(settingsProvider.notifier)
-                      .update(
+                      .change(
                         (s) => s.copyWith(
                           theme: v
                               ? ThemePreference.dark
@@ -195,7 +195,7 @@ class _MenuContent extends ConsumerWidget {
                   value: settings.uiStyle == UiStyle.cupertino,
                   onChanged: (v) => ref
                       .read(settingsProvider.notifier)
-                      .update(
+                      .change(
                         (s) => s.copyWith(
                           uiStyle: v ? UiStyle.cupertino : UiStyle.material,
                         ),
@@ -206,21 +206,21 @@ class _MenuContent extends ConsumerWidget {
                   value: settings.hideAmounts,
                   onChanged: (v) => ref
                       .read(settingsProvider.notifier)
-                      .update((s) => s.copyWith(hideAmounts: v)),
+                      .change((s) => s.copyWith(hideAmounts: v)),
                 ),
                 _SwitchRow(
                   label: l10n.menuNavLabelSelectedOnly,
                   value: settings.navLabelSelectedOnly,
                   onChanged: (v) => ref
                       .read(settingsProvider.notifier)
-                      .update((s) => s.copyWith(navLabelSelectedOnly: v)),
+                      .change((s) => s.copyWith(navLabelSelectedOnly: v)),
                 ),
                 _SwitchRow(
                   label: l10n.menuClassicMoneyView,
                   value: settings.moneyTabStyle == MoneyTabStyle.classic,
                   onChanged: (v) => ref
                       .read(settingsProvider.notifier)
-                      .update(
+                      .change(
                         (s) => s.copyWith(
                           moneyTabStyle: v
                               ? MoneyTabStyle.classic
@@ -245,7 +245,7 @@ class _MenuContent extends ConsumerWidget {
                           value: l10n.languageName,
                           onTap: () => ref
                               .read(settingsProvider.notifier)
-                              .update(
+                              .change(
                                 (s) => s.copyWith(
                                   languageCode: s.languageCode == 'bn'
                                       ? 'en'

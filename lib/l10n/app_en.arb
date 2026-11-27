@@ -17,6 +17,7 @@
   "free": "Free",
   "ledger": "Ledger",
   "noTransactions": "Nothing recorded for this day yet.",
+  "showMore": "Show more",
   "newExpense": "New expense",
   "newIncome": "New income",
   "newTransfer": "New transfer",

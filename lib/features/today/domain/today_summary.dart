@@ -1,7 +1,7 @@
 import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
 import 'package:pocket_flow/features/today/domain/safe_to_spend.dart';
-import 'package:pocket_flow/features/transactions/domain/transaction.dart';
+import 'package:pocket_flow/features/transactions/domain/flow_totals.dart';
 
 final class TodaySummary {
   const TodaySummary({
@@ -33,21 +33,19 @@ final class TodaySummary {
 
 /// Everything the Today hero and the two cards show.
 ///
+/// [range] covers the selected days and [spentToday] is today's expenses. Both
+/// come from whole-range sums, so a paged ledger never changes them.
+///
 /// Placeholders until their features exist: nothing is reserved yet, there
 /// are no planned bills, and next income is assumed on the 1st of next month.
 TodaySummary buildTodaySummary({
   required List<AccountWithBalance> balances,
-  required List<Transaction> selectedRange,
-  required List<Transaction> today,
+  required FlowTotals range,
+  required Money spentToday,
   required bool isToday,
   required Currency base,
   required DateTime now,
 }) {
-  Money sum(List<Transaction> txs, TransactionKind kind) => Money.sum(
-    txs.where((t) => t.kind == kind && t.currency == base).map((t) => t.amount),
-    base,
-  );
-
   final balance = spendableTotal(balances, base);
   final reserved = Money.zero(base);
   final free = balance - reserved;
@@ -65,13 +63,13 @@ TodaySummary buildTodaySummary({
     balance: balance,
     reserved: reserved,
     free: free,
-    income: sum(selectedRange, TransactionKind.income),
-    expenses: sum(selectedRange, TransactionKind.expense),
+    income: range.income,
+    expenses: range.expense,
     safe: computeSafeToSpend(
       free: free,
       billsBeforeNextIncome: Money.zero(base),
       daysUntilNextIncome: daysLeft,
-      spentToday: sum(today, TransactionKind.expense),
+      spentToday: spentToday,
     ),
     isToday: isToday,
   );

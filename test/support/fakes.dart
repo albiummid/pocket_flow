@@ -48,6 +48,9 @@ class InMemoryAccountRepository implements AccountRepository {
       _live(_changes, () => _items.values.toList());
 
   @override
+  Stream<Account?> watchById(String id) => _live(_changes, () => _items[id]);
+
+  @override
   Future<Account?> byId(String id) async => _items[id];
 
   @override
@@ -96,8 +99,10 @@ class InMemoryTransactionRepository implements TransactionRepository {
   @override
   Stream<List<Transaction>> watchRange(
     DateTime fromInclusive,
-    DateTime toExclusive,
-  ) {
+    DateTime toExclusive, {
+    int? limit,
+    int? offset,
+  }) {
     return _live(_changes, () {
       final list =
           items
@@ -108,7 +113,31 @@ class InMemoryTransactionRepository implements TransactionRepository {
               )
               .toList()
             ..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
-      return list;
+      final start = (offset ?? 0).clamp(0, list.length);
+      final end = limit == null
+          ? list.length
+          : (start + limit).clamp(start, list.length);
+      return list.sublist(start, end);
+    });
+  }
+
+  @override
+  Stream<Map<TransactionKind, int>> watchSumRangeMinor(
+    DateTime fromInclusive,
+    DateTime toExclusive, {
+    required String currencyCode,
+  }) {
+    return _live(_changes, () {
+      final sums = <TransactionKind, int>{};
+      for (final t in items) {
+        if (t.occurredAt.isBefore(fromInclusive) ||
+            !t.occurredAt.isBefore(toExclusive) ||
+            t.currencyCode != currencyCode) {
+          continue;
+        }
+        sums[t.kind] = (sums[t.kind] ?? 0) + t.amountMinor;
+      }
+      return sums;
     });
   }
 

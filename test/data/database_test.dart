@@ -89,6 +89,7 @@ void main() {
       final before = spendableTotal(await balances(), bdt);
       final add = AddTransaction(
         repository: txs,
+        accounts: accounts,
         clock: FixedClock(today),
         newId: () => 'tx_new',
       );
@@ -116,6 +117,7 @@ void main() {
       final before = spendableTotal(await balances(), bdt);
       final add = AddTransaction(
         repository: txs,
+        accounts: accounts,
         clock: FixedClock(today),
         newId: () => 'tx_t',
       );
@@ -161,6 +163,7 @@ void main() {
   test('foreign keys are enforced: a transaction cannot point at a missing account', () async {
     final add = AddTransaction(
       repository: txs,
+      accounts: accounts,
       clock: FixedClock(today),
       newId: () => 'tx_bad',
     );

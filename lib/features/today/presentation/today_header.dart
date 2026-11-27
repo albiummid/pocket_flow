@@ -57,7 +57,7 @@ class TodayHeader extends ConsumerWidget {
     final c = context.colors;
     final now = ref.watch(clockProvider).now();
     final range = ref.watch(selectedRangeProvider);
-    final bangla = ref.watch(settingsProvider).languageCode == 'bn';
+    final bangla = ref.watch(currentSettingsProvider).languageCode == 'bn';
     final label = rangeLabel(
       range: range,
       now: now,

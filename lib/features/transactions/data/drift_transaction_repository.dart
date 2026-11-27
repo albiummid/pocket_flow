@@ -11,16 +11,58 @@ final class DriftTransactionRepository implements TransactionRepository {
   @override
   Stream<List<Transaction>> watchRange(
     DateTime fromInclusive,
-    DateTime toExclusive,
-  ) {
+    DateTime toExclusive, {
+    int? limit,
+    int? offset,
+  }) {
     final query = _db.select(_db.transactions)
       ..where(
         (t) =>
             t.occurredAt.isBiggerOrEqualValue(fromInclusive) &
             t.occurredAt.isSmallerThanValue(toExclusive),
       )
-      ..orderBy([(t) => OrderingTerm.desc(t.occurredAt)]);
+      ..orderBy([
+        (t) => OrderingTerm.desc(t.occurredAt),
+        (t) => OrderingTerm.desc(t.id),
+      ]);
+    // SQLite treats LIMIT -1 as no limit, so an offset alone still works.
+    if (limit != null || offset != null) {
+      query.limit(limit ?? -1, offset: offset);
+    }
     return query.watch().map((rows) => rows.map(_toDomain).toList());
+  }
+
+  /// Totals per kind, summed in SQLite over the whole range so a paged list
+  /// never changes them.
+  @override
+  Stream<Map<TransactionKind, int>> watchSumRangeMinor(
+    DateTime fromInclusive,
+    DateTime toExclusive, {
+    required String currencyCode,
+  }) {
+    return _db
+        .customSelect(
+          '''
+          SELECT kind, SUM(amount_minor) AS total
+          FROM transactions
+          WHERE occurred_at >= ?1 AND occurred_at < ?2 AND currency_code = ?3
+          GROUP BY kind
+          ''',
+          variables: [
+            Variable.withDateTime(fromInclusive),
+            Variable.withDateTime(toExclusive),
+            Variable.withString(currencyCode),
+          ],
+          readsFrom: {_db.transactions},
+        )
+        .watch()
+        .map(
+          (rows) => {
+            for (final r in rows)
+              TransactionKind.values.byName(r.read<String>('kind')): r
+                  .read<int>('total'),
+          },
+        );
   }
 
   @override
@@ -41,29 +83,46 @@ final class DriftTransactionRepository implements TransactionRepository {
     return row == null ? null : _toDomain(row);
   }
 
-  /// Folds every transaction in Dart. Fine for a personal ledger; if it ever
-  /// shows up in a profile, move it into a SQL view.
+  /// Net flow per account, aggregated in SQLite so only the result set is
+  /// read on each change, not every row.
+  ///
+  /// Outflows (expense, transfer source) are negative, income is positive.
+  /// A transfer adds to `to_account_id`. The inner union produces one partial
+  /// sum per account and direction; the outer `GROUP BY` merges them so each
+  /// account appears once.
   ///
   /// Transfers assume both accounts share a currency. A cross-currency
   /// transfer needs a stored destination amount (add `toAmountMinor`).
+  /// Regression-tested against the original Dart fold in
+  /// `test/data/transaction_repository_test.dart`.
   @override
   Stream<Map<String, int>> watchNetFlowMinorByAccount() {
-    return _db.select(_db.transactions).watch().map((rows) {
-      final flow = <String, int>{};
-      for (final r in rows) {
-        switch (TransactionKind.values.byName(r.kind)) {
-          case TransactionKind.income:
-            flow[r.accountId] = (flow[r.accountId] ?? 0) + r.amountMinor;
-          case TransactionKind.expense:
-            flow[r.accountId] = (flow[r.accountId] ?? 0) - r.amountMinor;
-          case TransactionKind.transfer:
-            flow[r.accountId] = (flow[r.accountId] ?? 0) - r.amountMinor;
-            final to = r.toAccountId;
-            if (to != null) flow[to] = (flow[to] ?? 0) + r.amountMinor;
-        }
-      }
-      return flow;
-    });
+    return _db
+        .customSelect(
+          '''
+          SELECT account_id AS id, SUM(flow) AS flow
+          FROM (
+            SELECT account_id,
+                   SUM(CASE WHEN kind = 'income' THEN amount_minor
+                            ELSE -amount_minor END) AS flow
+            FROM transactions
+            GROUP BY account_id
+            UNION ALL
+            SELECT to_account_id, SUM(amount_minor)
+            FROM transactions
+            WHERE kind = 'transfer' AND to_account_id IS NOT NULL
+            GROUP BY to_account_id
+          )
+          GROUP BY account_id
+          ''',
+          readsFrom: {_db.transactions},
+        )
+        .watch()
+        .map(
+          (rows) => {
+            for (final r in rows) r.read<String>('id'): r.read<int>('flow'),
+          },
+        );
   }
 
   @override

@@ -28,7 +28,7 @@ final budgetProgressProvider =
       final monthEnd = DateTime(now.year, now.month + 1, 0);
       final budgets = ref.watch(budgetsProvider);
       final txs = ref.watch(
-        rangeLedgerProvider((start: monthStart, end: monthEnd)),
+        rangeLedgerProvider((start: monthStart, end: monthEnd, limit: null)),
       );
       if (budgets.hasError) {
         return AsyncError(budgets.error!, budgets.stackTrace!);

@@ -36,7 +36,9 @@ class _MoneyScreenState extends ConsumerState<MoneyScreen> {
     final c = context.colors;
     final fmt = ref.watch(amountFormatProvider);
     final base = ref.watch(baseCurrencyProvider);
-    final tabStyle = ref.watch(settingsProvider.select((s) => s.moneyTabStyle));
+    final tabStyle = ref.watch(
+      currentSettingsProvider.select((s) => s.moneyTabStyle),
+    );
     final balances = ref.watch(balancesProvider);
 
     return balances.when(

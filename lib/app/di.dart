@@ -12,6 +12,7 @@ import 'package:pocket_flow/data/database/connection.dart';
 import 'package:pocket_flow/features/accounts/data/drift_account_repository.dart';
 import 'package:pocket_flow/features/accounts/domain/account_repository.dart';
 import 'package:pocket_flow/features/accounts/domain/create_account.dart';
+import 'package:pocket_flow/features/assets/domain/get_net_worth.dart';
 import 'package:pocket_flow/features/categories/data/drift_category_repository.dart';
 import 'package:pocket_flow/features/categories/domain/category_repository.dart';
 import 'package:pocket_flow/features/import_export/data/drift_backup_repository.dart';
@@ -31,12 +32,19 @@ import 'package:pocket_flow/features/settings/data/file_settings_store.dart';
 import 'package:pocket_flow/features/settings/domain/settings_store.dart';
 import 'package:pocket_flow/features/speed_entry/data/drift_buying_list_repository.dart';
 import 'package:pocket_flow/features/speed_entry/domain/buying_list_repository.dart';
+import 'package:pocket_flow/features/today/domain/get_today_summary.dart';
 import 'package:pocket_flow/features/transactions/data/drift_transaction_repository.dart';
 import 'package:pocket_flow/features/transactions/domain/add_transaction.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction_repository.dart';
 import 'package:uuid/uuid.dart';
 
 final clockProvider = Provider<Clock>((_) => const SystemClock());
+
+final getTodaySummaryProvider = Provider<GetTodaySummary>(
+  (ref) => GetTodaySummary(clock: ref.watch(clockProvider)),
+);
+
+final getNetWorthProvider = Provider<GetNetWorth>((_) => const GetNetWorth());
 
 final settingsStoreProvider = Provider<SettingsStore>(
   (_) => FileSettingsStore(() async {

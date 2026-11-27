@@ -39,7 +39,9 @@ class RevealTap extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hide = ref.watch(settingsProvider.select((s) => s.hideAmounts));
+    final hide = ref.watch(
+      currentSettingsProvider.select((s) => s.hideAmounts),
+    );
     final l10n = AppLocalizations.of(context);
     final visible = ref.watch(amountVisibleProvider(id));
     return Semantics(
@@ -71,7 +73,9 @@ class CardEye extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final hide = ref.watch(settingsProvider.select((s) => s.hideAmounts));
+    final hide = ref.watch(
+      currentSettingsProvider.select((s) => s.hideAmounts),
+    );
     if (!hide) return const SizedBox.shrink();
     final visible = ref.watch(amountVisibleProvider(id));
     return AppIconView(
@@ -314,7 +318,7 @@ class FlowCard extends StatelessWidget {
   }
 }
 
-/// `Cashflow +৳ 12,000` under the two cards when a range is selected. Shown
+/// `Cashflow +à§³ 12,000` under the two cards when a range is selected. Shown
 /// only when both income and expenses are visible, since it gives both away.
 class CashflowLine extends ConsumerWidget {
   const CashflowLine({super.key, required this.summary});
@@ -331,7 +335,7 @@ class CashflowLine extends ConsumerWidget {
         ref.watch(amountVisibleProvider('exp'));
     final flow = summary.cashflow;
     final text = visible
-        ? '${flow.isNegative ? '−' : '+'}${fmt.format(flow.abs())}'
+        ? '${flow.isNegative ? 'âˆ’' : '+'}${fmt.format(flow.abs())}'
         : maskedAmount(flow.currency);
     return Text(
       l10n.cashflow(text),
@@ -490,7 +494,9 @@ class _DueBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final hide = ref.watch(settingsProvider.select((s) => s.hideAmounts));
+    final hide = ref.watch(
+      currentSettingsProvider.select((s) => s.hideAmounts),
+    );
     final visible = ref.watch(amountVisibleProvider(id));
     final base = ref.watch(baseCurrencyProvider);
     final fmt = ref.watch(amountFormatProvider);

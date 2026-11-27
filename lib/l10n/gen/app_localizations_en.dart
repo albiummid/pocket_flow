@@ -63,6 +63,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTransactions => 'Nothing recorded for this day yet.';
 
   @override
+  String get showMore => 'Show more';
+
+  @override
   String get newExpense => 'New expense';
 
   @override

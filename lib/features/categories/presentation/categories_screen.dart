@@ -53,7 +53,9 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
     final c = context.colors;
     final fmt = ref.watch(amountFormatProvider);
     final bangla = fmt.bangla;
-    final iconStyle = ref.watch(settingsProvider.select((s) => s.iconStyle));
+    final iconStyle = ref.watch(
+      currentSettingsProvider.select((s) => s.iconStyle),
+    );
     final base = ref.watch(baseCurrencyProvider);
     final now = ref.watch(clockProvider).now();
     final locale = Localizations.localeOf(context).toString();
@@ -73,7 +75,13 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
     final monthEnd = DateTime(now.year, now.month + 1);
     final txs =
         ref
-            .watch(rangeLedgerProvider((start: monthStart, end: monthEnd)))
+            .watch(
+              rangeLedgerProvider((
+                start: monthStart,
+                end: monthEnd,
+                limit: null,
+              )),
+            )
             .value ??
         const <Transaction>[];
     final budgets = ref.watch(budgetsProvider).value ?? const <Budget>[];

@@ -18,7 +18,7 @@ class AppShell extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
     final selectedLabelOnly = ref.watch(
-      settingsProvider.select((s) => s.navLabelSelectedOnly),
+      currentSettingsProvider.select((s) => s.navLabelSelectedOnly),
     );
     final items = [
       // Home sits in the middle, the most-used tab under the thumb.

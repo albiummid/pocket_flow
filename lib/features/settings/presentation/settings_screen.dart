@@ -19,7 +19,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    final s = ref.watch(settingsProvider);
+    final s = ref.watch(currentSettingsProvider);
     final base = ref.watch(baseCurrencyProvider);
     final version = ref.watch(currentAppVersionProvider);
     final categories =
@@ -116,7 +116,7 @@ class SettingsScreen extends ConsumerWidget {
                     trailing: l10n.languageName,
                     onTap: () => ref
                         .read(settingsProvider.notifier)
-                        .update(
+                        .change(
                           (cur) => cur.copyWith(
                             languageCode: cur.languageCode == 'bn'
                                 ? 'en'
@@ -138,7 +138,7 @@ class SettingsScreen extends ConsumerWidget {
                     value: s.hideAmounts,
                     onChanged: (v) => ref
                         .read(settingsProvider.notifier)
-                        .update((cur) => cur.copyWith(hideAmounts: v)),
+                        .change((cur) => cur.copyWith(hideAmounts: v)),
                   ),
                   const SizedBox(height: 18),
                   _SectionLabel(l10n.settingsGroupAutomation),

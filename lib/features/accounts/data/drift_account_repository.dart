@@ -16,6 +16,14 @@ final class DriftAccountRepository implements AccountRepository {
   }
 
   @override
+  Stream<Account?> watchById(String id) {
+    final query = _db.select(_db.accounts)..where((t) => t.id.equals(id));
+    return query.watchSingleOrNull().map(
+      (row) => row == null ? null : _toDomain(row),
+    );
+  }
+
+  @override
   Future<Account?> byId(String id) async {
     final row = await (_db.select(
       _db.accounts,
