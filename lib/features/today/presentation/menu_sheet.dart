@@ -132,6 +132,17 @@ class _MenuContent extends ConsumerWidget {
                       ),
                 ),
                 _SwitchRow(
+                  label: l10n.menuCupertinoStyle,
+                  value: settings.uiStyle == UiStyle.cupertino,
+                  onChanged: (v) => ref
+                      .read(settingsProvider.notifier)
+                      .update(
+                        (s) => s.copyWith(
+                          uiStyle: v ? UiStyle.cupertino : UiStyle.material,
+                        ),
+                      ),
+                ),
+                _SwitchRow(
                   label: l10n.menuHideAmounts,
                   value: settings.hideAmounts,
                   onChanged: (v) => ref

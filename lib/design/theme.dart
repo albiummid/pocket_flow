@@ -7,6 +7,7 @@ ThemeData buildAppTheme({
   required Brightness brightness,
   bool pureBlack = false,
   Color? accent,
+  TargetPlatform? platform,
 }) {
   var colors = brightness == Brightness.dark
       ? (pureBlack ? AppColors.darkPureBlack : AppColors.dark)
@@ -28,6 +29,7 @@ ThemeData buildAppTheme({
 
   return ThemeData(
     useMaterial3: true,
+    platform: platform,
     brightness: brightness,
     colorScheme: scheme,
     scaffoldBackgroundColor: colors.paper,

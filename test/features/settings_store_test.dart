@@ -26,6 +26,7 @@ void main() {
       theme: ThemePreference.dark,
       pureBlack: true,
       hideAmounts: true,
+      uiStyle: UiStyle.cupertino,
       accentArgb: 0xFF4338CA,
       numberStyle: NumberStyle.international,
       languageCode: 'bn',

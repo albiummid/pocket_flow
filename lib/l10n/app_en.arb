@@ -182,5 +182,6 @@
   },
   "amountsShownHint": "Amounts shown. Tap the card to hide them",
   "amountsHiddenHint": "Amounts hidden. Tap the card to show them",
-  "yesterday": "Yesterday"
+  "yesterday": "Yesterday",
+  "menuCupertinoStyle": "iOS style"
 }

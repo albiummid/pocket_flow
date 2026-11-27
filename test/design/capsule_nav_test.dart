@@ -1,0 +1,73 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/design/app_icons.dart';
+import 'package:pocket_flow/design/theme.dart';
+import 'package:pocket_flow/design/tokens.dart';
+import 'package:pocket_flow/design/widgets/capsule_nav.dart';
+
+void main() {
+  const items = [
+    CapsuleNavItem(label: 'Today', icon: AppIcon.tabToday),
+    CapsuleNavItem(label: 'Plan', icon: AppIcon.tabPlan),
+    CapsuleNavItem(label: 'Money', icon: AppIcon.bank),
+    CapsuleNavItem(label: 'Assets', icon: AppIcon.gem),
+  ];
+
+  // One theme object, so the app does not animate between two equal themes.
+  final theme = buildAppTheme(brightness: Brightness.light);
+  Widget bar(int index, ValueChanged<int> onSelect) => MaterialApp(
+    theme: theme,
+    home: Scaffold(
+      body: Align(
+        alignment: Alignment.bottomLeft,
+        child: SizedBox(
+          width: 300,
+          child: CapsuleNav(
+            items: items,
+            currentIndex: index,
+            onSelect: onSelect,
+          ),
+        ),
+      ),
+    ),
+  );
+
+  final pill = find.byWidgetPredicate(
+    (w) =>
+        w is DecoratedBox &&
+        w.decoration is BoxDecoration &&
+        (w.decoration as BoxDecoration).color == AppColors.light.navActivePill,
+  );
+
+  testWidgets('the pill slides between tabs instead of jumping', (
+    tester,
+  ) async {
+    int? picked;
+    await tester.pumpWidget(bar(0, (i) => picked = i));
+    final startX = tester.getTopLeft(pill).dx;
+
+    await tester.pumpWidget(bar(2, (i) => picked = i));
+    await tester.pump(const Duration(milliseconds: 90));
+    final midX = tester.getTopLeft(pill).dx;
+
+    await tester.pumpAndSettle();
+    final endX = tester.getTopLeft(pill).dx;
+
+    expect(endX, greaterThan(startX));
+    expect(midX, greaterThan(startX));
+    expect(midX, lessThan(endX)); // in motion, not teleported
+    expect(picked, isNull);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the pill sits under the selected tab and tabs still tap', (
+    tester,
+  ) async {
+    int? picked;
+    await tester.pumpWidget(bar(1, (i) => picked = i));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(pill).height, 48);
+    await tester.tap(find.bySemanticsLabel('Assets'));
+    expect(picked, 3);
+  });
+}

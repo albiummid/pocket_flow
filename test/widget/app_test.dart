@@ -6,6 +6,7 @@ import 'package:pocket_flow/app/di.dart';
 import 'package:pocket_flow/core/clock.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/categories/domain/category.dart';
+import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 
 import '../support/fakes.dart';
@@ -122,7 +123,9 @@ void main() {
 
     expect(find.bySemanticsLabel('Enter'), findsOneWidget); // sheet is open
     expect(find.text('Safe to spend today'), findsOneWidget); // Today behind
-    expect(find.byType(BackdropFilter), findsOneWidget); // blurred
+    // One blur: the dimmed screen behind the sheet (the nav is solid in
+    // Material style).
+    expect(find.byType(BackdropFilter), findsOneWidget);
   });
 
   testWidgets('closing the keypad returns to the tab you started from', (
@@ -234,6 +237,30 @@ void main() {
     // The 25 Nov bazar is outside this range.
     expect(find.text('Weekly bazar'), findsNothing);
     expect(find.text('Total balance'), findsOneWidget);
+  });
+
+  testWidgets('iOS style switches the platform look and frosts the nav', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    Future<TargetPlatform> platform() async =>
+        Theme.of(tester.element(find.text('Safe to spend today'))).platform;
+    expect(await platform(), TargetPlatform.android);
+    expect(find.byType(BackdropFilter), findsNothing); // solid nav
+
+    await tester.tap(find.bySemanticsLabel('Open menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('iOS style'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(settingsStore.saved.uiStyle, UiStyle.cupertino);
+    await tester.tapAt(const Offset(195, 820));
+    await tester.pumpAndSettle();
+
+    expect(await platform(), TargetPlatform.iOS);
+    expect(find.byType(BackdropFilter), findsOneWidget); // frosted nav
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the four tabs switch screens', (tester) async {

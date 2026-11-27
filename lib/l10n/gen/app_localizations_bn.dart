@@ -382,4 +382,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get yesterday => 'গতকাল';
+
+  @override
+  String get menuCupertinoStyle => 'আইওএস স্টাইল';
 }

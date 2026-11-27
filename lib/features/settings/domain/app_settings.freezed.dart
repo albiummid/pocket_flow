@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$AppSettings {
 
  ThemePreference get theme; bool get pureBlack;/// Masks every amount until its card is tapped.
- bool get hideAmounts;/// ARGB of a user-chosen accent; null means the default crimson.
+ bool get hideAmounts; UiStyle get uiStyle;/// ARGB of a user-chosen accent; null means the default crimson.
  int? get accentArgb; CategoryIconStyle get iconStyle; bool get ledgerLines; MinorDisplay get minorDisplay; NumberStyle get numberStyle; MoneyTabStyle get moneyTabStyle; ModernLayout get modernLayout; String get languageCode; String get baseCurrencyCode;
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
@@ -29,20 +29,20 @@ $AppSettingsCopyWith<AppSettings> get copyWith => _$AppSettingsCopyWithImpl<AppS
 @override
 bool operator ==(Object other) {
   final _this = this as AppSettings;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppSettings&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.pureBlack, _this.pureBlack) || other.pureBlack == _this.pureBlack)&&(identical(other.hideAmounts, _this.hideAmounts) || other.hideAmounts == _this.hideAmounts)&&(identical(other.accentArgb, _this.accentArgb) || other.accentArgb == _this.accentArgb)&&(identical(other.iconStyle, _this.iconStyle) || other.iconStyle == _this.iconStyle)&&(identical(other.ledgerLines, _this.ledgerLines) || other.ledgerLines == _this.ledgerLines)&&(identical(other.minorDisplay, _this.minorDisplay) || other.minorDisplay == _this.minorDisplay)&&(identical(other.numberStyle, _this.numberStyle) || other.numberStyle == _this.numberStyle)&&(identical(other.moneyTabStyle, _this.moneyTabStyle) || other.moneyTabStyle == _this.moneyTabStyle)&&(identical(other.modernLayout, _this.modernLayout) || other.modernLayout == _this.modernLayout)&&(identical(other.languageCode, _this.languageCode) || other.languageCode == _this.languageCode)&&(identical(other.baseCurrencyCode, _this.baseCurrencyCode) || other.baseCurrencyCode == _this.baseCurrencyCode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppSettings&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.pureBlack, _this.pureBlack) || other.pureBlack == _this.pureBlack)&&(identical(other.hideAmounts, _this.hideAmounts) || other.hideAmounts == _this.hideAmounts)&&(identical(other.uiStyle, _this.uiStyle) || other.uiStyle == _this.uiStyle)&&(identical(other.accentArgb, _this.accentArgb) || other.accentArgb == _this.accentArgb)&&(identical(other.iconStyle, _this.iconStyle) || other.iconStyle == _this.iconStyle)&&(identical(other.ledgerLines, _this.ledgerLines) || other.ledgerLines == _this.ledgerLines)&&(identical(other.minorDisplay, _this.minorDisplay) || other.minorDisplay == _this.minorDisplay)&&(identical(other.numberStyle, _this.numberStyle) || other.numberStyle == _this.numberStyle)&&(identical(other.moneyTabStyle, _this.moneyTabStyle) || other.moneyTabStyle == _this.moneyTabStyle)&&(identical(other.modernLayout, _this.modernLayout) || other.modernLayout == _this.modernLayout)&&(identical(other.languageCode, _this.languageCode) || other.languageCode == _this.languageCode)&&(identical(other.baseCurrencyCode, _this.baseCurrencyCode) || other.baseCurrencyCode == _this.baseCurrencyCode));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AppSettings;
-  return Object.hash(runtimeType,_this.theme,_this.pureBlack,_this.hideAmounts,_this.accentArgb,_this.iconStyle,_this.ledgerLines,_this.minorDisplay,_this.numberStyle,_this.moneyTabStyle,_this.modernLayout,_this.languageCode,_this.baseCurrencyCode);
+  return Object.hash(runtimeType,_this.theme,_this.pureBlack,_this.hideAmounts,_this.uiStyle,_this.accentArgb,_this.iconStyle,_this.ledgerLines,_this.minorDisplay,_this.numberStyle,_this.moneyTabStyle,_this.modernLayout,_this.languageCode,_this.baseCurrencyCode);
 }
 
 @override
 String toString() {
   final _this = this as AppSettings;
-  return 'AppSettings(theme: ${_this.theme}, pureBlack: ${_this.pureBlack}, hideAmounts: ${_this.hideAmounts}, accentArgb: ${_this.accentArgb}, iconStyle: ${_this.iconStyle}, ledgerLines: ${_this.ledgerLines}, minorDisplay: ${_this.minorDisplay}, numberStyle: ${_this.numberStyle}, moneyTabStyle: ${_this.moneyTabStyle}, modernLayout: ${_this.modernLayout}, languageCode: ${_this.languageCode}, baseCurrencyCode: ${_this.baseCurrencyCode})';
+  return 'AppSettings(theme: ${_this.theme}, pureBlack: ${_this.pureBlack}, hideAmounts: ${_this.hideAmounts}, uiStyle: ${_this.uiStyle}, accentArgb: ${_this.accentArgb}, iconStyle: ${_this.iconStyle}, ledgerLines: ${_this.ledgerLines}, minorDisplay: ${_this.minorDisplay}, numberStyle: ${_this.numberStyle}, moneyTabStyle: ${_this.moneyTabStyle}, modernLayout: ${_this.modernLayout}, languageCode: ${_this.languageCode}, baseCurrencyCode: ${_this.baseCurrencyCode})';
 }
 
 
@@ -53,7 +53,7 @@ abstract mixin class $AppSettingsCopyWith<$Res>  {
   factory $AppSettingsCopyWith(AppSettings value, $Res Function(AppSettings) _then) = _$AppSettingsCopyWithImpl;
 @useResult
 $Res call({
- ThemePreference theme, bool pureBlack, bool hideAmounts, int? accentArgb, CategoryIconStyle iconStyle, bool ledgerLines, MinorDisplay minorDisplay, NumberStyle numberStyle, MoneyTabStyle moneyTabStyle, ModernLayout modernLayout, String languageCode, String baseCurrencyCode
+ ThemePreference theme, bool pureBlack, bool hideAmounts, UiStyle uiStyle, int? accentArgb, CategoryIconStyle iconStyle, bool ledgerLines, MinorDisplay minorDisplay, NumberStyle numberStyle, MoneyTabStyle moneyTabStyle, ModernLayout modernLayout, String languageCode, String baseCurrencyCode
 });
 
 
@@ -70,12 +70,13 @@ class _$AppSettingsCopyWithImpl<$Res>
 
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? theme = null,Object? pureBlack = null,Object? hideAmounts = null,Object? accentArgb = freezed,Object? iconStyle = null,Object? ledgerLines = null,Object? minorDisplay = null,Object? numberStyle = null,Object? moneyTabStyle = null,Object? modernLayout = null,Object? languageCode = null,Object? baseCurrencyCode = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? theme = null,Object? pureBlack = null,Object? hideAmounts = null,Object? uiStyle = null,Object? accentArgb = freezed,Object? iconStyle = null,Object? ledgerLines = null,Object? minorDisplay = null,Object? numberStyle = null,Object? moneyTabStyle = null,Object? modernLayout = null,Object? languageCode = null,Object? baseCurrencyCode = null,}) {
   return _then(AppSettings(
 theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
 as ThemePreference,pureBlack: null == pureBlack ? _self.pureBlack : pureBlack // ignore: cast_nullable_to_non_nullable
 as bool,hideAmounts: null == hideAmounts ? _self.hideAmounts : hideAmounts // ignore: cast_nullable_to_non_nullable
-as bool,accentArgb: freezed == accentArgb ? _self.accentArgb : accentArgb // ignore: cast_nullable_to_non_nullable
+as bool,uiStyle: null == uiStyle ? _self.uiStyle : uiStyle // ignore: cast_nullable_to_non_nullable
+as UiStyle,accentArgb: freezed == accentArgb ? _self.accentArgb : accentArgb // ignore: cast_nullable_to_non_nullable
 as int?,iconStyle: null == iconStyle ? _self.iconStyle : iconStyle // ignore: cast_nullable_to_non_nullable
 as CategoryIconStyle,ledgerLines: null == ledgerLines ? _self.ledgerLines : ledgerLines // ignore: cast_nullable_to_non_nullable
 as bool,minorDisplay: null == minorDisplay ? _self.minorDisplay : minorDisplay // ignore: cast_nullable_to_non_nullable
@@ -169,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ThemePreference theme,  bool pureBlack,  bool hideAmounts,  int? accentArgb,  CategoryIconStyle iconStyle,  bool ledgerLines,  MinorDisplay minorDisplay,  NumberStyle numberStyle,  MoneyTabStyle moneyTabStyle,  ModernLayout modernLayout,  String languageCode,  String baseCurrencyCode)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ThemePreference theme,  bool pureBlack,  bool hideAmounts,  UiStyle uiStyle,  int? accentArgb,  CategoryIconStyle iconStyle,  bool ledgerLines,  MinorDisplay minorDisplay,  NumberStyle numberStyle,  MoneyTabStyle moneyTabStyle,  ModernLayout modernLayout,  String languageCode,  String baseCurrencyCode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppSettings() when $default != null:
-return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.accentArgb,_that.iconStyle,_that.ledgerLines,_that.minorDisplay,_that.numberStyle,_that.moneyTabStyle,_that.modernLayout,_that.languageCode,_that.baseCurrencyCode);case _:
+return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.uiStyle,_that.accentArgb,_that.iconStyle,_that.ledgerLines,_that.minorDisplay,_that.numberStyle,_that.moneyTabStyle,_that.modernLayout,_that.languageCode,_that.baseCurrencyCode);case _:
   return orElse();
 
 }
@@ -190,10 +191,10 @@ return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.accentArgb,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ThemePreference theme,  bool pureBlack,  bool hideAmounts,  int? accentArgb,  CategoryIconStyle iconStyle,  bool ledgerLines,  MinorDisplay minorDisplay,  NumberStyle numberStyle,  MoneyTabStyle moneyTabStyle,  ModernLayout modernLayout,  String languageCode,  String baseCurrencyCode)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ThemePreference theme,  bool pureBlack,  bool hideAmounts,  UiStyle uiStyle,  int? accentArgb,  CategoryIconStyle iconStyle,  bool ledgerLines,  MinorDisplay minorDisplay,  NumberStyle numberStyle,  MoneyTabStyle moneyTabStyle,  ModernLayout modernLayout,  String languageCode,  String baseCurrencyCode)  $default,) {final _that = this;
 switch (_that) {
 case _AppSettings():
-return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.accentArgb,_that.iconStyle,_that.ledgerLines,_that.minorDisplay,_that.numberStyle,_that.moneyTabStyle,_that.modernLayout,_that.languageCode,_that.baseCurrencyCode);case _:
+return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.uiStyle,_that.accentArgb,_that.iconStyle,_that.ledgerLines,_that.minorDisplay,_that.numberStyle,_that.moneyTabStyle,_that.modernLayout,_that.languageCode,_that.baseCurrencyCode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +211,10 @@ return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.accentArgb,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ThemePreference theme,  bool pureBlack,  bool hideAmounts,  int? accentArgb,  CategoryIconStyle iconStyle,  bool ledgerLines,  MinorDisplay minorDisplay,  NumberStyle numberStyle,  MoneyTabStyle moneyTabStyle,  ModernLayout modernLayout,  String languageCode,  String baseCurrencyCode)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ThemePreference theme,  bool pureBlack,  bool hideAmounts,  UiStyle uiStyle,  int? accentArgb,  CategoryIconStyle iconStyle,  bool ledgerLines,  MinorDisplay minorDisplay,  NumberStyle numberStyle,  MoneyTabStyle moneyTabStyle,  ModernLayout modernLayout,  String languageCode,  String baseCurrencyCode)?  $default,) {final _that = this;
 switch (_that) {
 case _AppSettings() when $default != null:
-return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.accentArgb,_that.iconStyle,_that.ledgerLines,_that.minorDisplay,_that.numberStyle,_that.moneyTabStyle,_that.modernLayout,_that.languageCode,_that.baseCurrencyCode);case _:
+return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.uiStyle,_that.accentArgb,_that.iconStyle,_that.ledgerLines,_that.minorDisplay,_that.numberStyle,_that.moneyTabStyle,_that.modernLayout,_that.languageCode,_that.baseCurrencyCode);case _:
   return null;
 
 }
@@ -225,13 +226,14 @@ return $default(_that.theme,_that.pureBlack,_that.hideAmounts,_that.accentArgb,_
 
 
 class _AppSettings implements AppSettings {
-  const _AppSettings({this.theme = ThemePreference.auto, this.pureBlack = false, this.hideAmounts = false, this.accentArgb, this.iconStyle = CategoryIconStyle.simple, this.ledgerLines = true, this.minorDisplay = MinorDisplay.whenNeeded, this.numberStyle = NumberStyle.lakh, this.moneyTabStyle = MoneyTabStyle.modern, this.modernLayout = ModernLayout.mixed, this.languageCode = 'en', this.baseCurrencyCode = 'BDT'});
+  const _AppSettings({this.theme = ThemePreference.auto, this.pureBlack = false, this.hideAmounts = false, this.uiStyle = UiStyle.material, this.accentArgb, this.iconStyle = CategoryIconStyle.simple, this.ledgerLines = true, this.minorDisplay = MinorDisplay.whenNeeded, this.numberStyle = NumberStyle.lakh, this.moneyTabStyle = MoneyTabStyle.modern, this.modernLayout = ModernLayout.mixed, this.languageCode = 'en', this.baseCurrencyCode = 'BDT'});
   
 
 @override@JsonKey() final  ThemePreference theme;
 @override@JsonKey() final  bool pureBlack;
 /// Masks every amount until its card is tapped.
 @override@JsonKey() final  bool hideAmounts;
+@override@JsonKey() final  UiStyle uiStyle;
 /// ARGB of a user-chosen accent; null means the default crimson.
 @override final  int? accentArgb;
 @override@JsonKey() final  CategoryIconStyle iconStyle;
@@ -253,18 +255,18 @@ _$AppSettingsCopyWith<_AppSettings> get copyWith => __$AppSettingsCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppSettings&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.pureBlack, pureBlack) || other.pureBlack == pureBlack)&&(identical(other.hideAmounts, hideAmounts) || other.hideAmounts == hideAmounts)&&(identical(other.accentArgb, accentArgb) || other.accentArgb == accentArgb)&&(identical(other.iconStyle, iconStyle) || other.iconStyle == iconStyle)&&(identical(other.ledgerLines, ledgerLines) || other.ledgerLines == ledgerLines)&&(identical(other.minorDisplay, minorDisplay) || other.minorDisplay == minorDisplay)&&(identical(other.numberStyle, numberStyle) || other.numberStyle == numberStyle)&&(identical(other.moneyTabStyle, moneyTabStyle) || other.moneyTabStyle == moneyTabStyle)&&(identical(other.modernLayout, modernLayout) || other.modernLayout == modernLayout)&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.baseCurrencyCode, baseCurrencyCode) || other.baseCurrencyCode == baseCurrencyCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppSettings&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.pureBlack, pureBlack) || other.pureBlack == pureBlack)&&(identical(other.hideAmounts, hideAmounts) || other.hideAmounts == hideAmounts)&&(identical(other.uiStyle, uiStyle) || other.uiStyle == uiStyle)&&(identical(other.accentArgb, accentArgb) || other.accentArgb == accentArgb)&&(identical(other.iconStyle, iconStyle) || other.iconStyle == iconStyle)&&(identical(other.ledgerLines, ledgerLines) || other.ledgerLines == ledgerLines)&&(identical(other.minorDisplay, minorDisplay) || other.minorDisplay == minorDisplay)&&(identical(other.numberStyle, numberStyle) || other.numberStyle == numberStyle)&&(identical(other.moneyTabStyle, moneyTabStyle) || other.moneyTabStyle == moneyTabStyle)&&(identical(other.modernLayout, modernLayout) || other.modernLayout == modernLayout)&&(identical(other.languageCode, languageCode) || other.languageCode == languageCode)&&(identical(other.baseCurrencyCode, baseCurrencyCode) || other.baseCurrencyCode == baseCurrencyCode));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,theme,pureBlack,hideAmounts,accentArgb,iconStyle,ledgerLines,minorDisplay,numberStyle,moneyTabStyle,modernLayout,languageCode,baseCurrencyCode);
+    return Object.hash(runtimeType,theme,pureBlack,hideAmounts,uiStyle,accentArgb,iconStyle,ledgerLines,minorDisplay,numberStyle,moneyTabStyle,modernLayout,languageCode,baseCurrencyCode);
 }
 
 @override
 String toString() {
-    return 'AppSettings(theme: $theme, pureBlack: $pureBlack, hideAmounts: $hideAmounts, accentArgb: $accentArgb, iconStyle: $iconStyle, ledgerLines: $ledgerLines, minorDisplay: $minorDisplay, numberStyle: $numberStyle, moneyTabStyle: $moneyTabStyle, modernLayout: $modernLayout, languageCode: $languageCode, baseCurrencyCode: $baseCurrencyCode)';
+    return 'AppSettings(theme: $theme, pureBlack: $pureBlack, hideAmounts: $hideAmounts, uiStyle: $uiStyle, accentArgb: $accentArgb, iconStyle: $iconStyle, ledgerLines: $ledgerLines, minorDisplay: $minorDisplay, numberStyle: $numberStyle, moneyTabStyle: $moneyTabStyle, modernLayout: $modernLayout, languageCode: $languageCode, baseCurrencyCode: $baseCurrencyCode)';
 }
 
 
@@ -275,7 +277,7 @@ abstract mixin class _$AppSettingsCopyWith<$Res> implements $AppSettingsCopyWith
   factory _$AppSettingsCopyWith(_AppSettings value, $Res Function(_AppSettings) _then) = __$AppSettingsCopyWithImpl;
 @override @useResult
 $Res call({
- ThemePreference theme, bool pureBlack, bool hideAmounts, int? accentArgb, CategoryIconStyle iconStyle, bool ledgerLines, MinorDisplay minorDisplay, NumberStyle numberStyle, MoneyTabStyle moneyTabStyle, ModernLayout modernLayout, String languageCode, String baseCurrencyCode
+ ThemePreference theme, bool pureBlack, bool hideAmounts, UiStyle uiStyle, int? accentArgb, CategoryIconStyle iconStyle, bool ledgerLines, MinorDisplay minorDisplay, NumberStyle numberStyle, MoneyTabStyle moneyTabStyle, ModernLayout modernLayout, String languageCode, String baseCurrencyCode
 });
 
 
@@ -292,12 +294,13 @@ class __$AppSettingsCopyWithImpl<$Res>
 
 /// Create a copy of AppSettings
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? theme = null,Object? pureBlack = null,Object? hideAmounts = null,Object? accentArgb = freezed,Object? iconStyle = null,Object? ledgerLines = null,Object? minorDisplay = null,Object? numberStyle = null,Object? moneyTabStyle = null,Object? modernLayout = null,Object? languageCode = null,Object? baseCurrencyCode = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? theme = null,Object? pureBlack = null,Object? hideAmounts = null,Object? uiStyle = null,Object? accentArgb = freezed,Object? iconStyle = null,Object? ledgerLines = null,Object? minorDisplay = null,Object? numberStyle = null,Object? moneyTabStyle = null,Object? modernLayout = null,Object? languageCode = null,Object? baseCurrencyCode = null,}) {
   return _then(_AppSettings(
 theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
 as ThemePreference,pureBlack: null == pureBlack ? _self.pureBlack : pureBlack // ignore: cast_nullable_to_non_nullable
 as bool,hideAmounts: null == hideAmounts ? _self.hideAmounts : hideAmounts // ignore: cast_nullable_to_non_nullable
-as bool,accentArgb: freezed == accentArgb ? _self.accentArgb : accentArgb // ignore: cast_nullable_to_non_nullable
+as bool,uiStyle: null == uiStyle ? _self.uiStyle : uiStyle // ignore: cast_nullable_to_non_nullable
+as UiStyle,accentArgb: freezed == accentArgb ? _self.accentArgb : accentArgb // ignore: cast_nullable_to_non_nullable
 as int?,iconStyle: null == iconStyle ? _self.iconStyle : iconStyle // ignore: cast_nullable_to_non_nullable
 as CategoryIconStyle,ledgerLines: null == ledgerLines ? _self.ledgerLines : ledgerLines // ignore: cast_nullable_to_non_nullable
 as bool,minorDisplay: null == minorDisplay ? _self.minorDisplay : minorDisplay // ignore: cast_nullable_to_non_nullable

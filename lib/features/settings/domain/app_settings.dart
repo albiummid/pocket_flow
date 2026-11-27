@@ -7,6 +7,11 @@ enum ThemePreference { auto, light, dark }
 
 enum CategoryIconStyle { classic, simple }
 
+/// Platform look: Material (ripples, solid nav bar, Android transitions and
+/// scrolling) or Cupertino (iOS-style highlights, frosted nav bar, swipe-back
+/// transitions, bouncing scroll).
+enum UiStyle { material, cupertino }
+
 enum MoneyTabStyle { classic, modern }
 
 enum ModernLayout { bento, stack, mixed }
@@ -19,6 +24,7 @@ abstract class AppSettings with _$AppSettings {
 
     /// Masks every amount until its card is tapped.
     @Default(false) bool hideAmounts,
+    @Default(UiStyle.material) UiStyle uiStyle,
 
     /// ARGB of a user-chosen accent; null means the default crimson.
     int? accentArgb,

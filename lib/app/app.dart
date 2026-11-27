@@ -12,15 +12,23 @@ class PocketFlowApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(settingsProvider);
+    final platform = s.uiStyle == UiStyle.cupertino
+        ? TargetPlatform.iOS
+        : TargetPlatform.android;
     final accent = s.accentArgb == null ? null : Color(s.accentArgb!);
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       routerConfig: ref.watch(routerProvider),
-      theme: buildAppTheme(brightness: Brightness.light, accent: accent),
+      theme: buildAppTheme(
+        brightness: Brightness.light,
+        accent: accent,
+        platform: platform,
+      ),
       darkTheme: buildAppTheme(
         brightness: Brightness.dark,
         pureBlack: s.pureBlack,
         accent: accent,
+        platform: platform,
       ),
       themeMode: switch (s.theme) {
         ThemePreference.auto => ThemeMode.system,

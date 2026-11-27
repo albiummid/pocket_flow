@@ -383,4 +383,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get yesterday => 'Yesterday';
+
+  @override
+  String get menuCupertinoStyle => 'iOS style';
 }

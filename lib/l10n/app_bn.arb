@@ -116,5 +116,6 @@
   "cashflow": "ক্যাশফ্লো {amount}",
   "amountsShownHint": "অঙ্ক দেখানো হচ্ছে। লুকাতে কার্ডে ট্যাপ করুন",
   "amountsHiddenHint": "অঙ্ক লুকানো। দেখতে কার্ডে ট্যাপ করুন",
-  "yesterday": "গতকাল"
+  "yesterday": "গতকাল",
+  "menuCupertinoStyle": "আইওএস স্টাইল"
 }

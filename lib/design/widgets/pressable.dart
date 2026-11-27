@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/design/platform_style.dart';
 import 'package:pocket_flow/design/tokens.dart';
 
 /// Makes [child] tappable with a visible press effect (ripple on Android,
@@ -35,6 +36,7 @@ class Pressable extends StatelessWidget {
         : RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
     final tap = onTap;
     final effect = effectColor ?? context.colors.text;
+    final ios = isCupertino(context);
     return Stack(
       children: [
         child,
@@ -43,8 +45,12 @@ class Pressable extends StatelessWidget {
             type: MaterialType.transparency,
             child: InkWell(
               customBorder: shape,
+              // Material: a ripple. Cupertino: a soft highlight, no ripple.
+              splashFactory: ios
+                  ? NoSplash.splashFactory
+                  : InkRipple.splashFactory,
               splashColor: effect.withValues(alpha: 0.16),
-              highlightColor: effect.withValues(alpha: 0.08),
+              highlightColor: effect.withValues(alpha: ios ? 0.14 : 0.08),
               onTap: tap == null
                   ? null
                   : () {

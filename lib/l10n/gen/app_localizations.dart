@@ -799,6 +799,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yesterday'**
   String get yesterday;
+
+  /// No description provided for @menuCupertinoStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'iOS style'**
+  String get menuCupertinoStyle;
 }
 
 class _AppLocalizationsDelegate
