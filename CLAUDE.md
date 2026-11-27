@@ -329,3 +329,13 @@ Stubbed on purpose, next in line:
 | Import adapters, backup writer, Update UI | `import_export/domain`, `update/domain` | Interfaces & decision logic done |
 | SMS inbox | none yet | See section 9 |
 | Golden tests & full Bangla pass | `test/` | Unit & widget tests pass; golden snapshots pending |
+
+---
+
+## Agent skills
+
+Configuration for Matt Pocock's engineering skills (`docs/agents/`):
+
+- **Issue tracker**: Local markdown files in `.scratch/issues/` (see [`docs/agents/issue-tracker.md`](./docs/agents/issue-tracker.md))
+- **Triage labels**: Canonical vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) (see [`docs/agents/triage-labels.md`](./docs/agents/triage-labels.md))
+- **Domain docs**: Glossary at [`docs/GLOSSARY.md`](./docs/GLOSSARY.md), decision log / ADRs at [`docs/decisions.md`](./docs/decisions.md) (see [`docs/agents/domain.md`](./docs/agents/domain.md))
