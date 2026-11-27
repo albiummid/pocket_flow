@@ -77,6 +77,29 @@ enum AppIcon {
     '<path d="M4 7h15a1 1 0 0 1 1 1v11H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13h.01"/>',
   ),
   grid('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>'),
+  eye(
+    '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>',
+  ),
+  eyeOff(
+    '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.8M6.6 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  ),
+  clockHand('<path d="M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/>'),
+  alertCircle(
+    '<path d="M12 8v5M12 16h.01M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/>',
+  ),
+  budgets(
+    '<path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  ),
+  loans('<path d="M7 7h13l-4-4M17 17H4l4 4"/>'),
+  gem('<path d="M6 4h12l3 5-9 11L3 9zM3 9h18"/>'),
+  pie('<path d="M12 3a9 9 0 1 0 9 9h-9zM15 3.5A9 9 0 0 1 20.5 9H15z"/>'),
+  tag('<path d="M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01"/>'),
+  plannedCal('<path d="M4 5h16v15H4zM4 10h16M9 3v4M15 3v4M8 15l2 2 4-4"/>'),
+  moon('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
+  tabToday('<path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"/>'),
+  tabPlan(
+    '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  ),
   swap('<path d="M4 8h14l-3-3M20 16H6l3 3"/>'),
   arrowDown('<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>'),
   arrowUp('<path d="M12 20V8M7 13l5-5 5 5M5 4h14"/>'),

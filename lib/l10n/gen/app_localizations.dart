@@ -589,6 +589,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close bracket'**
   String get calcCloseBracket;
+
+  /// No description provided for @rangeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rangeToday;
+
+  /// No description provided for @rangeYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get rangeYesterday;
+
+  /// No description provided for @rangeThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get rangeThisWeek;
+
+  /// No description provided for @rangeThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get rangeThisMonth;
+
+  /// No description provided for @rangeAria.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates: {range}. Change'**
+  String rangeAria(String range);
+
+  /// No description provided for @rangeSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose dates'**
+  String get rangeSheetTitle;
+
+  /// No description provided for @rangePickEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Now tap the last day'**
+  String get rangePickEnd;
+
+  /// No description provided for @rangePickStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a start day'**
+  String get rangePickStart;
+
+  /// No description provided for @rangeApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {range}'**
+  String rangeApply(String range);
+
+  /// No description provided for @rangeNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, not yet'**
+  String rangeNotYet(String date);
+
+  /// No description provided for @prevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get prevMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @notificationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsLabel;
+
+  /// No description provided for @openMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Open menu'**
+  String get openMenu;
+
+  /// No description provided for @closeMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Close menu'**
+  String get closeMenu;
+
+  /// No description provided for @menuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get menuTitle;
+
+  /// No description provided for @menuBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets'**
+  String get menuBudgets;
+
+  /// No description provided for @menuLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get menuLoans;
+
+  /// No description provided for @menuJewelry.
+  ///
+  /// In en, this message translates to:
+  /// **'Jewelry'**
+  String get menuJewelry;
+
+  /// No description provided for @menuInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get menuInsights;
+
+  /// No description provided for @menuCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get menuCategories;
+
+  /// No description provided for @menuPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get menuPlanned;
+
+  /// No description provided for @menuImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get menuImport;
+
+  /// No description provided for @menuZakat.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat'**
+  String get menuZakat;
+
+  /// No description provided for @menuDarkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
+  String get menuDarkMode;
+
+  /// No description provided for @menuHideAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get menuHideAmounts;
+
+  /// No description provided for @menuCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get menuCurrency;
+
+  /// No description provided for @menuLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get menuLanguage;
+
+  /// No description provided for @menuAllSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'All settings'**
+  String get menuAllSettings;
+
+  /// No description provided for @languageName.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageName;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// No description provided for @cashflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashflow {amount}'**
+  String cashflow(String amount);
+
+  /// No description provided for @amountsShownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts shown. Tap the card to hide them'**
+  String get amountsShownHint;
+
+  /// No description provided for @amountsHiddenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts hidden. Tap the card to show them'**
+  String get amountsHiddenHint;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
 }
 
 class _AppLocalizationsDelegate

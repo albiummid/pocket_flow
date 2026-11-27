@@ -13,6 +13,7 @@ import '../support/fakes.dart';
 void main() {
   final now = DateTime(2026, 11, 25, 20);
   late InMemoryTransactionRepository txRepo;
+  late InMemorySettingsStore settingsStore;
 
   Widget app({Brightness? forceBrightness}) {
     txRepo = InMemoryTransactionRepository([
@@ -28,8 +29,10 @@ void main() {
         createdAt: DateTime(2026, 11, 25, 19, 40),
       ),
     ]);
+    settingsStore = InMemorySettingsStore();
     return ProviderScope(
       overrides: [
+        settingsStoreProvider.overrideWithValue(settingsStore),
         clockProvider.overrideWithValue(FixedClock(now)),
         accountRepositoryProvider.overrideWithValue(
           InMemoryAccountRepository(const [
@@ -144,6 +147,93 @@ void main() {
     );
     expect(find.text('Safe to spend today'), findsNothing);
     expect(find.bySemanticsLabel('Enter'), findsNothing);
+  });
+
+  testWidgets('the menu hides amounts and a tap reveals one card', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.text('৳ 1,60,350'), findsNWidgets(2));
+
+    await tester.tap(find.bySemanticsLabel('Open menu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Budgets'), findsOneWidget);
+    await tester.tap(find.text('Hide amounts'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(settingsStore.saved.hideAmounts, isTrue); // saved for next launch
+    await tester.tapAt(const Offset(195, 820)); // the dimmed area closes it
+    await tester.pumpAndSettle();
+
+    // Everything is masked, including the day total.
+    expect(find.text('৳ 1,60,350'), findsNothing);
+    expect(find.text('৳ 1,240'), findsNothing);
+    expect(find.text('৳ ••••'), findsWidgets);
+
+    // Tapping the hero card reveals only that card.
+    await tester.tap(find.text('Safe to spend today'));
+    await tester.pumpAndSettle();
+    expect(find.text('৳ 1,60,350'), findsNWidgets(2));
+    expect(find.text('৳ 1,240'), findsNothing); // the ledger stays hidden
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('picking This month shows total balance and cashflow', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.text('Safe to spend today'), findsOneWidget);
+    expect(find.textContaining('Cashflow'), findsNothing);
+
+    await tester.tap(find.bySemanticsLabel('Dates: Today, 25 Nov. Change'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose dates'), findsOneWidget);
+    // The presets are a horizontal list at the bottom of the sheet.
+    await tester.scrollUntilVisible(
+      find.bySemanticsLabel('This month'),
+      100,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          )
+          .last,
+    );
+    await tester.ensureVisible(find.bySemanticsLabel('This month'));
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('This month'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Total balance'), findsOneWidget);
+    expect(find.text('Safe to spend today'), findsNothing);
+    expect(find.text('This month, 1–25 Nov'), findsOneWidget);
+    expect(find.textContaining('Cashflow'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a custom range from the calendar', (tester) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Dates: Today, 25 Nov. Change'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('20'));
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('24'));
+    await tester.pump();
+    await tester.ensureVisible(find.bySemanticsLabel('Show 20–24 Nov'));
+    await tester.pump();
+    await tester.tap(find.bySemanticsLabel('Show 20–24 Nov'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('20–24 Nov'), findsOneWidget);
+    // The 25 Nov bazar is outside this range.
+    expect(find.text('Weekly bazar'), findsNothing);
+    expect(find.text('Total balance'), findsOneWidget);
   });
 
   testWidgets('the four tabs switch screens', (tester) async {

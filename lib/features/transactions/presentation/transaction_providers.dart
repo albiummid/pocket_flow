@@ -10,3 +10,13 @@ final ledgerProvider = StreamProvider.autoDispose
       final to = DateTime(from.year, from.month, from.day + 1);
       return ref.watch(transactionRepositoryProvider).watchRange(from, to);
     });
+
+/// Transactions over a span of days, newest first (the key is its first and
+/// last day, inclusive).
+final rangeLedgerProvider = StreamProvider.autoDispose
+    .family<List<Transaction>, ({DateTime start, DateTime end})>((ref, r) {
+      final from = r.start.startOfDay;
+      final end = r.end.startOfDay;
+      final to = DateTime(end.year, end.month, end.day + 1);
+      return ref.watch(transactionRepositoryProvider).watchRange(from, to);
+    });

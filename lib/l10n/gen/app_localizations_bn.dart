@@ -269,4 +269,117 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get calcCloseBracket => 'বন্ধনী বন্ধ করুন';
+
+  @override
+  String get rangeToday => 'আজ';
+
+  @override
+  String get rangeYesterday => 'গতকাল';
+
+  @override
+  String get rangeThisWeek => 'এই সপ্তাহ';
+
+  @override
+  String get rangeThisMonth => 'এই মাস';
+
+  @override
+  String rangeAria(String range) {
+    return 'তারিখ: $range। পরিবর্তন করুন';
+  }
+
+  @override
+  String get rangeSheetTitle => 'তারিখ বাছুন';
+
+  @override
+  String get rangePickEnd => 'এবার শেষ দিনে ট্যাপ করুন';
+
+  @override
+  String get rangePickStart => 'শুরুর দিনে ট্যাপ করুন';
+
+  @override
+  String rangeApply(String range) {
+    return '$range দেখুন';
+  }
+
+  @override
+  String rangeNotYet(String date) {
+    return '$date, এখনও আসেনি';
+  }
+
+  @override
+  String get prevMonth => 'আগের মাস';
+
+  @override
+  String get nextMonth => 'পরের মাস';
+
+  @override
+  String get notificationsLabel => 'নোটিফিকেশন';
+
+  @override
+  String get openMenu => 'মেনু খুলুন';
+
+  @override
+  String get closeMenu => 'মেনু বন্ধ করুন';
+
+  @override
+  String get menuTitle => 'মেনু';
+
+  @override
+  String get menuBudgets => 'বাজেট';
+
+  @override
+  String get menuLoans => 'ঋণ';
+
+  @override
+  String get menuJewelry => 'গয়না';
+
+  @override
+  String get menuInsights => 'ইনসাইট';
+
+  @override
+  String get menuCategories => 'ক্যাটাগরি';
+
+  @override
+  String get menuPlanned => 'পরিকল্পিত';
+
+  @override
+  String get menuImport => 'ইমপোর্ট';
+
+  @override
+  String get menuZakat => 'যাকাত';
+
+  @override
+  String get menuDarkMode => 'ডার্ক মোড';
+
+  @override
+  String get menuHideAmounts => 'অঙ্ক লুকান';
+
+  @override
+  String get menuCurrency => 'মুদ্রা';
+
+  @override
+  String get menuLanguage => 'ভাষা';
+
+  @override
+  String get menuAllSettings => 'সব সেটিংস';
+
+  @override
+  String get languageName => 'বাংলা';
+
+  @override
+  String get comingSoon => 'শীঘ্রই আসছে';
+
+  @override
+  String cashflow(String amount) {
+    return 'ক্যাশফ্লো $amount';
+  }
+
+  @override
+  String get amountsShownHint => 'অঙ্ক দেখানো হচ্ছে। লুকাতে কার্ডে ট্যাপ করুন';
+
+  @override
+  String get amountsHiddenHint => 'অঙ্ক লুকানো। দেখতে কার্ডে ট্যাপ করুন';
+
+  @override
+  String get yesterday => 'গতকাল';
 }

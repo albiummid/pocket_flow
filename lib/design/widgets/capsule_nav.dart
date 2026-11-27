@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
@@ -7,7 +8,7 @@ class CapsuleNavItem {
   const CapsuleNavItem({required this.label, required this.icon});
 
   final String label;
-  final IconData icon;
+  final AppIcon icon;
 }
 
 /// Floating bottom capsule. The selected tab shows icon and label on a
@@ -97,7 +98,7 @@ class _Tab extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(item.icon, size: AppIconSize.nav - 2, color: fg),
+              AppIconView(item.icon, size: AppIconSize.nav - 2, color: fg),
               if (selected) ...[
                 const SizedBox(width: 8),
                 Flexible(
@@ -155,7 +156,14 @@ class AddButton extends StatelessWidget {
               ),
             ],
           ),
-          child: Icon(Icons.add_rounded, size: 28, color: c.onPrimary),
+          child: Center(
+            child: AppIconView(
+              AppIcon.plus,
+              size: 26,
+              color: c.onPrimary,
+              strokeWidth: 2.4,
+            ),
+          ),
         ),
       ),
     );

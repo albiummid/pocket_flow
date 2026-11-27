@@ -270,4 +270,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calcCloseBracket => 'Close bracket';
+
+  @override
+  String get rangeToday => 'Today';
+
+  @override
+  String get rangeYesterday => 'Yesterday';
+
+  @override
+  String get rangeThisWeek => 'This week';
+
+  @override
+  String get rangeThisMonth => 'This month';
+
+  @override
+  String rangeAria(String range) {
+    return 'Dates: $range. Change';
+  }
+
+  @override
+  String get rangeSheetTitle => 'Choose dates';
+
+  @override
+  String get rangePickEnd => 'Now tap the last day';
+
+  @override
+  String get rangePickStart => 'Tap a start day';
+
+  @override
+  String rangeApply(String range) {
+    return 'Show $range';
+  }
+
+  @override
+  String rangeNotYet(String date) {
+    return '$date, not yet';
+  }
+
+  @override
+  String get prevMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get notificationsLabel => 'Notifications';
+
+  @override
+  String get openMenu => 'Open menu';
+
+  @override
+  String get closeMenu => 'Close menu';
+
+  @override
+  String get menuTitle => 'Menu';
+
+  @override
+  String get menuBudgets => 'Budgets';
+
+  @override
+  String get menuLoans => 'Loans';
+
+  @override
+  String get menuJewelry => 'Jewelry';
+
+  @override
+  String get menuInsights => 'Insights';
+
+  @override
+  String get menuCategories => 'Categories';
+
+  @override
+  String get menuPlanned => 'Planned';
+
+  @override
+  String get menuImport => 'Import';
+
+  @override
+  String get menuZakat => 'Zakat';
+
+  @override
+  String get menuDarkMode => 'Dark mode';
+
+  @override
+  String get menuHideAmounts => 'Hide amounts';
+
+  @override
+  String get menuCurrency => 'Currency';
+
+  @override
+  String get menuLanguage => 'Language';
+
+  @override
+  String get menuAllSettings => 'All settings';
+
+  @override
+  String get languageName => 'English';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String cashflow(String amount) {
+    return 'Cashflow $amount';
+  }
+
+  @override
+  String get amountsShownHint => 'Amounts shown. Tap the card to hide them';
+
+  @override
+  String get amountsHiddenHint => 'Amounts hidden. Tap the card to show them';
+
+  @override
+  String get yesterday => 'Yesterday';
 }

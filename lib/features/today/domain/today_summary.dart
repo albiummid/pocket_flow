@@ -11,16 +11,24 @@ final class TodaySummary {
     required this.income,
     required this.expenses,
     required this.safe,
+    required this.isToday,
   });
 
   final Money balance;
   final Money reserved;
   final Money free;
 
-  /// Income and expenses on the selected day.
+  /// Income and expenses over the selected range.
   final Money income;
   final Money expenses;
   final SafeToSpend safe;
+
+  /// True when the range is exactly today: the hero shows safe-to-spend.
+  /// Otherwise it shows total balance.
+  final bool isToday;
+
+  /// Income minus expenses over the range.
+  Money get cashflow => income - expenses;
 }
 
 /// Everything the Today hero and the two cards show.
@@ -29,8 +37,9 @@ final class TodaySummary {
 /// are no planned bills, and next income is assumed on the 1st of next month.
 TodaySummary buildTodaySummary({
   required List<AccountWithBalance> balances,
-  required List<Transaction> selectedDay,
+  required List<Transaction> selectedRange,
   required List<Transaction> today,
+  required bool isToday,
   required Currency base,
   required DateTime now,
 }) {
@@ -56,13 +65,14 @@ TodaySummary buildTodaySummary({
     balance: balance,
     reserved: reserved,
     free: free,
-    income: sum(selectedDay, TransactionKind.income),
-    expenses: sum(selectedDay, TransactionKind.expense),
+    income: sum(selectedRange, TransactionKind.income),
+    expenses: sum(selectedRange, TransactionKind.expense),
     safe: computeSafeToSpend(
       free: free,
       billsBeforeNextIncome: Money.zero(base),
       daysUntilNextIncome: daysLeft,
       spentToday: sum(today, TransactionKind.expense),
     ),
+    isToday: isToday,
   );
 }

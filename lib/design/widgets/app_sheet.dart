@@ -11,6 +11,8 @@ Future<T?> showAppSheet<T>({
 }) {
   return showModalBottomSheet<T>(
     context: context,
+    // Above the tab shell, so the bottom nav and + button sit under the scrim.
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: context.colors.paper,
@@ -80,6 +82,42 @@ Future<T?> showAppDialog<T>({
         borderRadius: BorderRadius.circular(AppRadius.card),
       ),
       child: builder(ctx),
+    ),
+  );
+}
+
+/// A sheet that drops from the top edge (the Today menu). Tapping the dimmed
+/// area closes it.
+Future<T?> showAppTopSheet<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  required String barrierLabel,
+}) {
+  return showGeneralDialog<T>(
+    context: context,
+    barrierDismissible: true,
+    barrierLabel: barrierLabel,
+    barrierColor: context.colors.scrim,
+    transitionDuration: const Duration(milliseconds: 220),
+    transitionBuilder: (_, anim, _, child) => SlideTransition(
+      position: Tween(
+        begin: const Offset(0, -1),
+        end: Offset.zero,
+      ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+      child: child,
+    ),
+    pageBuilder: (ctx, _, _) => Align(
+      alignment: Alignment.topCenter,
+      child: Material(
+        color: ctx.colors.paper,
+        elevation: 8,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            bottom: Radius.circular(AppRadius.sheet),
+          ),
+        ),
+        child: SafeArea(bottom: false, child: builder(ctx)),
+      ),
     ),
   );
 }

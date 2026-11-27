@@ -4,6 +4,8 @@ import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/domain/account_repository.dart';
 import 'package:pocket_flow/features/categories/domain/category.dart';
 import 'package:pocket_flow/features/categories/domain/category_repository.dart';
+import 'package:pocket_flow/features/settings/domain/app_settings.dart';
+import 'package:pocket_flow/features/settings/domain/settings_store.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction_repository.dart';
 
@@ -124,5 +126,22 @@ class InMemoryTransactionRepository implements TransactionRepository {
   Future<void> delete(String id) async {
     items.removeWhere((t) => t.id == id);
     _changes.add(null);
+  }
+}
+
+/// Keeps settings in memory and remembers every save.
+class InMemorySettingsStore implements SettingsStore {
+  InMemorySettingsStore([this.saved = const AppSettings()]);
+
+  AppSettings saved;
+  int saves = 0;
+
+  @override
+  Future<AppSettings> load() async => saved;
+
+  @override
+  Future<void> save(AppSettings settings) async {
+    saved = settings;
+    saves++;
   }
 }

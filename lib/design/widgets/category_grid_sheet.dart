@@ -66,7 +66,10 @@ class CategoryGridSheet extends StatelessWidget {
         children: [
           Text(
             title,
-            style: context.type.title.copyWith(fontWeight: FontWeight.w800),
+            style: context.type.title.copyWith(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+            ),
           ),
           const SizedBox(height: 18),
           LayoutBuilder(

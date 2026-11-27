@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/widgets/capsule_nav.dart';
 import 'package:pocket_flow/features/transactions/presentation/add_menu.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
@@ -15,13 +16,10 @@ class AppShell extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
     final items = [
-      CapsuleNavItem(label: l10n.tabToday, icon: Icons.calendar_today_outlined),
-      CapsuleNavItem(label: l10n.tabPlan, icon: Icons.checklist_rounded),
-      CapsuleNavItem(
-        label: l10n.tabMoney,
-        icon: Icons.account_balance_outlined,
-      ),
-      CapsuleNavItem(label: l10n.tabAssets, icon: Icons.diamond_outlined),
+      CapsuleNavItem(label: l10n.tabToday, icon: AppIcon.tabToday),
+      CapsuleNavItem(label: l10n.tabPlan, icon: AppIcon.tabPlan),
+      CapsuleNavItem(label: l10n.tabMoney, icon: AppIcon.bank),
+      CapsuleNavItem(label: l10n.tabAssets, icon: AppIcon.gem),
     ];
     return Scaffold(
       body: Stack(

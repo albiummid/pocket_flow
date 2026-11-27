@@ -1,16 +1,30 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pocket_flow/app/di.dart';
 import 'package:pocket_flow/core/formatting.dart';
 import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 
 class SettingsNotifier extends Notifier<AppSettings> {
-  // TODO(persist): load and save through a SettingsRepository (drift or
-  // shared_preferences). In-memory only for now.
   @override
-  AppSettings build() => const AppSettings();
+  AppSettings build() {
+    final initial = const AppSettings();
+    Future.microtask(() => _load(initial));
+    return initial;
+  }
+
+  Future<void> _load(AppSettings initial) async {
+    try {
+      final saved = await ref.read(settingsStoreProvider).load();
+      // Keep any change made while loading.
+      if (ref.mounted && identical(state, initial)) state = saved;
+    } on Object {
+      // Defaults stay; settings are never worth crashing for.
+    }
+  }
 
   void update(AppSettings Function(AppSettings current) change) {
     state = change(state);
+    ref.read(settingsStoreProvider).save(state).ignore();
   }
 }
 

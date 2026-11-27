@@ -119,5 +119,68 @@
   "calcDivide": "Divide",
   "calcEquals": "Equals",
   "calcOpenBracket": "Open bracket",
-  "calcCloseBracket": "Close bracket"
+  "calcCloseBracket": "Close bracket",
+  "rangeToday": "Today",
+  "rangeYesterday": "Yesterday",
+  "rangeThisWeek": "This week",
+  "rangeThisMonth": "This month",
+  "rangeAria": "Dates: {range}. Change",
+  "@rangeAria": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeSheetTitle": "Choose dates",
+  "rangePickEnd": "Now tap the last day",
+  "rangePickStart": "Tap a start day",
+  "rangeApply": "Show {range}",
+  "@rangeApply": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "rangeNotYet": "{date}, not yet",
+  "@rangeNotYet": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "prevMonth": "Previous month",
+  "nextMonth": "Next month",
+  "notificationsLabel": "Notifications",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "menuTitle": "Menu",
+  "menuBudgets": "Budgets",
+  "menuLoans": "Loans",
+  "menuJewelry": "Jewelry",
+  "menuInsights": "Insights",
+  "menuCategories": "Categories",
+  "menuPlanned": "Planned",
+  "menuImport": "Import",
+  "menuZakat": "Zakat",
+  "menuDarkMode": "Dark mode",
+  "menuHideAmounts": "Hide amounts",
+  "menuCurrency": "Currency",
+  "menuLanguage": "Language",
+  "menuAllSettings": "All settings",
+  "languageName": "English",
+  "comingSoon": "Coming soon",
+  "cashflow": "Cashflow {amount}",
+  "@cashflow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "amountsShownHint": "Amounts shown. Tap the card to hide them",
+  "amountsHiddenHint": "Amounts hidden. Tap the card to show them",
+  "yesterday": "Yesterday"
 }

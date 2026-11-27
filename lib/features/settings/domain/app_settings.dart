@@ -17,6 +17,9 @@ abstract class AppSettings with _$AppSettings {
     @Default(ThemePreference.auto) ThemePreference theme,
     @Default(false) bool pureBlack,
 
+    /// Masks every amount until its card is tapped.
+    @Default(false) bool hideAmounts,
+
     /// ARGB of a user-chosen accent; null means the default crimson.
     int? accentArgb,
     @Default(CategoryIconStyle.simple) CategoryIconStyle iconStyle,
