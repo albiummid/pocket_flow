@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/app/shell.dart';
 import 'package:pocket_flow/features/accounts/presentation/add_account_screen.dart';
 import 'package:pocket_flow/features/assets/presentation/assets_screen.dart';
@@ -44,12 +45,19 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/add',
-        builder: (context, state) {
+        // Not opaque: the keypad sheet opens over the screen you came from.
+        pageBuilder: (context, state) {
           final kind =
               TransactionKind.values
                   .asNameMap()[state.uri.queryParameters['kind']] ??
               TransactionKind.expense;
-          return AddTransactionScreen(initialKind: kind);
+          return CustomTransitionPage<void>(
+            key: state.pageKey,
+            opaque: false,
+            transitionsBuilder: (_, animation, _, child) =>
+                FadeTransition(opacity: animation, child: child),
+            child: AddTransactionScreen(initialKind: kind),
+          );
         },
       ),
     ],

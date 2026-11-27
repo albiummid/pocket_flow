@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/design/app_icons.dart';
 
 /// Colours for one category: [tone] fills a classic tile, [onTone] is the icon
 /// on it, and the light/dark foregrounds are the icon and label colours on a
@@ -99,4 +100,21 @@ IconData categoryIcon(String key) => switch (key) {
   'moon' => Icons.nightlight_outlined,
   'wallet' => Icons.account_balance_wallet_outlined,
   _ => Icons.category_outlined,
+};
+
+/// The same keys as [categoryIcon], drawn with the design's own icon set.
+AppIcon categoryAppIcon(String key) => switch (key) {
+  'cart' => AppIcon.cart,
+  'restaurant' => AppIcon.restaurant,
+  'bus' => AppIcon.bus,
+  'bolt' => AppIcon.bolt,
+  'home' => AppIcon.home,
+  'bag' => AppIcon.bag,
+  'family' => AppIcon.family,
+  'heart' => AppIcon.heart,
+  'school' => AppIcon.school,
+  'gift' => AppIcon.gift,
+  'moon' => AppIcon.zakat,
+  'wallet' => AppIcon.wallet,
+  _ => AppIcon.grid,
 };

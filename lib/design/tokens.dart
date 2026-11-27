@@ -22,6 +22,10 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.income,
     required this.incomeText,
     required this.upcoming,
+    required this.transfer,
+    required this.onIncome,
+    required this.onExpense,
+    required this.onTransfer,
     required this.navCapsule,
     required this.navActivePill,
     required this.navActiveLabel,
@@ -58,6 +62,12 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color income;
   final Color incomeText;
   final Color upcoming;
+
+  /// Transfer accent and the text colour on income, expense and transfer fills.
+  final Color transfer;
+  final Color onIncome;
+  final Color onExpense;
+  final Color onTransfer;
   final Color navCapsule;
   final Color navActivePill;
   final Color navActiveLabel;
@@ -83,6 +93,10 @@ class AppColors extends ThemeExtension<AppColors> {
     income: Color(0xFF2BD4A0),
     incomeText: Color(0xFF047857),
     upcoming: Color(0xFFF5A524),
+    transfer: Color(0xFF4338CA),
+    onIncome: Color(0xFF062A1F),
+    onExpense: Color(0xFFFFFFFF),
+    onTransfer: Color(0xFFFFFFFF),
     navCapsule: Color(0xFF1B1B2F),
     navActivePill: Color(0xFF3A1621),
     navActiveLabel: Color(0xFFF48BA7),
@@ -109,6 +123,10 @@ class AppColors extends ThemeExtension<AppColors> {
     income: Color(0xFF3EE0AE),
     incomeText: Color(0xFF3EE0AE),
     upcoming: Color(0xFFFFB547),
+    transfer: Color(0xFF7DB3F0),
+    onIncome: Color(0xFF062A1F),
+    onExpense: Color(0xFF2A0705),
+    onTransfer: Color(0xFF0A0A0C),
     navCapsule: Color(0xFF17171A),
     navActivePill: Color(0xFF3A1621),
     navActiveLabel: Color(0xFFF48BA7),
@@ -161,6 +179,10 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? income,
     Color? incomeText,
     Color? upcoming,
+    Color? transfer,
+    Color? onIncome,
+    Color? onExpense,
+    Color? onTransfer,
     Color? navCapsule,
     Color? navActivePill,
     Color? navActiveLabel,
@@ -186,6 +208,10 @@ class AppColors extends ThemeExtension<AppColors> {
       income: income ?? this.income,
       incomeText: incomeText ?? this.incomeText,
       upcoming: upcoming ?? this.upcoming,
+      transfer: transfer ?? this.transfer,
+      onIncome: onIncome ?? this.onIncome,
+      onExpense: onExpense ?? this.onExpense,
+      onTransfer: onTransfer ?? this.onTransfer,
       navCapsule: navCapsule ?? this.navCapsule,
       navActivePill: navActivePill ?? this.navActivePill,
       navActiveLabel: navActiveLabel ?? this.navActiveLabel,
@@ -217,6 +243,10 @@ class AppColors extends ThemeExtension<AppColors> {
       income: l(income, other.income),
       incomeText: l(incomeText, other.incomeText),
       upcoming: l(upcoming, other.upcoming),
+      transfer: l(transfer, other.transfer),
+      onIncome: l(onIncome, other.onIncome),
+      onExpense: l(onExpense, other.onExpense),
+      onTransfer: l(onTransfer, other.onTransfer),
       navCapsule: l(navCapsule, other.navCapsule),
       navActivePill: l(navActivePill, other.navActivePill),
       navActiveLabel: l(navActiveLabel, other.navActiveLabel),

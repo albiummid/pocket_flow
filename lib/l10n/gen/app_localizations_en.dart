@@ -25,6 +25,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabAssets => 'Assets';
 
   @override
+  String get closeAction => 'Close';
+
+  @override
   String get addAction => 'Add';
 
   @override
@@ -167,4 +170,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportBackup => 'Export backup';
+
+  @override
+  String get entryNewTransaction => 'New transaction';
+
+  @override
+  String get entryEnter => 'Enter';
+
+  @override
+  String get entryOpenCalculator => 'Open calculator';
+
+  @override
+  String get entryDelete => 'Delete';
+
+  @override
+  String get entryDecimalPoint => 'Decimal point';
+
+  @override
+  String get calcTitle => 'Calculator';
+
+  @override
+  String get calcSet => 'Set';
+
+  @override
+  String calcSetAmount(String amount) {
+    return 'Set $amount';
+  }
+
+  @override
+  String get calcCheckSum => 'Check the sum';
+
+  @override
+  String get calcClear => 'Clear';
+
+  @override
+  String get calcBack => 'Back to keypad';
+
+  @override
+  String get detailsDescription => 'Description';
+
+  @override
+  String detailsCategory(String name) {
+    return 'Category: $name. Change';
+  }
+
+  @override
+  String get chooseCategory => 'Choose category';
+
+  @override
+  String get closeCategories => 'Close categories';
+
+  @override
+  String get detailsBackToAmount => 'Back to amount';
+
+  @override
+  String detailsAmountTap(String amount) {
+    return 'Amount $amount. Tap to change';
+  }
+
+  @override
+  String get addExpenseAction => 'Add expense';
+
+  @override
+  String get addIncomeAction => 'Add income';
+
+  @override
+  String get addTransferAction => 'Add transfer';
+
+  @override
+  String get noCategory => 'No category';
+
+  @override
+  String todayAt(String time) {
+    return 'Today, $time';
+  }
+
+  @override
+  String dayAt(String date, String time) {
+    return '$date, $time';
+  }
+
+  @override
+  String get calcPlus => 'Plus';
+
+  @override
+  String get calcMinus => 'Minus';
+
+  @override
+  String get calcMultiply => 'Multiply';
+
+  @override
+  String get calcDivide => 'Divide';
+
+  @override
+  String get calcEquals => 'Equals';
+
+  @override
+  String get calcOpenBracket => 'Open bracket';
+
+  @override
+  String get calcCloseBracket => 'Close bracket';
 }

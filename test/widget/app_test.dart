@@ -144,20 +144,45 @@ void main() {
 
       await tester.tap(find.bySemanticsLabel('Add'));
       await tester.pumpAndSettle();
-      expect(find.text('New expense'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Expense'));
+      await tester.pumpAndSettle();
 
-      await tester.enterText(find.byType(TextField).first, '250');
-      await tester.enterText(find.byType(TextField).last, 'Tea and snacks');
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Cash'));
+      // Keypad sheet: type 250, add 50 on the calculator, set it, pick Cash.
+      await tester.tap(find.bySemanticsLabel('2'));
+      await tester.tap(find.bySemanticsLabel('5'));
+      await tester.tap(find.bySemanticsLabel('0'));
       await tester.pump();
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Groceries'));
+      expect(find.textContaining('250.00'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Open calculator'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Plus'));
+      await tester.tap(find.bySemanticsLabel('5'));
+      await tester.tap(find.bySemanticsLabel('0'));
       await tester.pump();
-      await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+      expect(find.text('= ৳ 300.00'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Set ৳ 300.00'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('300.00'), findsOneWidget);
+      await tester.ensureVisible(find.bySemanticsLabel('Cash'));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Cash'));
+      await tester.pump();
+      await tester.tap(find.bySemanticsLabel('Enter'));
+      await tester.pumpAndSettle();
+
+      // Details screen.
+      await tester.enterText(find.byType(TextField).first, 'Tea and snacks');
+      await tester.tap(find.bySemanticsLabel('Category: No category. Change'));
+      await tester.pumpAndSettle();
+      expect(find.text('Choose category'), findsOneWidget);
+      await tester.tap(find.bySemanticsLabel('Groceries'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Add expense'));
       await tester.pumpAndSettle();
 
       expect(txRepo.items.length, 2);
       final added = txRepo.items.last;
-      expect(added.amountMinor, 25000);
+      expect(added.amountMinor, 30000);
       expect(added.accountId, 'cash');
       expect(added.title, 'Tea and snacks');
       expect(added.categoryId, 'cat_groceries');
@@ -175,7 +200,9 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Add'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.tap(find.bySemanticsLabel('Expense'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Enter'));
     await tester.pumpAndSettle();
 
     expect(find.text('Enter an amount greater than zero.'), findsOneWidget);

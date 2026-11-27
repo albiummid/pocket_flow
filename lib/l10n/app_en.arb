@@ -5,6 +5,7 @@
   "tabPlan": "Plan",
   "tabMoney": "Money",
   "tabAssets": "Assets",
+  "closeAction": "Close",
   "addAction": "Add",
   "safeToSpendToday": "Safe to spend today",
   "ofBudget": "of {amount}",
@@ -50,5 +51,73 @@
   "moneySubtitle": "Wallets, cash and banks, minus card dues",
   "updateRequiredTitle": "Update needed",
   "updateRequiredBody": "This version is no longer supported. You can still export a backup.",
-  "exportBackup": "Export backup"
+  "exportBackup": "Export backup",
+  "entryNewTransaction": "New transaction",
+  "entryEnter": "Enter",
+  "entryOpenCalculator": "Open calculator",
+  "entryDelete": "Delete",
+  "entryDecimalPoint": "Decimal point",
+  "calcTitle": "Calculator",
+  "calcSet": "Set",
+  "calcSetAmount": "Set {amount}",
+  "@calcSetAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "calcCheckSum": "Check the sum",
+  "calcClear": "Clear",
+  "calcBack": "Back to keypad",
+  "detailsDescription": "Description",
+  "detailsCategory": "Category: {name}. Change",
+  "@detailsCategory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseCategory": "Choose category",
+  "closeCategories": "Close categories",
+  "detailsBackToAmount": "Back to amount",
+  "detailsAmountTap": "Amount {amount}. Tap to change",
+  "@detailsAmountTap": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addExpenseAction": "Add expense",
+  "addIncomeAction": "Add income",
+  "addTransferAction": "Add transfer",
+  "noCategory": "No category",
+  "todayAt": "Today, {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayAt": "{date}, {time}",
+  "@dayAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "calcPlus": "Plus",
+  "calcMinus": "Minus",
+  "calcMultiply": "Multiply",
+  "calcDivide": "Divide",
+  "calcEquals": "Equals",
+  "calcOpenBracket": "Open bracket",
+  "calcCloseBracket": "Close bracket"
 }

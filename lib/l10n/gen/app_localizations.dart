@@ -128,6 +128,12 @@ abstract class AppLocalizations {
   /// **'Assets'**
   String get tabAssets;
 
+  /// No description provided for @closeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeAction;
+
   /// No description provided for @addAction.
   ///
   /// In en, this message translates to:
@@ -403,6 +409,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Export backup'**
   String get exportBackup;
+
+  /// No description provided for @entryNewTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'New transaction'**
+  String get entryNewTransaction;
+
+  /// No description provided for @entryEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get entryEnter;
+
+  /// No description provided for @entryOpenCalculator.
+  ///
+  /// In en, this message translates to:
+  /// **'Open calculator'**
+  String get entryOpenCalculator;
+
+  /// No description provided for @entryDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get entryDelete;
+
+  /// No description provided for @entryDecimalPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Decimal point'**
+  String get entryDecimalPoint;
+
+  /// No description provided for @calcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculator'**
+  String get calcTitle;
+
+  /// No description provided for @calcSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get calcSet;
+
+  /// No description provided for @calcSetAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Set {amount}'**
+  String calcSetAmount(String amount);
+
+  /// No description provided for @calcCheckSum.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the sum'**
+  String get calcCheckSum;
+
+  /// No description provided for @calcClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get calcClear;
+
+  /// No description provided for @calcBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to keypad'**
+  String get calcBack;
+
+  /// No description provided for @detailsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get detailsDescription;
+
+  /// No description provided for @detailsCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category: {name}. Change'**
+  String detailsCategory(String name);
+
+  /// No description provided for @chooseCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose category'**
+  String get chooseCategory;
+
+  /// No description provided for @closeCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Close categories'**
+  String get closeCategories;
+
+  /// No description provided for @detailsBackToAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to amount'**
+  String get detailsBackToAmount;
+
+  /// No description provided for @detailsAmountTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount {amount}. Tap to change'**
+  String detailsAmountTap(String amount);
+
+  /// No description provided for @addExpenseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get addExpenseAction;
+
+  /// No description provided for @addIncomeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add income'**
+  String get addIncomeAction;
+
+  /// No description provided for @addTransferAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transfer'**
+  String get addTransferAction;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get noCategory;
+
+  /// No description provided for @todayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {time}'**
+  String todayAt(String time);
+
+  /// No description provided for @dayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {time}'**
+  String dayAt(String date, String time);
+
+  /// No description provided for @calcPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Plus'**
+  String get calcPlus;
+
+  /// No description provided for @calcMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'Minus'**
+  String get calcMinus;
+
+  /// No description provided for @calcMultiply.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiply'**
+  String get calcMultiply;
+
+  /// No description provided for @calcDivide.
+  ///
+  /// In en, this message translates to:
+  /// **'Divide'**
+  String get calcDivide;
+
+  /// No description provided for @calcEquals.
+  ///
+  /// In en, this message translates to:
+  /// **'Equals'**
+  String get calcEquals;
+
+  /// No description provided for @calcOpenBracket.
+  ///
+  /// In en, this message translates to:
+  /// **'Open bracket'**
+  String get calcOpenBracket;
+
+  /// No description provided for @calcCloseBracket.
+  ///
+  /// In en, this message translates to:
+  /// **'Close bracket'**
+  String get calcCloseBracket;
 }
 
 class _AppLocalizationsDelegate

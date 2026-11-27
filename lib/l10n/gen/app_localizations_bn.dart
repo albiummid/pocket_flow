@@ -25,6 +25,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tabAssets => 'সম্পদ';
 
   @override
+  String get closeAction => 'বন্ধ করুন';
+
+  @override
   String get addAction => 'যোগ করুন';
 
   @override
@@ -166,4 +169,104 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get exportBackup => 'ব্যাকআপ এক্সপোর্ট';
+
+  @override
+  String get entryNewTransaction => 'নতুন লেনদেন';
+
+  @override
+  String get entryEnter => 'এন্টার';
+
+  @override
+  String get entryOpenCalculator => 'ক্যালকুলেটর খুলুন';
+
+  @override
+  String get entryDelete => 'মুছুন';
+
+  @override
+  String get entryDecimalPoint => 'দশমিক বিন্দু';
+
+  @override
+  String get calcTitle => 'ক্যালকুলেটর';
+
+  @override
+  String get calcSet => 'সেট';
+
+  @override
+  String calcSetAmount(String amount) {
+    return 'সেট $amount';
+  }
+
+  @override
+  String get calcCheckSum => 'যোগফল দেখুন';
+
+  @override
+  String get calcClear => 'মুছে ফেলুন';
+
+  @override
+  String get calcBack => 'কীপ্যাডে ফিরুন';
+
+  @override
+  String get detailsDescription => 'বিবরণ';
+
+  @override
+  String detailsCategory(String name) {
+    return 'ক্যাটাগরি: $name। পরিবর্তন করুন';
+  }
+
+  @override
+  String get chooseCategory => 'ক্যাটাগরি বাছুন';
+
+  @override
+  String get closeCategories => 'ক্যাটাগরি বন্ধ করুন';
+
+  @override
+  String get detailsBackToAmount => 'পরিমাণে ফিরুন';
+
+  @override
+  String detailsAmountTap(String amount) {
+    return 'পরিমাণ $amount। বদলাতে ট্যাপ করুন';
+  }
+
+  @override
+  String get addExpenseAction => 'খরচ যোগ করুন';
+
+  @override
+  String get addIncomeAction => 'আয় যোগ করুন';
+
+  @override
+  String get addTransferAction => 'ট্রান্সফার যোগ করুন';
+
+  @override
+  String get noCategory => 'ক্যাটাগরি নেই';
+
+  @override
+  String todayAt(String time) {
+    return 'আজ, $time';
+  }
+
+  @override
+  String dayAt(String date, String time) {
+    return '$date, $time';
+  }
+
+  @override
+  String get calcPlus => 'যোগ';
+
+  @override
+  String get calcMinus => 'বিয়োগ';
+
+  @override
+  String get calcMultiply => 'গুণ';
+
+  @override
+  String get calcDivide => 'ভাগ';
+
+  @override
+  String get calcEquals => 'সমান';
+
+  @override
+  String get calcOpenBracket => 'বন্ধনী খুলুন';
+
+  @override
+  String get calcCloseBracket => 'বন্ধনী বন্ধ করুন';
 }

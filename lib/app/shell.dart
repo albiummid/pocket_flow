@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/widgets/capsule_nav.dart';
+import 'package:pocket_flow/features/transactions/presentation/add_menu.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
 /// The frame around the four tabs: floating capsule plus the round + button.
@@ -42,8 +43,7 @@ class AppShell extends StatelessWidget {
             bottom: 16 + bottom,
             child: AddButton(
               semanticLabel: l10n.addAction,
-              // TODO(add-flow): open the arc menu (Expense, Income, Transfer).
-              onPressed: () => context.push('/add?kind=expense'),
+              onPressed: () => showAddMenu(context),
             ),
           ),
         ],

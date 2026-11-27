@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pocket_flow/app/di.dart';
+import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
 
@@ -28,3 +29,13 @@ final balancesProvider =
       }
       return AsyncData(withBalances(a, f));
     });
+
+/// The chip icon for an account, as in the design: phone for wallets, wallet
+/// for cash, columns for banks.
+AppIcon accountAppIcon(Account a) => switch (a.type) {
+  AccountType.wallet => AppIcon.phone,
+  AccountType.cash => AppIcon.wallet,
+  AccountType.bank || AccountType.savings => AppIcon.bank,
+  AccountType.creditCard => AppIcon.receipt,
+  AccountType.gold => AppIcon.grid,
+};
