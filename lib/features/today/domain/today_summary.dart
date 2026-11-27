@@ -1,4 +1,3 @@
-import 'package:pocket_flow/core/clock.dart';
 import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
 import 'package:pocket_flow/features/today/domain/safe_to_spend.dart';
@@ -45,7 +44,13 @@ TodaySummary buildTodaySummary({
   final free = balance - reserved;
 
   final nextIncome = DateTime(now.year, now.month + 1, 1);
-  final daysLeft = nextIncome.difference(now.startOfDay).inDays;
+  // Calendar days, computed in UTC so a daylight-saving shift never makes a
+  // day 23 or 25 hours long.
+  final daysLeft = DateTime.utc(
+    nextIncome.year,
+    nextIncome.month,
+    nextIncome.day,
+  ).difference(DateTime.utc(now.year, now.month, now.day)).inDays;
 
   return TodaySummary(
     balance: balance,

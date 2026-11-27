@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/core/formatting.dart';
 import 'package:pocket_flow/design/tokens.dart';
@@ -65,11 +66,33 @@ class MoneyScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
-                  // TODO(accounts): the + beside the amount opens "add account".
-                  const SizedBox(width: 48, height: 48),
+                  IconButton(
+                    tooltip: l10n.addAccount,
+                    onPressed: () => context.push('/accounts/new'),
+                    icon: const Icon(Icons.add_rounded),
+                    iconSize: AppIconSize.nav,
+                    constraints: const BoxConstraints.tightFor(
+                      width: kMinTapTarget,
+                      height: kMinTapTarget,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 20),
+              if (items.isEmpty)
+                AppCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.noAccountsYet, style: context.type.body),
+                      const SizedBox(height: AppSpace.s12),
+                      FilledButton(
+                        onPressed: () => context.push('/accounts/new'),
+                        child: Text(l10n.addAccount),
+                      ),
+                    ],
+                  ),
+                ),
               LayoutBuilder(
                 builder: (context, box) {
                   final half = (box.maxWidth - 10) / 2;

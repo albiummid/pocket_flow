@@ -7,7 +7,8 @@ Money tk(int taka) => Money(taka * 100, Currency.bdt);
 void main() {
   test('daily budget is what is left after bills, spread over the days until income', () {
     final s = computeSafeToSpend(
-      free: tk(90000),
+      // 88,700 now + 1,300 already spent today = 90,000 at the start of the day.
+      free: tk(88700),
       billsBeforeNextIncome: tk(15000),
       daysUntilNextIncome: 15,
       spentToday: tk(1300),
@@ -19,7 +20,7 @@ void main() {
 
   test('overspending today leaves nothing, never a negative number', () {
     final s = computeSafeToSpend(
-      free: tk(30000),
+      free: tk(25000),
       billsBeforeNextIncome: tk(0),
       daysUntilNextIncome: 10,
       spentToday: tk(5000),
@@ -49,5 +50,18 @@ void main() {
       spentToday: tk(0),
     );
     expect(s.dailyBudget, tk(1000));
+  });
+
+  test('today spending is counted once, not twice', () {
+    // Start of day: 10,000 free, 10 days to go => 1,000 a day.
+    // After spending 400 the balance is 9,600.
+    final s = computeSafeToSpend(
+      free: tk(9600),
+      billsBeforeNextIncome: tk(0),
+      daysUntilNextIncome: 10,
+      spentToday: tk(400),
+    );
+    expect(s.dailyBudget, tk(1000));
+    expect(s.remaining, tk(600));
   });
 }

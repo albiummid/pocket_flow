@@ -27,3 +27,8 @@ Revisit if: app lock needs to derive the key from the user's PIN.
 Context: the code used `joma`, docs said `waflow`; the owner calls the app Pocket Flow.
 Decision: product name Pocket Flow, Dart package `pocket_flow`, placeholder app id `dev.pocketflow.app` (change before publishing), database file `pocket_flow.db`, keystore entry `pocket_flow.db.key`, Bangla name পকেট ফ্লো. Old dev databases are not migrated (no released builds).
 Revisit if: the store listing needs a different id or name.
+
+## 2026-11-27 — Safe-to-spend counts today's spending once
+Context: §6 proposed `(free - bills) / days`, then `- spentToday`. `free` is taken from current balances, which already exclude today's spending, so the proposed rule subtracted it twice.
+Decision: `dailyBudget = (free + spentToday - billsBeforeNextIncome) / daysUntilNextIncome`; `remaining = max(0, dailyBudget - spentToday)`. Confirmed by the owner. Reserved money and bills are zero until goals and planned payments exist.
+Revisit if: income can arrive mid-month on a known schedule (then replace the "1st of next month" placeholder).

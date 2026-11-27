@@ -103,6 +103,45 @@ class AppLocalizationsEn extends AppLocalizations {
       'The amount\'s currency must match the account\'s currency.';
 
   @override
+  String get addAccount => 'Add account';
+
+  @override
+  String get fieldAccountName => 'Account name';
+
+  @override
+  String get fieldAccountType => 'Type';
+
+  @override
+  String get fieldOpeningBalance => 'Opening balance';
+
+  @override
+  String get fieldAmountOwed => 'Amount owed';
+
+  @override
+  String get accountTypeBank => 'Bank';
+
+  @override
+  String get accountTypeWallet => 'Mobile wallet';
+
+  @override
+  String get accountTypeCash => 'Cash';
+
+  @override
+  String get accountTypeCreditCard => 'Credit card';
+
+  @override
+  String get accountTypeSavings => 'Savings';
+
+  @override
+  String get accountTypeGold => 'Gold';
+
+  @override
+  String get errorMissingName => 'Enter a name for the account.';
+
+  @override
+  String get noAccountsYet => 'No accounts yet. Add one to start recording.';
+
+  @override
   String get errorMissingDestination => 'Choose the account to transfer to.';
 
   @override

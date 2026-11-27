@@ -103,6 +103,46 @@ class AppLocalizationsBn extends AppLocalizations {
       'পরিমাণের মুদ্রা অ্যাকাউন্টের মুদ্রার সাথে মিলতে হবে।';
 
   @override
+  String get addAccount => 'অ্যাকাউন্ট যোগ করুন';
+
+  @override
+  String get fieldAccountName => 'অ্যাকাউন্টের নাম';
+
+  @override
+  String get fieldAccountType => 'ধরন';
+
+  @override
+  String get fieldOpeningBalance => 'শুরুর ব্যালেন্স';
+
+  @override
+  String get fieldAmountOwed => 'বকেয়া পরিমাণ';
+
+  @override
+  String get accountTypeBank => 'ব্যাংক';
+
+  @override
+  String get accountTypeWallet => 'মোবাইল ওয়ালেট';
+
+  @override
+  String get accountTypeCash => 'নগদ';
+
+  @override
+  String get accountTypeCreditCard => 'ক্রেডিট কার্ড';
+
+  @override
+  String get accountTypeSavings => 'সঞ্চয়';
+
+  @override
+  String get accountTypeGold => 'সোনা';
+
+  @override
+  String get errorMissingName => 'অ্যাকাউন্টের একটি নাম লিখুন।';
+
+  @override
+  String get noAccountsYet =>
+      'এখনও কোনো অ্যাকাউন্ট নেই। লেখা শুরু করতে একটি যোগ করুন।';
+
+  @override
   String get errorMissingDestination => 'যে অ্যাকাউন্টে পাঠাবেন সেটি বেছে নিন।';
 
   @override

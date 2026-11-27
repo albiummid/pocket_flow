@@ -98,9 +98,10 @@ void main() {
     // Balance: 43,590 + 1,00,000 + 18,000 - 1,240 spent today = 1,60,350.
     // Nothing is reserved yet, so Balance and Free show the same figure.
     expect(find.text('৳ 1,60,350'), findsNWidgets(2));
-    // 6 days until the 1st: 1,60,350 / 6 = 26,725 a day, less 1,240 spent today.
-    expect(find.text('of ৳ 26,725'), findsOneWidget);
-    expect(find.text('৳ 25,485'), findsOneWidget);
+    // Start of day: 1,60,350 + 1,240 spent today = 1,61,590. Six days to the
+    // 1st: 1,61,590 / 6 = 26,931.66 a day, less 1,240 spent = 25,691.66 left.
+    expect(find.text('of ৳ 26,931.66'), findsOneWidget);
+    expect(find.text('৳ 25,691.66'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -179,5 +180,45 @@ void main() {
 
     expect(find.text('Enter an amount greater than zero.'), findsOneWidget);
     expect(txRepo.items.length, 1);
+  });
+
+  testWidgets('Money tab: the + opens Add account and saving shows it', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Add account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Account name'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).first, 'Rocket');
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Mobile wallet'));
+    await tester.pump();
+    await tester.enterText(find.byType(TextField).last, '1,000');
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+
+    // Back on Money; spendable grows by 1,000: 1,51,950 + 1,000.
+    expect(find.text('Rocket'), findsOneWidget);
+    expect(find.text('৳ 1,52,950'), findsOneWidget);
+  });
+
+  testWidgets('Add account refuses a blank name', (tester) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Add account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Enter a name for the account.'), findsOneWidget);
   });
 }

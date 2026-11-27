@@ -7,6 +7,7 @@ import 'package:pocket_flow/data/database/app_database.dart';
 import 'package:pocket_flow/data/database/connection.dart';
 import 'package:pocket_flow/features/accounts/data/drift_account_repository.dart';
 import 'package:pocket_flow/features/accounts/domain/account_repository.dart';
+import 'package:pocket_flow/features/accounts/domain/create_account.dart';
 import 'package:pocket_flow/features/categories/data/drift_category_repository.dart';
 import 'package:pocket_flow/features/categories/domain/category_repository.dart';
 import 'package:pocket_flow/features/transactions/data/drift_transaction_repository.dart';
@@ -26,6 +27,13 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 
 final accountRepositoryProvider = Provider<AccountRepository>(
   (ref) => DriftAccountRepository(ref.watch(databaseProvider)),
+);
+
+final createAccountProvider = Provider<CreateAccount>(
+  (ref) => CreateAccount(
+    repository: ref.watch(accountRepositoryProvider),
+    newId: ref.watch(newIdProvider),
+  ),
 );
 
 final categoryRepositoryProvider = Provider<CategoryRepository>(

@@ -5,6 +5,7 @@ enum FailureCode {
   sameAccountTransfer,
   missingDestination,
   currencyMismatch,
+  missingName,
 }
 
 final class Failure {

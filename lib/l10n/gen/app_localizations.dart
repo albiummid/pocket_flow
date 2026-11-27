@@ -278,6 +278,84 @@ abstract class AppLocalizations {
   /// **'The amount\'s currency must match the account\'s currency.'**
   String get errorCurrencyMismatch;
 
+  /// No description provided for @addAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get addAccount;
+
+  /// No description provided for @fieldAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account name'**
+  String get fieldAccountName;
+
+  /// No description provided for @fieldAccountType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get fieldAccountType;
+
+  /// No description provided for @fieldOpeningBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get fieldOpeningBalance;
+
+  /// No description provided for @fieldAmountOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount owed'**
+  String get fieldAmountOwed;
+
+  /// No description provided for @accountTypeBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get accountTypeBank;
+
+  /// No description provided for @accountTypeWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile wallet'**
+  String get accountTypeWallet;
+
+  /// No description provided for @accountTypeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get accountTypeCash;
+
+  /// No description provided for @accountTypeCreditCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit card'**
+  String get accountTypeCreditCard;
+
+  /// No description provided for @accountTypeSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get accountTypeSavings;
+
+  /// No description provided for @accountTypeGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get accountTypeGold;
+
+  /// No description provided for @errorMissingName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for the account.'**
+  String get errorMissingName;
+
+  /// No description provided for @noAccountsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet. Add one to start recording.'**
+  String get noAccountsYet;
+
   /// No description provided for @errorMissingDestination.
   ///
   /// In en, this message translates to:

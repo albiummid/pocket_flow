@@ -21,12 +21,16 @@ final class SafeToSpend {
   }
 }
 
-/// Proposed rule (see CLAUDE.md, section 6):
+/// Rule (confirmed, see docs/decisions.md):
 ///
-///   dailyBudget = (free - billsBeforeNextIncome) / daysUntilNextIncome
+///   dailyBudget = (free + spentToday - billsBeforeNextIncome)
+///                 / daysUntilNextIncome
 ///   remaining   = max(0, dailyBudget - spentToday)
 ///
-/// [free] is spendable money minus reserved money.
+/// [free] is spendable money minus reserved money, read from CURRENT balances,
+/// which already have today's spending taken out. Adding [spentToday] back
+/// gives the money available at the start of the day, so today's spending is
+/// counted once (against the budget) and not twice.
 SafeToSpend computeSafeToSpend({
   required Money free,
   required Money billsBeforeNextIncome,
@@ -34,7 +38,9 @@ SafeToSpend computeSafeToSpend({
   required Money spentToday,
 }) {
   final days = daysUntilNextIncome < 1 ? 1 : daysUntilNextIncome;
-  final pool = (free - billsBeforeNextIncome).max(Money.zero(free.currency));
+  final pool = (free + spentToday - billsBeforeNextIncome).max(
+    Money.zero(free.currency),
+  );
   final daily = Money(pool.minor ~/ days, free.currency);
   final remaining = (daily - spentToday).max(Money.zero(free.currency));
   return SafeToSpend(

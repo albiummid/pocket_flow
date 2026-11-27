@@ -150,7 +150,7 @@ Store mg; convert only for display and input. Round-trip tests are mandatory.
 - `money` (Money tab total) = spendable − credit-card dues.
 - `reserved` = sum of goal and reserve balances. `free` = spendable − reserved.
 - `netWorth` = money + savings + gold value + loans lent − loans borrowed.
-- **Safe to spend today** (proposed): `dailyBudget = (free − bills due before next income) / days until next income`, then `safeToday = max(0, dailyBudget − spentToday)`. The progress bar shows spent against the daily budget.
+- **Safe to spend today** (decided 2026-11-27): `dailyBudget = (free + spentToday − bills due before next income) / days until next income`, then `safeToday = max(0, dailyBudget − spentToday)`. `free` comes from current balances, which already include today's spending, so `spentToday` is added back to avoid counting it twice. The progress bar shows spent against the daily budget.
 
 Design sample figures (for seeding and screenshots only): net worth ৳ 3,74,450; accounts ৳ 2,48,350; reserved ৳ 85,000; free ৳ 1,63,350; DPS ৳ 1,20,000; credit card −৳ 8,400 (min ৳ 840, due 28 Nov); Money tab ৳ 2,39,950; upcoming bills ৳ 3,150 (DESCO ৳ 2,150, Internet ৳ 1,000); overdue Mobile recharge ৳ 650.
 
@@ -283,7 +283,7 @@ Each step ends with tests passing and the screens matching the canvas in light a
 
 ## 12. Open items
 
-- Safe-to-spend formula is proposed; confirm.
+- ~~Safe-to-spend formula~~ confirmed 2026-11-27 (see section 7 and docs/decisions.md).
 - Hidden-amounts mode is only designed on Today; apply to Money and Assets.
 - The Money tab "Arrange" feature (moving types between boxes and cards) was dropped; placement is by the tabs.
 - Loans total differs between two design screens (Assets list shows +৳ 2,500; Classic shows +৳ 14,500 net with one person included). Define one rule when building the loans ledger.

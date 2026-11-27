@@ -86,6 +86,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     FailureCode.sameAccountTransfer => l10n.errorSameAccount,
     FailureCode.missingDestination => l10n.errorMissingDestination,
     FailureCode.currencyMismatch => l10n.errorCurrencyMismatch,
+    FailureCode.missingName => l10n.errorMissingName,
   };
 
   @override
@@ -152,6 +153,14 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
           const SizedBox(height: 20),
           Text(l10n.fieldAccount, style: context.type.section),
           const SizedBox(height: 8),
+          if (accounts.isEmpty)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed: () => context.push('/accounts/new'),
+                child: Text(l10n.noAccountsYet),
+              ),
+            ),
           Wrap(
             spacing: 8,
             runSpacing: 8,
