@@ -206,6 +206,12 @@ abstract class AppLocalizations {
   /// **'Show more'**
   String get showMore;
 
+  /// No description provided for @settingsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your setting. It stays on for this session.'**
+  String get settingsSaveFailed;
+
   /// No description provided for @newExpense.
   ///
   /// In en, this message translates to:

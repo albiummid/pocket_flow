@@ -66,6 +66,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showMore => 'Show more';
 
   @override
+  String get settingsSaveFailed =>
+      'Couldn\'t save your setting. It stays on for this session.';
+
+  @override
   String get newExpense => 'New expense';
 
   @override

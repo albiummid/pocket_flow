@@ -65,7 +65,7 @@ void main() {
   );
 
   test(
-    'a throwing save rethrows from change and keeps the in-memory value',
+    'a failing save keeps the in-memory value and counts one failure',
     () async {
       final store = _FakeSettingsStore()
         ..loadCompleter.complete(const AppSettings())
@@ -76,18 +76,17 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(settingsProvider.future);
+      expect(container.read(settingsSaveFailuresProvider), 0);
 
-      await expectLater(
-        container
-            .read(settingsProvider.notifier)
-            .change((s) => s.copyWith(pureBlack: true)),
-        throwsA(isA<StateError>()),
-      );
+      await container
+          .read(settingsProvider.notifier)
+          .change((s) => s.copyWith(pureBlack: true));
 
       expect(
         container.read(currentSettingsProvider),
         const AppSettings(pureBlack: true),
       );
+      expect(container.read(settingsSaveFailuresProvider), 1);
       expect(store.lastSaved, isNull);
     },
   );

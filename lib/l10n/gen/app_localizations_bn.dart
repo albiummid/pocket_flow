@@ -66,6 +66,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get showMore => 'আরও দেখুন';
 
   @override
+  String get settingsSaveFailed =>
+      'সেটিংস সংরক্ষণ করা যায়নি। এই সেশনে এটি চালু থাকবে।';
+
+  @override
   String get newExpense => 'নতুন খরচ';
 
   @override

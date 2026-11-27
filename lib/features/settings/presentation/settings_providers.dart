@@ -12,13 +12,18 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
   @override
   Future<AppSettings> build() => ref.read(settingsStoreProvider).load();
 
-  /// Applies [change] in memory at once, then saves it. A failed save is
-  /// rethrown so the caller can show it; the in-memory value stays applied.
+  /// Applies [edit] in memory at once, then saves it. A failed save does not
+  /// throw: the in-memory value stays applied and the failure is counted in
+  /// [settingsSaveFailuresProvider], which the app turns into a message.
   Future<void> change(AppSettings Function(AppSettings current) edit) async {
     final current = await _loaded();
     final next = edit(current);
     state = AsyncData(next);
-    await ref.read(settingsStoreProvider).save(next);
+    try {
+      await ref.read(settingsStoreProvider).save(next);
+    } on Object {
+      ref.read(settingsSaveFailuresProvider.notifier).report();
+    }
   }
 
   Future<AppSettings> _loaded() async {
@@ -34,6 +39,18 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
 final settingsProvider = AsyncNotifierProvider<SettingsNotifier, AppSettings>(
   SettingsNotifier.new,
 );
+
+/// Counts failed saves. The app listens to it and shows a message each time
+/// it goes up.
+class SaveFailuresNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void report() => state = state + 1;
+}
+
+final settingsSaveFailuresProvider =
+    NotifierProvider<SaveFailuresNotifier, int>(SaveFailuresNotifier.new);
 
 /// The settings for synchronous readers. Defaults until the first load
 /// completes, so the first frame always renders.

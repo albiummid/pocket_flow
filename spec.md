@@ -46,7 +46,7 @@ Implemented SQL `GROUP BY` net-flow aggregation in `DriftTransactionRepository.w
 
 ### R3. Settings load without races (Medium) — Done
 
-Converted `SettingsNotifier` (`lib/features/settings/presentation/settings_providers.dart`) to `AsyncNotifier<AppSettings>` with `build()` returning `settingsStore.load()`, `change(...)` awaiting the loaded state before applying edits and rethrowing save errors while keeping the in-memory value, and `currentSettingsProvider` providing defaults during startup. Tested in `test/features/settings/settings_notifier_test.dart`.
+Converted `SettingsNotifier` (`lib/features/settings/presentation/settings_providers.dart`) to `AsyncNotifier<AppSettings>` with `build()` returning `settingsStore.load()`, `change(...)` awaiting the loaded state before applying edits and counting save failures in settingsSaveFailuresProvider (the app shows a snackbar for each) while keeping the in-memory value, and `currentSettingsProvider` providing defaults during startup. Tested in `test/features/settings/settings_notifier_test.dart`.
 
 ### R4. Add `watchById` to `AccountRepository` (Medium) — Done
 
@@ -90,7 +90,7 @@ Each step ends with `dart format .`, `flutter analyze`, `dart run tool/check_arc
 | R1 | Use-case unit tests | done | `test/features/today/get_today_summary_test.dart`, `test/features/assets/get_net_worth_test.dart` |
 | R1 | Existing domain tests | done | `test/features/today/safe_to_spend_test.dart`, `test/features/assets/net_worth_test.dart` |
 | R2 | Flow regression vs Dart fold | done | `test/data/transaction_repository_test.dart` |
-| R3 | Load ordering, throwing save, first frame | done | `test/features/settings/settings_notifier_test.dart`, `test/features/settings_store_test.dart` |
+| R3 | Load ordering, failing save counted, first frame | done | `test/features/settings/settings_notifier_test.dart`, `test/features/settings_store_test.dart` |
 | R4 | `watchById` stream | done | `test/data/account_repository_test.dart` |
 | R5 | Paging, aggregate totals | done | `test/data/transaction_repository_test.dart` |
 | R6 | Error mapping, analyzer exhaustiveness | re-scoped (unchanged) | `test/features/transactions/add_transaction_test.dart`, `test/features/accounts/create_account_test.dart` |

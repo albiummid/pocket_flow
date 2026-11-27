@@ -18,6 +18,7 @@
   "ledger": "খাতা",
   "noTransactions": "এই দিনে এখনো কিছু লেখা হয়নি।",
   "showMore": "আরও দেখুন",
+  "settingsSaveFailed": "সেটিংস সংরক্ষণ করা যায়নি। এই সেশনে এটি চালু থাকবে।",
   "newExpense": "নতুন খরচ",
   "newIncome": "নতুন আয়",
   "newTransfer": "নতুন ট্রান্সফার",

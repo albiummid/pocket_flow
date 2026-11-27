@@ -18,6 +18,7 @@
   "ledger": "Ledger",
   "noTransactions": "Nothing recorded for this day yet.",
   "showMore": "Show more",
+  "settingsSaveFailed": "Couldn't save your setting. It stays on for this session.",
   "newExpense": "New expense",
   "newIncome": "New income",
   "newTransfer": "New transfer",
