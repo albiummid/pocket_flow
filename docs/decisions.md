@@ -42,3 +42,18 @@ Revisit if: a 4th top-level tab is added later (which would make inline labels o
 Context: `Jewelry.dc.html` displays both Market value and If sold today; §6 notes Zakat nisab can be measured in gold (7.5 tola = 87.48 g) or silver (52.5 tola = 612.36 g) at 2.5%.
 Decision: Jewelry sell-back value is estimated at 85% of pure metal market value (excluding making charges). Backup format bumped to version 2 with automatic v0/v1 migration covering all domain tables (including jewelry, gold rates, and import batches). Zakat defaults to the silver nisab threshold with a live toggle to gold nisab.
 Revisit if: user-configurable buyback deduction percentages or per-account zakatable overrides are requested.
+
+## 2026-11-29 — 2-tab navigation, Classic/Modern navbar modes, and Plan in top sheet
+Context: Supersedes the 2026-11-27 3-tab layout decision. The owner wants an Ivy Wallet-style Classic navbar option alongside the Modern floating capsule (without the `_GlassRim` shine border), and wants the Plan tab moved into the anchored top menu sheet.
+Decision: `AppShell` uses 2 bottom tabs (`Home`, `Money`) plus the `+` button, with a Settings toggle between `Modern` (floating `CapsuleNav` + right-side `+`) and `Classic` (Ivy-style full-width bar with `Home` left, centered `+`, `Money` right). `Plan` (`/plan`) becomes a pushed screen launched from the anchored top sheet.
+Revisit if: a 3rd primary bottom tab is re-introduced.
+
+## 2026-11-29 — Ivy-style unified bottom sheets and file-based backup/import
+Context: Several Add flows (`/accounts/new`, `/schedule`, Add Category, Add Buying Item) were still full-screen routes or centered dialogs, and Backup/Import relied on clipboard and multi-line text fields.
+Decision: Standardize Add/Create/Edit flows on a unified Ivy-style `showAppSheet` anatomy (rounded top corners, header with close/delete actions, inline controls, pinned full-width pill CTA). Replace text-field/clipboard import/export with native `file_picker` and `share_plus` / save-to-device flows.
+Revisit if: a multi-step wizard requires a dedicated full-screen flow.
+
+## 2026-11-29 — In-app Notifications center and GitHub Releases updater
+Context: Notification bell icons across tabs were stubbed, `ScheduleScreen` reminder offsets were not persisted, and `lib/features/update/` had domain/UI scaffolding without a live release source.
+Decision: Add `/notifications` aggregating due/overdue `PlannedPayment` items (with persisted `remindOffsets`), over/near-budget categories, pending SMS inbox items, and persisted `autoBackup` reminders. Wire `UpdateDecision` (`optional`, `force`, `blocked`) to GitHub Releases (`releases/latest` with `version.json` asset first, falling back to `tag_name`, body markers, and `.apk` asset with in-app Android download + installer and browser fallback).
+Revisit if: OS background push notifications or an app-store-only distribution channel is adopted.
