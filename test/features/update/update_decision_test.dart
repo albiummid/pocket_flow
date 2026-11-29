@@ -124,5 +124,27 @@ void main() {
         UpdateState.optional,
       );
     });
+
+    test('prefers universal app-release.apk when split APKs are present', () {
+      final manifest = parseGitHubReleaseToManifest({
+        'tag_name': 'v1.7.0',
+        'assets': [
+          {
+            'name': 'app-arm64-v8a-release.apk',
+            'browser_download_url': 'https://example.com/arm64.apk',
+          },
+          {
+            'name': 'app-release.apk',
+            'browser_download_url': 'https://example.com/universal.apk',
+          },
+          {
+            'name': 'app-x86_64-release.apk',
+            'browser_download_url': 'https://example.com/x86_64.apk',
+          },
+        ],
+      });
+      expect(manifest, isNotNull);
+      expect(manifest!.apkUrl, 'https://example.com/universal.apk');
+    });
   });
 }
