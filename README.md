@@ -32,5 +32,5 @@ flutter test
 
 - **Database encryption.** The database is SQLCipher. The build is selected in `pubspec.yaml` under `hooks: user_defines: sqlite3: source: sqlcipher`, and the key lives in the platform keystore. The connection refuses to open if SQLCipher is not the loaded library. A test checks the file on disk is unreadable.
 - **Fonts.** Inter and Noto Sans Bengali are not bundled yet. Put the files in `assets/fonts` and uncomment the `fonts:` block in `pubspec.yaml`.
-- **App id.** `dev.pocketflow.app` is a placeholder; change it before publishing (`flutter create . --org your.org` does not rename an existing app, so edit the Android and iOS identifiers).
+- **App id.** `albiummid.pocketflow.app` (configured in `android/app/build.gradle.kts` and `ios/Runner.xcodeproj/project.pbxproj`).
 - **Material.** Flutter 3.50 moved Material into the `material_ui` package; code imports `package:material_ui/material_ui.dart`.

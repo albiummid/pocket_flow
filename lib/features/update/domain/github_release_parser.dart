@@ -69,6 +69,7 @@ VersionManifest? parseGitHubReleaseToManifest(
 
 String? _findApkUrl(Object? assets) {
   if (assets is! List) return null;
+  String? fallbackUrl;
   for (final item in assets) {
     if (item is! Map) continue;
     final name = item['name'];
@@ -77,8 +78,11 @@ String? _findApkUrl(Object? assets) {
         name.toLowerCase().endsWith('.apk') &&
         url is String &&
         url.isNotEmpty) {
-      return url;
+      if (name.toLowerCase() == 'app-release.apk') {
+        return url;
+      }
+      fallbackUrl ??= url;
     }
   }
-  return null;
+  return fallbackUrl;
 }

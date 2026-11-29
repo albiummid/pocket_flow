@@ -1,4 +1,4 @@
-package dev.pocketflow.app
+package albiummid.pocketflow.app
 
 import io.flutter.embedding.android.FlutterActivity
 
