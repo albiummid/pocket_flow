@@ -23,7 +23,9 @@ class SettingsScreen extends ConsumerWidget {
     final c = context.colors;
     final s = ref.watch(currentSettingsProvider);
     final base = ref.watch(baseCurrencyProvider);
-    final version = ref.watch(currentAppVersionProvider);
+    final version =
+        ref.watch(installedAppVersionProvider).value ??
+        ref.watch(currentAppVersionProvider);
     final categories =
         ref.watch(categoriesProvider).value ?? const <Category>[];
     final expenseCount = categories
@@ -189,10 +191,10 @@ class SettingsScreen extends ConsumerWidget {
                       final manifest = await ref
                           .read(releaseFetcherProvider)
                           .fetchLatestRelease();
+                      final current = await ref.read(
+                        installedAppVersionProvider.future,
+                      );
                       if (!context.mounted) return;
-                      final current =
-                          ref.read(installedAppVersionProvider).value ??
-                          version;
                       if (manifest == null) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text(l10n.updateUpToDate)),

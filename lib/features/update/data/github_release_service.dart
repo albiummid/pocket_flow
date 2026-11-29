@@ -75,18 +75,27 @@ final class GitHubReleaseService implements ReleaseFetcher {
     final sink = file.openWrite();
     final total = res.contentLength ?? 0;
     var received = 0;
+    var lastReportedPercent = -1;
     try {
       await for (final chunk in res.stream) {
         sink.add(chunk);
         received += chunk.length;
         if (total > 0) {
-          onProgress((received / total).clamp(0.0, 1.0));
+          final progress = (received / total).clamp(0.0, 1.0);
+          final percent = (progress * 100).floor();
+          if (percent != lastReportedPercent) {
+            lastReportedPercent = percent;
+            onProgress(progress);
+          }
         }
       }
       await sink.flush();
     } finally {
       await sink.close();
     }
-    await OpenFilex.open(file.path);
+    final openResult = await OpenFilex.open(file.path);
+    if (openResult.type != ResultType.done) {
+      throw StateError(openResult.message);
+    }
   }
 }

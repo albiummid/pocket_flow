@@ -212,7 +212,12 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
             ],
             if (_downloading) ...[
               const SizedBox(height: 8),
-              Text(l10n.updateDownloading, style: context.type.meta),
+              Text(
+                _progress > 0
+                    ? '${l10n.updateDownloading} ${(_progress * 100).round()}%'
+                    : l10n.updateDownloading,
+                style: context.type.meta,
+              ),
               const SizedBox(height: 6),
               LinearProgressIndicator(value: _progress > 0 ? _progress : null),
               const SizedBox(height: 8),
@@ -277,20 +282,51 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
                         height: 52,
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         decoration: BoxDecoration(
-                          color: c.primary,
+                          color: _downloading
+                              ? c.primary.withValues(alpha: 0.6)
+                              : c.primary,
                           borderRadius: BorderRadius.circular(26),
                         ),
                         alignment: Alignment.center,
-                        child: Text(
-                          l10n.updateInstallAction,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.type.section.copyWith(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                            color: c.onPrimary,
-                          ),
-                        ),
+                        child: _downloading
+                            ? Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    width: 16,
+                                    height: 16,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: c.onPrimary,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Flexible(
+                                    child: Text(
+                                      _progress > 0
+                                          ? '${(_progress * 100).round()}%'
+                                          : l10n.updateDownloading,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: context.type.section.copyWith(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800,
+                                        color: c.onPrimary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : Text(
+                                l10n.updateInstallAction,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.type.section.copyWith(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  color: c.onPrimary,
+                                ),
+                              ),
                       ),
                     ),
                   ),

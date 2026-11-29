@@ -78,7 +78,8 @@ String? _findApkUrl(Object? assets) {
         name.toLowerCase().endsWith('.apk') &&
         url is String &&
         url.isNotEmpty) {
-      if (name.toLowerCase() == 'app-release.apk') {
+      final lower = name.toLowerCase();
+      if (lower == 'pocket_flow-release.apk' || lower == 'app-release.apk') {
         return url;
       }
       fallbackUrl ??= url;

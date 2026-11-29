@@ -41,17 +41,18 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           .read(backupRepositoryProvider)
           .exportBackupJson(password: password);
       if (!mounted) return;
-      final now = ref.read(clockProvider).now();
-      await ref
-          .read(settingsProvider.notifier)
-          .change((s) => s.copyWith(lastBackupAt: now));
-      await ref
+      final savedPath = await ref
           .read(filePortabilityProvider)
-          .shareTextFile(
+          .saveTextFile(
             fileName: 'pocket_flow_backup.json',
             content: jsonText,
             mimeType: 'application/json',
           );
+      if (!mounted || savedPath == null) return;
+      final now = ref.read(clockProvider).now();
+      await ref
+          .read(settingsProvider.notifier)
+          .change((s) => s.copyWith(lastBackupAt: now));
       if (!mounted) return;
       setState(() => _hasExported = true);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -98,7 +99,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           .exportTransactionsCsv();
       await ref
           .read(filePortabilityProvider)
-          .shareTextFile(
+          .saveTextFile(
             fileName: 'pocket_flow_transactions.csv',
             content: csv,
             mimeType: 'text/csv',

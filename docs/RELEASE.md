@@ -66,17 +66,17 @@ What `tool/release.dart` does:
 Pushing a `v*` tag triggers `.github/workflows/release.yaml`, which:
 1. Runs `flutter pub get`, `flutter gen-l10n`, `build_runner` diff check, `dart format`, `flutter analyze`, `tool/check_architecture.dart`, and `flutter test`.
 2. Builds the universal APK and per-ABI split APKs:
-   - `app-release.apk` (universal)
-   - `app-arm64-v8a-release.apk`
-   - `app-armeabi-v7a-release.apk`
-   - `app-x86_64-release.apk`
+   - `pocket_flow-release.apk` (universal)
+   - `pocket_flow-arm64-v8a-release.apk`
+   - `pocket_flow-armeabi-v7a-release.apk`
+   - `pocket_flow-x86_64-release.apk`
 3. Publishes a GitHub Release for the tag with all four APKs attached.
 
 ---
 
 ## 5. In-app updates & release notes markers
 
-Installed apps check `releases/latest` via `GitHubReleaseService` (`lib/features/update/data/github_release_service.dart`) and prefer `app-release.apk` when multiple APKs are attached.
+Installed apps check `releases/latest` via `GitHubReleaseService` (`lib/features/update/data/github_release_service.dart`) and prefer `pocket_flow-release.apk` when multiple APKs are attached.
 
 In the GitHub Release body (or an attached `version.json` asset), you can optionally include:
 - `minSupported: X.Y.Z` — require at least version `X.Y.Z`

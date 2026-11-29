@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/app/router.dart';
 import 'package:pocket_flow/design/theme.dart';
 import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/update/domain/update_decision.dart';
+import 'package:pocket_flow/features/update/domain/version_manifest.dart';
 import 'package:pocket_flow/features/update/presentation/update_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
@@ -22,26 +24,30 @@ class PocketFlowApp extends ConsumerStatefulWidget {
 class _PocketFlowAppState extends ConsumerState<PocketFlowApp> {
   bool _checkedUpdate = false;
 
+  Future<void> _maybeShowUpdate(
+    VersionManifest manifest,
+    GoRouter router,
+  ) async {
+    final current = await ref.read(installedAppVersionProvider.future);
+    if (!mounted) return;
+    final decision = decideUpdate(current: current, manifest: manifest);
+    if (decision.state == UpdateState.upToDate) return;
+    final navContext = router.routerDelegate.navigatorKey.currentContext;
+    if (navContext == null || !navContext.mounted) return;
+    await showUpdateSheet(navContext, manifest: manifest, decision: decision);
+  }
+
   @override
   Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
+    ref.watch(installedAppVersionProvider);
     ref.listen(latestReleaseProvider, (_, next) {
       if (_checkedUpdate) return;
       final manifest = next.value;
       if (manifest == null) return;
       _checkedUpdate = true;
-      final current = switch (ref.read(installedAppVersionProvider)) {
-        AsyncData(:final value) => value,
-        _ => ref.read(currentAppVersionProvider),
-      };
-      final decision = decideUpdate(current: current, manifest: manifest);
-      if (decision.state == UpdateState.upToDate) return;
-      final navContext = router.routerDelegate.navigatorKey.currentContext;
-      if (navContext == null) return;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (navContext.mounted) {
-          showUpdateSheet(navContext, manifest: manifest, decision: decision);
-        }
+        _maybeShowUpdate(manifest, router).ignore();
       });
     });
 

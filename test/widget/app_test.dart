@@ -1319,6 +1319,16 @@ final class _FakeFilePortability implements FilePortability {
   }) async => nextPicked;
 
   @override
+  Future<String?> saveTextFile({
+    required String fileName,
+    required String content,
+    String? mimeType,
+  }) async {
+    shared.add((fileName, content));
+    return 'Download/pocket_flow/$fileName';
+  }
+
+  @override
   Future<void> shareTextFile({
     required String fileName,
     required String content,

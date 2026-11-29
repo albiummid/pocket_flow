@@ -29,10 +29,14 @@ final latestReleaseProvider = FutureProvider<VersionManifest?>((ref) async {
 });
 
 final updateDecisionProvider = Provider<UpdateDecision>((ref) {
-  final current = switch (ref.watch(installedAppVersionProvider)) {
+  final installed = ref.watch(installedAppVersionProvider);
+  final current = switch (installed) {
     AsyncData(:final value) => value,
-    _ => ref.watch(currentAppVersionProvider),
+    _ => null,
   };
+  if (current == null) {
+    return const UpdateDecision(UpdateState.upToDate);
+  }
   final manifest =
       ref.watch(latestReleaseProvider).value ??
       ref.watch(versionManifestProvider);
