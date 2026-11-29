@@ -22,6 +22,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabMoney => 'Money';
 
   @override
+  String get tabAccounts => 'Accounts';
+
+  @override
   String get tabAssets => 'Assets';
 
   @override

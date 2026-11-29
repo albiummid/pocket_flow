@@ -90,31 +90,6 @@ class AssetsScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 12),
-                Semantics(
-                  button: true,
-                  label: l10n.addAsset,
-                  excludeSemantics: true,
-                  child: Pressable(
-                    radius: 16,
-                    onTap: () => showAddAccountSheet(context),
-                    child: Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: c.card,
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Center(
-                        child: AppIconView(
-                          AppIcon.plus,
-                          size: AppIconSize.control,
-                          color: c.text,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
               ],
             ),
             const SizedBox(height: 14),
