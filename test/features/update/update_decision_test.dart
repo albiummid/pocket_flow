@@ -130,16 +130,34 @@ void main() {
         'tag_name': 'v1.7.0',
         'assets': [
           {
+            'name': 'pocket_flow-v1.7.0-arm64-v8a-release.apk',
+            'browser_download_url': 'https://example.com/arm64.apk',
+          },
+          {
+            'name': 'pocket_flow-v1.7.0-release.apk',
+            'browser_download_url': 'https://example.com/universal.apk',
+          },
+          {
+            'name': 'pocket_flow-v1.7.0-x86_64-release.apk',
+            'browser_download_url': 'https://example.com/x86_64.apk',
+          },
+        ],
+      });
+      expect(manifest, isNotNull);
+      expect(manifest!.apkUrl, 'https://example.com/universal.apk');
+    });
+
+    test('still recognizes unversioned universal release APK', () {
+      final manifest = parseGitHubReleaseToManifest({
+        'tag_name': 'v1.7.0',
+        'assets': [
+          {
             'name': 'pocket_flow-arm64-v8a-release.apk',
             'browser_download_url': 'https://example.com/arm64.apk',
           },
           {
             'name': 'pocket_flow-release.apk',
             'browser_download_url': 'https://example.com/universal.apk',
-          },
-          {
-            'name': 'pocket_flow-x86_64-release.apk',
-            'browser_download_url': 'https://example.com/x86_64.apk',
           },
         ],
       });
