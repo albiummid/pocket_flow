@@ -86,7 +86,16 @@ flutter build appbundle --release     # Play Store bundle
 flutter build ios --release           # macOS only
 ```
 
-The release build is signed with the debug key until a real keystore is set up in `android/app/build.gradle.kts`. The app id `dev.pocketflow.app` is a placeholder; change it before publishing.
+The release build is signed with the debug key until a real keystore is set up in `android/app/build.gradle.kts`.
+
+## Release
+
+```sh
+dart run tool/release.dart patch        # bump patch + build, check, commit, tag, push
+dart run tool/release.dart minor        # bump minor + build, check, commit, tag, push
+dart run tool/release.dart major        # bump major + build, check, commit, tag, push
+dart run tool/release.dart patch --dry-run
+```
 
 ## Clean and reset
 
