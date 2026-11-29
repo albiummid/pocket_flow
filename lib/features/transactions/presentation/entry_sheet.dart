@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/core/calculator.dart';
 import 'package:pocket_flow/core/formatting.dart';
@@ -219,7 +218,7 @@ class _EntrySheetState extends ConsumerState<EntrySheet> {
                 icon: AppIcon.plus,
                 selected: false,
                 outlined: true,
-                onTap: () => context.push('/accounts/new'),
+                onTap: () => showAddAccountSheet(context),
               ),
             ],
           ),

@@ -15,6 +15,7 @@ import 'package:pocket_flow/design/category_palette.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
 import 'package:pocket_flow/design/widgets/account_chip.dart';
+import 'package:pocket_flow/design/widgets/app_sheet.dart';
 import 'package:pocket_flow/design/widgets/category_grid_sheet.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/accounts/presentation/account_providers.dart';
@@ -217,6 +218,83 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     TransactionKind.transfer => c.onTransfer,
   };
 
+  Future<void> _pickKind() async {
+    final l10n = AppLocalizations.of(context);
+    final options = [
+      (TransactionKind.expense, l10n.kindExpense, context.colors.expense),
+      (TransactionKind.income, l10n.kindIncome, context.colors.income),
+      (TransactionKind.transfer, l10n.kindTransfer, context.colors.transfer),
+    ];
+    final picked = await showAppSheet<TransactionKind>(
+      context: context,
+      builder: (ctx) => IvySheetBody(
+        title: l10n.addAction,
+        closeLabel: l10n.closeAction,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (k, label, dot) in options)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.s8),
+                child: Pressable(
+                  radius: AppRadius.card,
+                  onTap: () => Navigator.of(ctx).pop(k),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _kind == k
+                          ? ctx.colors.accentSoft
+                          : ctx.colors.card,
+                      borderRadius: BorderRadius.circular(AppRadius.card),
+                      border: Border.all(
+                        color: _kind == k
+                            ? ctx.colors.primary
+                            : ctx.colors.line,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: dot,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            label,
+                            style: ctx.type.section.copyWith(fontSize: 15),
+                          ),
+                        ),
+                        if (_kind == k)
+                          AppIconView(
+                            AppIcon.check,
+                            size: AppIconSize.control,
+                            color: ctx.colors.primaryText,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null && picked != _kind && mounted) {
+      setState(() {
+        _kind = picked;
+        _categoryId = null;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -303,30 +381,39 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                         label: l10n.closeAction,
                         onTap: () => context.pop(),
                       ),
-                      Container(
-                        height: 44,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        decoration: BoxDecoration(
-                          color: _kindFill(c),
-                          borderRadius: BorderRadius.circular(22),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              kindLabel,
-                              style: context.type.section.copyWith(
-                                fontSize: 14,
-                                color: _kindOn(c),
-                              ),
+                      Semantics(
+                        button: true,
+                        label: kindLabel,
+                        excludeSemantics: true,
+                        child: Pressable(
+                          radius: 22,
+                          onTap: _pickKind,
+                          child: Container(
+                            height: 44,
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            decoration: BoxDecoration(
+                              color: _kindFill(c),
+                              borderRadius: BorderRadius.circular(22),
                             ),
-                            const SizedBox(width: 6),
-                            AppIconView(
-                              AppIcon.chevronDown,
-                              size: 16,
-                              color: _kindOn(c),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  kindLabel,
+                                  style: context.type.section.copyWith(
+                                    fontSize: 14,
+                                    color: _kindOn(c),
+                                  ),
+                                ),
+                                const SizedBox(width: 6),
+                                AppIconView(
+                                  AppIcon.chevronDown,
+                                  size: 16,
+                                  color: _kindOn(c),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       ),
                     ],
@@ -488,7 +575,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                     Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: TextButton(
-                        onPressed: () => context.push('/accounts/new'),
+                        onPressed: () => showAddAccountSheet(context),
                         child: Text(l10n.noAccountsYet),
                       ),
                     ),

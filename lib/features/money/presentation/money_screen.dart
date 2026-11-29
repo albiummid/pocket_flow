@@ -116,7 +116,7 @@ class _MoneyScreenState extends ConsumerState<MoneyScreen> {
                     excludeSemantics: true,
                     child: Pressable(
                       radius: 16,
-                      onTap: () => context.push('/accounts/new'),
+                      onTap: () => showAddAccountSheet(context),
                       child: Container(
                         width: 48,
                         height: 48,
@@ -146,7 +146,7 @@ class _MoneyScreenState extends ConsumerState<MoneyScreen> {
                     Text(l10n.noAccountsYet, style: context.type.body),
                     const SizedBox(height: AppSpace.s12),
                     FilledButton(
-                      onPressed: () => context.push('/accounts/new'),
+                      onPressed: () => showAddAccountSheet(context),
                       child: Text(l10n.addAccount),
                     ),
                   ],
@@ -639,7 +639,7 @@ class _ClassicMoneyView extends StatelessWidget {
                       child: Pressable(
                         radius: 16,
                         effectColor: c.onInk,
-                        onTap: () => context.push('/accounts/new'),
+                        onTap: () => showAddAccountSheet(context),
                         child: Container(
                           width: 48,
                           height: 48,
@@ -701,7 +701,7 @@ class _ClassicMoneyView extends StatelessWidget {
                 Text(l10n.noAccountsYet, style: context.type.body),
                 const SizedBox(height: AppSpace.s12),
                 FilledButton(
-                  onPressed: () => context.push('/accounts/new'),
+                  onPressed: () => showAddAccountSheet(context),
                   child: Text(l10n.addAccount),
                 ),
               ],

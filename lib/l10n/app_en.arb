@@ -783,7 +783,7 @@
       }
     }
   },
-  "importPasteCsvLabel": "Paste CSV contents",
+  "importPasteCsvLabel": "Choose a CSV file",
   "importPreviewButton": "Preview import",
   "importPreviewTitle": "Preview import",
   "importFoundRows": "{count} rows ready, {dups} duplicates",
@@ -941,8 +941,27 @@
   "customizeClassicSub": "One ledger list",
   "customizeModern": "Modern",
   "customizeModernSub": "Boxes and cards",
-  "customizeModernLayout": "Modern layout",
-  "customizeLayoutBento": "Bento",
-  "customizeLayoutStack": "Stack",
-  "customizeLayoutMixed": "Mixed"
+  "customizeNavbarStyle": "Navbar style",
+  "customizeNavbarStyleSub": "Choose floating capsule or Ivy-style docked bar",
+  "customizeNavbarClassicSub": "Home, +, Money bar",
+  "customizeNavbarModernSub": "Floating capsule + button",
+  "notificationsEmptyTitle": "All caught up",
+  "notificationsEmptySub": "Due bills, budget warnings, pending SMS and backup reminders appear here.",
+  "notificationsOverdueBill": "Overdue bill",
+  "notificationsDueBill": "Due bill",
+  "notificationsBudgetNear": "Near budget limit",
+  "notificationsBudgetOver": "Over budget",
+  "notificationsPendingSms": "{count} pending SMS to review",
+  "@notificationsPendingSms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsBackupDue": "Backup recommended",
+  "notificationsBackupDueSub": "Back up your encrypted khata so nothing is lost.",
+  "settingsCheckUpdates": "Check for updates",
+  "updateUpToDate": "You are on the latest version",
+  "updateDownloading": "Downloading update..."
 }

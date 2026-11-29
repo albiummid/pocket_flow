@@ -455,64 +455,41 @@ class CustomizeScreen extends ConsumerWidget {
                             ),
                           ],
                         ),
-                        if (s.moneyTabStyle == MoneyTabStyle.modern) ...[
-                          const SizedBox(height: 14),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                  l10n.customizeModernLayout,
-                                  style: context.type.section.copyWith(
-                                    fontSize: 15,
+                        const SizedBox(height: 14),
+                        Text(
+                          l10n.customizeNavbarStyle,
+                          style: context.type.section.copyWith(fontSize: 15),
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _MoneyStyleCard(
+                                title: l10n.customizeModern,
+                                subtitle: l10n.customizeNavbarModernSub,
+                                selected: s.navbarStyle == NavbarStyle.modern,
+                                onTap: () => notifier.change(
+                                  (cur) => cur.copyWith(
+                                    navbarStyle: NavbarStyle.modern,
                                   ),
                                 ),
                               ),
-                              Container(
-                                padding: const EdgeInsets.all(3),
-                                decoration: BoxDecoration(
-                                  color: c.card,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    _SegmentButton(
-                                      label: l10n.customizeLayoutBento,
-                                      selected:
-                                          s.modernLayout == ModernLayout.bento,
-                                      onTap: () => notifier.change(
-                                        (cur) => cur.copyWith(
-                                          modernLayout: ModernLayout.bento,
-                                        ),
-                                      ),
-                                    ),
-                                    _SegmentButton(
-                                      label: l10n.customizeLayoutStack,
-                                      selected:
-                                          s.modernLayout == ModernLayout.stack,
-                                      onTap: () => notifier.change(
-                                        (cur) => cur.copyWith(
-                                          modernLayout: ModernLayout.stack,
-                                        ),
-                                      ),
-                                    ),
-                                    _SegmentButton(
-                                      label: l10n.customizeLayoutMixed,
-                                      selected:
-                                          s.modernLayout == ModernLayout.mixed,
-                                      onTap: () => notifier.change(
-                                        (cur) => cur.copyWith(
-                                          modernLayout: ModernLayout.mixed,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: _MoneyStyleCard(
+                                title: l10n.customizeClassic,
+                                subtitle: l10n.customizeNavbarClassicSub,
+                                selected: s.navbarStyle == NavbarStyle.classic,
+                                onTap: () => notifier.change(
+                                  (cur) => cur.copyWith(
+                                    navbarStyle: NavbarStyle.classic,
+                                  ),
                                 ),
                               ),
-                            ],
-                          ),
-                        ],
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),

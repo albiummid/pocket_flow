@@ -2531,6 +2531,18 @@ class $PlannedPaymentsTable extends PlannedPayments
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _remindOffsetsMeta = const VerificationMeta(
+    'remindOffsets',
+  );
+  @override
+  late final GeneratedColumn<String> remindOffsets = GeneratedColumn<String>(
+    'remind_offsets',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('0,1'),
+  );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
   late final GeneratedColumn<String> status = GeneratedColumn<String>(
@@ -2562,6 +2574,7 @@ class $PlannedPaymentsTable extends PlannedPayments
     dueDate,
     repeat,
     autoRecord,
+    remindOffsets,
     status,
     paidAt,
   ];
@@ -2652,6 +2665,15 @@ class $PlannedPaymentsTable extends PlannedPayments
         autoRecord.isAcceptableOrUnknown(data['auto_record']!, _autoRecordMeta),
       );
     }
+    if (data.containsKey('remind_offsets')) {
+      context.handle(
+        _remindOffsetsMeta,
+        remindOffsets.isAcceptableOrUnknown(
+          data['remind_offsets']!,
+          _remindOffsetsMeta,
+        ),
+      );
+    }
     if (data.containsKey('status')) {
       context.handle(
         _statusMeta,
@@ -2713,6 +2735,10 @@ class $PlannedPaymentsTable extends PlannedPayments
         DriftSqlType.bool,
         data['${effectivePrefix}auto_record'],
       )!,
+      remindOffsets: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}remind_offsets'],
+      )!,
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}status'],
@@ -2742,6 +2768,7 @@ class PlannedPaymentRow extends DataClass
   final DateTime dueDate;
   final String repeat;
   final bool autoRecord;
+  final String remindOffsets;
   final String status;
   final DateTime? paidAt;
   const PlannedPaymentRow({
@@ -2755,6 +2782,7 @@ class PlannedPaymentRow extends DataClass
     required this.dueDate,
     required this.repeat,
     required this.autoRecord,
+    required this.remindOffsets,
     required this.status,
     this.paidAt,
   });
@@ -2773,6 +2801,7 @@ class PlannedPaymentRow extends DataClass
     map['due_date'] = Variable<DateTime>(dueDate);
     map['repeat'] = Variable<String>(repeat);
     map['auto_record'] = Variable<bool>(autoRecord);
+    map['remind_offsets'] = Variable<String>(remindOffsets);
     map['status'] = Variable<String>(status);
     if (!nullToAbsent || paidAt != null) {
       map['paid_at'] = Variable<DateTime>(paidAt);
@@ -2794,6 +2823,7 @@ class PlannedPaymentRow extends DataClass
       dueDate: Value(dueDate),
       repeat: Value(repeat),
       autoRecord: Value(autoRecord),
+      remindOffsets: Value(remindOffsets),
       status: Value(status),
       paidAt: paidAt == null && nullToAbsent
           ? const Value.absent()
@@ -2817,6 +2847,7 @@ class PlannedPaymentRow extends DataClass
       dueDate: serializer.fromJson<DateTime>(json['dueDate']),
       repeat: serializer.fromJson<String>(json['repeat']),
       autoRecord: serializer.fromJson<bool>(json['autoRecord']),
+      remindOffsets: serializer.fromJson<String>(json['remindOffsets']),
       status: serializer.fromJson<String>(json['status']),
       paidAt: serializer.fromJson<DateTime?>(json['paidAt']),
     );
@@ -2835,6 +2866,7 @@ class PlannedPaymentRow extends DataClass
       'dueDate': serializer.toJson<DateTime>(dueDate),
       'repeat': serializer.toJson<String>(repeat),
       'autoRecord': serializer.toJson<bool>(autoRecord),
+      'remindOffsets': serializer.toJson<String>(remindOffsets),
       'status': serializer.toJson<String>(status),
       'paidAt': serializer.toJson<DateTime?>(paidAt),
     };
@@ -2851,6 +2883,7 @@ class PlannedPaymentRow extends DataClass
     DateTime? dueDate,
     String? repeat,
     bool? autoRecord,
+    String? remindOffsets,
     String? status,
     Value<DateTime?> paidAt = const Value.absent(),
   }) => PlannedPaymentRow(
@@ -2864,6 +2897,7 @@ class PlannedPaymentRow extends DataClass
     dueDate: dueDate ?? this.dueDate,
     repeat: repeat ?? this.repeat,
     autoRecord: autoRecord ?? this.autoRecord,
+    remindOffsets: remindOffsets ?? this.remindOffsets,
     status: status ?? this.status,
     paidAt: paidAt.present ? paidAt.value : this.paidAt,
   );
@@ -2887,6 +2921,9 @@ class PlannedPaymentRow extends DataClass
       autoRecord: data.autoRecord.present
           ? data.autoRecord.value
           : this.autoRecord,
+      remindOffsets: data.remindOffsets.present
+          ? data.remindOffsets.value
+          : this.remindOffsets,
       status: data.status.present ? data.status.value : this.status,
       paidAt: data.paidAt.present ? data.paidAt.value : this.paidAt,
     );
@@ -2905,6 +2942,7 @@ class PlannedPaymentRow extends DataClass
           ..write('dueDate: $dueDate, ')
           ..write('repeat: $repeat, ')
           ..write('autoRecord: $autoRecord, ')
+          ..write('remindOffsets: $remindOffsets, ')
           ..write('status: $status, ')
           ..write('paidAt: $paidAt')
           ..write(')'))
@@ -2923,6 +2961,7 @@ class PlannedPaymentRow extends DataClass
     dueDate,
     repeat,
     autoRecord,
+    remindOffsets,
     status,
     paidAt,
   );
@@ -2940,6 +2979,7 @@ class PlannedPaymentRow extends DataClass
           other.dueDate == this.dueDate &&
           other.repeat == this.repeat &&
           other.autoRecord == this.autoRecord &&
+          other.remindOffsets == this.remindOffsets &&
           other.status == this.status &&
           other.paidAt == this.paidAt);
 }
@@ -2955,6 +2995,7 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
   final Value<DateTime> dueDate;
   final Value<String> repeat;
   final Value<bool> autoRecord;
+  final Value<String> remindOffsets;
   final Value<String> status;
   final Value<DateTime?> paidAt;
   final Value<int> rowid;
@@ -2969,6 +3010,7 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
     this.dueDate = const Value.absent(),
     this.repeat = const Value.absent(),
     this.autoRecord = const Value.absent(),
+    this.remindOffsets = const Value.absent(),
     this.status = const Value.absent(),
     this.paidAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -2984,6 +3026,7 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
     required DateTime dueDate,
     this.repeat = const Value.absent(),
     this.autoRecord = const Value.absent(),
+    this.remindOffsets = const Value.absent(),
     this.status = const Value.absent(),
     this.paidAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -3004,6 +3047,7 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
     Expression<DateTime>? dueDate,
     Expression<String>? repeat,
     Expression<bool>? autoRecord,
+    Expression<String>? remindOffsets,
     Expression<String>? status,
     Expression<DateTime>? paidAt,
     Expression<int>? rowid,
@@ -3019,6 +3063,7 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
       if (dueDate != null) 'due_date': dueDate,
       if (repeat != null) 'repeat': repeat,
       if (autoRecord != null) 'auto_record': autoRecord,
+      if (remindOffsets != null) 'remind_offsets': remindOffsets,
       if (status != null) 'status': status,
       if (paidAt != null) 'paid_at': paidAt,
       if (rowid != null) 'rowid': rowid,
@@ -3036,6 +3081,7 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
     Value<DateTime>? dueDate,
     Value<String>? repeat,
     Value<bool>? autoRecord,
+    Value<String>? remindOffsets,
     Value<String>? status,
     Value<DateTime?>? paidAt,
     Value<int>? rowid,
@@ -3051,6 +3097,7 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
       dueDate: dueDate ?? this.dueDate,
       repeat: repeat ?? this.repeat,
       autoRecord: autoRecord ?? this.autoRecord,
+      remindOffsets: remindOffsets ?? this.remindOffsets,
       status: status ?? this.status,
       paidAt: paidAt ?? this.paidAt,
       rowid: rowid ?? this.rowid,
@@ -3090,6 +3137,9 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
     if (autoRecord.present) {
       map['auto_record'] = Variable<bool>(autoRecord.value);
     }
+    if (remindOffsets.present) {
+      map['remind_offsets'] = Variable<String>(remindOffsets.value);
+    }
     if (status.present) {
       map['status'] = Variable<String>(status.value);
     }
@@ -3115,6 +3165,7 @@ class PlannedPaymentsCompanion extends UpdateCompanion<PlannedPaymentRow> {
           ..write('dueDate: $dueDate, ')
           ..write('repeat: $repeat, ')
           ..write('autoRecord: $autoRecord, ')
+          ..write('remindOffsets: $remindOffsets, ')
           ..write('status: $status, ')
           ..write('paidAt: $paidAt, ')
           ..write('rowid: $rowid')
@@ -7849,6 +7900,7 @@ typedef $$PlannedPaymentsTableCreateCompanionBuilder =
       required DateTime dueDate,
       Value<String> repeat,
       Value<bool> autoRecord,
+      Value<String> remindOffsets,
       Value<String> status,
       Value<DateTime?> paidAt,
       Value<int> rowid,
@@ -7865,6 +7917,7 @@ typedef $$PlannedPaymentsTableUpdateCompanionBuilder =
       Value<DateTime> dueDate,
       Value<String> repeat,
       Value<bool> autoRecord,
+      Value<String> remindOffsets,
       Value<String> status,
       Value<DateTime?> paidAt,
       Value<int> rowid,
@@ -7926,6 +7979,11 @@ class $$PlannedPaymentsTableFilterComposer
 
   ColumnFilters<bool> get autoRecord => $composableBuilder(
     column: $table.autoRecord,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get remindOffsets => $composableBuilder(
+    column: $table.remindOffsets,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7999,6 +8057,11 @@ class $$PlannedPaymentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get remindOffsets => $composableBuilder(
+    column: $table.remindOffsets,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get status => $composableBuilder(
     column: $table.status,
     builder: (column) => ColumnOrderings(column),
@@ -8057,6 +8120,11 @@ class $$PlannedPaymentsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get remindOffsets => $composableBuilder(
+    column: $table.remindOffsets,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get status =>
       $composableBuilder(column: $table.status, builder: (column) => column);
 
@@ -8111,6 +8179,7 @@ class $$PlannedPaymentsTableTableManager
                 Value<DateTime> dueDate = const Value.absent(),
                 Value<String> repeat = const Value.absent(),
                 Value<bool> autoRecord = const Value.absent(),
+                Value<String> remindOffsets = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<DateTime?> paidAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -8125,6 +8194,7 @@ class $$PlannedPaymentsTableTableManager
                 dueDate: dueDate,
                 repeat: repeat,
                 autoRecord: autoRecord,
+                remindOffsets: remindOffsets,
                 status: status,
                 paidAt: paidAt,
                 rowid: rowid,
@@ -8141,6 +8211,7 @@ class $$PlannedPaymentsTableTableManager
                 required DateTime dueDate,
                 Value<String> repeat = const Value.absent(),
                 Value<bool> autoRecord = const Value.absent(),
+                Value<String> remindOffsets = const Value.absent(),
                 Value<String> status = const Value.absent(),
                 Value<DateTime?> paidAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -8155,6 +8226,7 @@ class $$PlannedPaymentsTableTableManager
                 dueDate: dueDate,
                 repeat: repeat,
                 autoRecord: autoRecord,
+                remindOffsets: remindOffsets,
                 status: status,
                 paidAt: paidAt,
                 rowid: rowid,

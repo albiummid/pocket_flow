@@ -36,6 +36,15 @@ class _MenuContent extends ConsumerWidget {
 
     final tiles = [
       (
+        MenuTile.plan,
+        AppIcon.tabPlan,
+        l10n.tabPlan,
+        () {
+          Navigator.of(context).pop();
+          context.push('/plan');
+        },
+      ),
+      (
         MenuTile.budgets,
         AppIcon.budgets,
         l10n.menuBudgets,
@@ -109,7 +118,7 @@ class _MenuContent extends ConsumerWidget {
       ),
     ];
 
-    return Padding(
+    return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -236,6 +245,7 @@ class _MenuContent extends ConsumerWidget {
                         child: _InfoCell(
                           label: l10n.menuCurrency,
                           value: '${base.code} ${base.symbol}',
+                          onTap: () => showCurrencyPickerSheet(context, ref),
                         ),
                       ),
                       const SizedBox(width: AppSpace.s8),

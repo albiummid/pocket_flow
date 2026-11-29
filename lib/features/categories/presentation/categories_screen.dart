@@ -34,7 +34,7 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
   CategoryKind _selectedKind = CategoryKind.expense;
 
   Future<void> _showNewCategoryDialog() async {
-    final created = await showAppDialog<Category>(
+    final created = await showAppSheet<Category>(
       context: context,
       builder: (ctx) => _NewCategoryDialog(
         initialKind: _selectedKind,
@@ -442,149 +442,132 @@ class _NewCategoryDialogState extends State<_NewCategoryDialog> {
     super.dispose();
   }
 
+  void _save() {
+    final l10n = AppLocalizations.of(context);
+    final en = _nameEnCtrl.text.trim();
+    if (en.isEmpty) {
+      setState(() => _error = l10n.categoriesErrorName);
+      return;
+    }
+    final bn = _nameBnCtrl.text.trim();
+    Navigator.of(context).pop(
+      Category(
+        id: widget.id,
+        nameEn: en,
+        nameBn: bn.isEmpty ? en : bn,
+        kind: _kind,
+        iconKey: _iconKey,
+        colorKey: _colorKey,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.categoriesNewTitle, style: context.type.title),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _nameEnCtrl,
-              autofocus: true,
-              decoration: InputDecoration(labelText: l10n.categoriesNameEn),
-              onChanged: (_) => setState(() => _error = null),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _nameBnCtrl,
-              decoration: InputDecoration(labelText: l10n.categoriesNameBn),
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              children: [
-                ChoiceChip(
-                  label: Text(l10n.kindExpense),
-                  selected: _kind == CategoryKind.expense,
-                  onSelected: (_) =>
-                      setState(() => _kind = CategoryKind.expense),
-                ),
-                ChoiceChip(
-                  label: Text(l10n.kindIncome),
-                  selected: _kind == CategoryKind.income,
-                  onSelected: (_) =>
-                      setState(() => _kind = CategoryKind.income),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final ck in [
-                  'mint',
-                  'indigo',
-                  'amber',
-                  'coral',
-                  'pink',
-                  'violet',
-                  'blue',
-                  'green',
-                ])
-                  GestureDetector(
-                    onTap: () => setState(() => _colorKey = ck),
-                    child: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        color: categoryTone(ck).tone,
-                        shape: BoxShape.circle,
-                        border: _colorKey == ck
-                            ? Border.all(color: context.colors.text, width: 2.5)
-                            : null,
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final ik in [
-                  'cart',
-                  'restaurant',
-                  'bus',
-                  'bolt',
-                  'home',
-                  'bag',
-                  'heart',
-                  'school',
-                  'gift',
-                  'wallet',
-                ])
-                  ChoiceChip(
-                    label: AppIconView(
-                      categoryAppIcon(ik),
-                      size: 16,
-                      color: context.colors.text,
-                    ),
-                    selected: _iconKey == ik,
-                    onSelected: (_) => setState(() => _iconKey = ik),
-                  ),
-              ],
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                _error!,
-                style: context.type.meta.copyWith(
-                  color: context.colors.expense,
-                ),
+    return IvySheetBody(
+      title: l10n.categoriesNewTitle,
+      closeLabel: l10n.closeAction,
+      ctaLabel: l10n.save,
+      onCta: _save,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _nameEnCtrl,
+            autofocus: true,
+            decoration: InputDecoration(labelText: l10n.categoriesNameEn),
+            onChanged: (_) => setState(() => _error = null),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _nameBnCtrl,
+            decoration: InputDecoration(labelText: l10n.categoriesNameBn),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            children: [
+              ChoiceChip(
+                label: Text(l10n.kindExpense),
+                selected: _kind == CategoryKind.expense,
+                onSelected: (_) => setState(() => _kind = CategoryKind.expense),
+              ),
+              ChoiceChip(
+                label: Text(l10n.kindIncome),
+                selected: _kind == CategoryKind.income,
+                onSelected: (_) => setState(() => _kind = CategoryKind.income),
               ),
             ],
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l10n.cancelAction),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final ck in [
+                'mint',
+                'indigo',
+                'amber',
+                'coral',
+                'pink',
+                'violet',
+                'blue',
+                'green',
+              ])
+                GestureDetector(
+                  onTap: () => setState(() => _colorKey = ck),
+                  child: Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: categoryTone(ck).tone,
+                      shape: BoxShape.circle,
+                      border: _colorKey == ck
+                          ? Border.all(color: context.colors.text, width: 2.5)
+                          : null,
+                    ),
+                  ),
                 ),
-                const SizedBox(width: 8),
-                FilledButton(
-                  onPressed: () {
-                    final en = _nameEnCtrl.text.trim();
-                    if (en.isEmpty) {
-                      setState(() => _error = l10n.categoriesErrorName);
-                      return;
-                    }
-                    final bn = _nameBnCtrl.text.trim();
-                    Navigator.of(context).pop(
-                      Category(
-                        id: widget.id,
-                        nameEn: en,
-                        nameBn: bn.isEmpty ? en : bn,
-                        kind: _kind,
-                        iconKey: _iconKey,
-                        colorKey: _colorKey,
-                      ),
-                    );
-                  },
-                  child: Text(l10n.save),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final ik in [
+                'cart',
+                'restaurant',
+                'bus',
+                'bolt',
+                'home',
+                'bag',
+                'heart',
+                'school',
+                'gift',
+                'wallet',
+              ])
+                ChoiceChip(
+                  label: AppIconView(
+                    categoryAppIcon(ik),
+                    size: 16,
+                    color: context.colors.text,
+                  ),
+                  selected: _iconKey == ik,
+                  onSelected: (_) => setState(() => _iconKey = ik),
                 ),
-              ],
+            ],
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              _error!,
+              style: context.type.meta.copyWith(color: context.colors.expense),
             ),
           ],
-        ),
+        ],
       ),
     );
   }

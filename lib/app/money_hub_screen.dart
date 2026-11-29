@@ -1,3 +1,5 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
@@ -5,29 +7,28 @@ import 'package:pocket_flow/design/widgets/circle_icon_button.dart';
 import 'package:pocket_flow/design/widgets/segmented_switch.dart';
 import 'package:pocket_flow/features/assets/presentation/assets_screen.dart';
 import 'package:pocket_flow/features/money/presentation/money_screen.dart';
+import 'package:pocket_flow/features/notifications/presentation/notification_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
 /// The Money tab. Assets lives inside it as a second segment, so the bottom
-/// bar has three tabs: Plan, Home, Money. It sits in `app/` because it
+/// bar has two tabs: Home, Money. It sits in `app/` because it
 /// composes two features' screens.
-class MoneyHubScreen extends StatefulWidget {
+class MoneyHubScreen extends ConsumerStatefulWidget {
   const MoneyHubScreen({super.key, this.onOpenMenu});
 
   final VoidCallback? onOpenMenu;
 
   @override
-  State<MoneyHubScreen> createState() => _MoneyHubScreenState();
+  ConsumerState<MoneyHubScreen> createState() => _MoneyHubScreenState();
 }
 
-class _MoneyHubScreenState extends State<MoneyHubScreen> {
+class _MoneyHubScreenState extends ConsumerState<MoneyHubScreen> {
   int _segment = 0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    void soon() =>
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
+    final hasAlerts = ref.watch(notificationsFeedProvider).isNotEmpty;
 
     return SafeArea(
       bottom: false,
@@ -48,14 +49,14 @@ class _MoneyHubScreenState extends State<MoneyHubScreen> {
                 CircleIconButton(
                   icon: AppIcon.bell,
                   label: l10n.notificationsLabel,
-                  showDot: true,
-                  onTap: soon,
+                  showDot: hasAlerts,
+                  onTap: () => context.push('/notifications'),
                 ),
                 const SizedBox(width: AppSpace.s8),
                 CircleIconButton(
                   icon: AppIcon.chevronDown,
                   label: l10n.openMenu,
-                  onTap: widget.onOpenMenu ?? soon,
+                  onTap: widget.onOpenMenu ?? () {},
                 ),
               ],
             ),

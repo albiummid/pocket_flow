@@ -15,6 +15,7 @@ import 'package:pocket_flow/features/accounts/presentation/account_providers.dar
 import 'package:pocket_flow/features/plan/domain/planned_payment.dart';
 import 'package:pocket_flow/features/plan/presentation/due_popup.dart';
 import 'package:pocket_flow/features/plan/presentation/plan_providers.dart';
+import 'package:pocket_flow/features/plan/presentation/schedule_screen.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
@@ -251,7 +252,7 @@ class PlannedScreen extends ConsumerWidget {
                 child: Pressable(
                   radius: 14,
                   effectColor: c.onPrimary,
-                  onTap: () => context.push('/schedule'),
+                  onTap: () => showSchedulePaymentSheet(context),
                   child: Container(
                     height: 52,
                     alignment: Alignment.center,

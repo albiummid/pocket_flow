@@ -3,11 +3,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/widgets/capsule_nav.dart';
+import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/transactions/presentation/add_menu.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
-/// The frame around the three tabs: floating capsule plus the round + button.
+/// The frame around the two tabs: Modern (floating capsule + round + button)
+/// or Classic (Ivy-style docked bar with Home, centered +, Money).
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
@@ -20,12 +22,29 @@ class AppShell extends ConsumerWidget {
     final selectedLabelOnly = ref.watch(
       currentSettingsProvider.select((s) => s.navLabelSelectedOnly),
     );
+    final navbarStyle = ref.watch(
+      currentSettingsProvider.select((s) => s.navbarStyle),
+    );
     final items = [
-      // Home sits in the middle, the most-used tab under the thumb.
-      CapsuleNavItem(label: l10n.tabPlan, icon: AppIcon.tabPlan),
       CapsuleNavItem(label: l10n.tabHome, icon: AppIcon.tabHome),
       CapsuleNavItem(label: l10n.tabMoney, icon: AppIcon.bank),
     ];
+    void onSelect(int i) =>
+        shell.goBranch(i, initialLocation: i == shell.currentIndex);
+
+    if (navbarStyle == NavbarStyle.classic) {
+      return Scaffold(
+        body: shell,
+        bottomNavigationBar: ClassicNav(
+          items: items,
+          currentIndex: shell.currentIndex,
+          onSelect: onSelect,
+          onAdd: () => showAddMenu(context),
+          addSemanticLabel: l10n.addAction,
+        ),
+      );
+    }
+
     return Scaffold(
       body: Stack(
         children: [
@@ -38,8 +57,7 @@ class AppShell extends ConsumerWidget {
               items: items,
               currentIndex: shell.currentIndex,
               selectedLabelOnly: selectedLabelOnly,
-              onSelect: (i) =>
-                  shell.goBranch(i, initialLocation: i == shell.currentIndex),
+              onSelect: onSelect,
             ),
           ),
           Positioned(

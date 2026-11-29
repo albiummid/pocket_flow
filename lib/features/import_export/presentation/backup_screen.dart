@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -10,6 +9,8 @@ import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
 import 'package:pocket_flow/design/widgets/app_sheet.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
+import 'package:pocket_flow/features/import_export/presentation/import_export_providers.dart';
+import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
@@ -22,11 +23,8 @@ class BackupScreen extends ConsumerStatefulWidget {
 }
 
 class _BackupScreenState extends ConsumerState<BackupScreen> {
-  bool _autoBackup = true;
   bool _encryptWithPassword = false;
-  bool _daily = true;
-  DateTime? _lastBackupAt;
-  String? _lastBackupPayload;
+  bool _hasExported = false;
   bool _busy = false;
 
   Future<void> _runBackup() async {
@@ -44,12 +42,18 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
           .exportBackupJson(password: password);
       if (!mounted) return;
       final now = ref.read(clockProvider).now();
-      setState(() {
-        _lastBackupAt = now;
-        _lastBackupPayload = jsonText;
-      });
-      await Clipboard.setData(ClipboardData(text: jsonText));
+      await ref
+          .read(settingsProvider.notifier)
+          .change((s) => s.copyWith(lastBackupAt: now));
+      await ref
+          .read(filePortabilityProvider)
+          .shareTextFile(
+            fileName: 'pocket_flow_backup.json',
+            content: jsonText,
+            mimeType: 'application/json',
+          );
       if (!mounted) return;
+      setState(() => _hasExported = true);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.backupCreatedDone(jsonText.length))),
       );
@@ -60,14 +64,19 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
 
   Future<void> _showRestoreDialog() async {
     final l10n = AppLocalizations.of(context);
-    final count = await showAppDialog<int>(
+    final picked = await ref
+        .read(filePortabilityProvider)
+        .pickTextFile(extensions: const ['json']);
+    if (picked == null || !mounted) return;
+
+    final count = await showAppSheet<int>(
       context: context,
       builder: (_) => _RestoreBackupDialog(
-        initialJson: _lastBackupPayload ?? '',
-        onRestore: (jsonText, password) async {
+        fileName: picked.name,
+        onRestore: (password) async {
           final counts = await ref
               .read(backupRepositoryProvider)
-              .restoreBackupJson(jsonText, password: password);
+              .restoreBackupJson(picked.content, password: password);
           return counts['transactions'] ?? 0;
         },
       ),
@@ -81,57 +90,26 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   }
 
   Future<void> _exportCsv() async {
-    final l10n = AppLocalizations.of(context);
-    final csv = await ref
-        .read(backupRepositoryProvider)
-        .exportTransactionsCsv();
-    if (!mounted) return;
-    await showAppDialog<void>(
-      context: context,
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.all(20),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l10n.backupExportCsv, style: ctx.type.title),
-              const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: ctx.colors.card,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  csv,
-                  maxLines: 8,
-                  overflow: TextOverflow.ellipsis,
-                  style: ctx.type.label.copyWith(color: ctx.colors.text),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  FilledButton(
-                    onPressed: () async {
-                      await Clipboard.setData(ClipboardData(text: csv));
-                      if (ctx.mounted) Navigator.of(ctx).pop();
-                    },
-                    child: Text(l10n.closeAction),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final csv = await ref
+          .read(backupRepositoryProvider)
+          .exportTransactionsCsv();
+      await ref
+          .read(filePortabilityProvider)
+          .shareTextFile(
+            fileName: 'pocket_flow_transactions.csv',
+            content: csv,
+            mimeType: 'text/csv',
+          );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<String?> _askPassword(BuildContext context) {
-    return showAppDialog<String>(
+    return showAppSheet<String>(
       context: context,
       builder: (_) => const _PasswordDialog(),
     );
@@ -141,15 +119,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
+    final settings = ref.watch(currentSettingsProvider);
     final fmt = ref.watch(amountFormatProvider);
     final locale = Localizations.localeOf(context).toString();
-    final lastTimeText = _lastBackupAt == null
+    final lastBackupAt = settings.lastBackupAt;
+    final lastTimeText = lastBackupAt == null
         ? l10n.backupNever
         : () {
-            final s = DateFormat(
-              'd MMM, h:mm a',
-              locale,
-            ).format(_lastBackupAt!);
+            final s = DateFormat('d MMM, h:mm a', locale).format(lastBackupAt);
             return fmt.bangla ? toBanglaDigits(s) : s;
           }();
 
@@ -235,7 +212,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                         lastTimeText,
                         style: context.type.section.copyWith(fontSize: 16),
                       ),
-                      if (_lastBackupPayload != null) ...[
+                      if (_hasExported) ...[
                         const SizedBox(height: 2),
                         Text(
                           l10n.backupLocalEncrypted,
@@ -326,8 +303,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                         _BackupToggleRow(
                           title: l10n.backupAutoLabel,
                           subtitle: l10n.backupAutoSub,
-                          value: _autoBackup,
-                          onChanged: (v) => setState(() => _autoBackup = v),
+                          value: settings.autoBackup,
+                          onChanged: (v) => ref
+                              .read(settingsProvider.notifier)
+                              .change((s) => s.copyWith(autoBackup: v)),
                         ),
                         _BackupToggleRow(
                           title: l10n.backupEncryptLabel,
@@ -363,15 +342,31 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                                   children: [
                                     _FreqOption(
                                       label: l10n.backupDaily,
-                                      selected: _daily,
-                                      onTap: () =>
-                                          setState(() => _daily = true),
+                                      selected:
+                                          settings.backupFrequency ==
+                                          BackupFrequency.daily,
+                                      onTap: () => ref
+                                          .read(settingsProvider.notifier)
+                                          .change(
+                                            (s) => s.copyWith(
+                                              backupFrequency:
+                                                  BackupFrequency.daily,
+                                            ),
+                                          ),
                                     ),
                                     _FreqOption(
                                       label: l10n.backupWeekly,
-                                      selected: !_daily,
-                                      onTap: () =>
-                                          setState(() => _daily = false),
+                                      selected:
+                                          settings.backupFrequency ==
+                                          BackupFrequency.weekly,
+                                      onTap: () => ref
+                                          .read(settingsProvider.notifier)
+                                          .change(
+                                            (s) => s.copyWith(
+                                              backupFrequency:
+                                                  BackupFrequency.weekly,
+                                            ),
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -599,95 +594,78 @@ class _BackupFileRow extends StatelessWidget {
 }
 
 class _RestoreBackupDialog extends StatefulWidget {
-  const _RestoreBackupDialog({
-    required this.initialJson,
-    required this.onRestore,
-  });
+  const _RestoreBackupDialog({required this.fileName, required this.onRestore});
 
-  final String initialJson;
-  final Future<int> Function(String jsonText, String password) onRestore;
+  final String fileName;
+  final Future<int> Function(String password) onRestore;
 
   @override
   State<_RestoreBackupDialog> createState() => _RestoreBackupDialogState();
 }
 
 class _RestoreBackupDialogState extends State<_RestoreBackupDialog> {
-  late final TextEditingController _jsonCtrl = TextEditingController(
-    text: widget.initialJson,
-  );
   final _passCtrl = TextEditingController();
   String? _err;
 
   @override
   void dispose() {
-    _jsonCtrl.dispose();
     _passCtrl.dispose();
     super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      final count = await widget.onRestore(_passCtrl.text);
+      if (mounted) {
+        Navigator.of(context).pop(count);
+      }
+    } on Object {
+      if (mounted) {
+        setState(() => _err = l10n.backupErrorInvalid);
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.backupRestoreFile, style: context.type.title),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _jsonCtrl,
-              maxLines: 4,
-              decoration: InputDecoration(labelText: l10n.backupPasteJsonHint),
+    return IvySheetBody(
+      title: l10n.backupRestoreFile,
+      closeLabel: l10n.closeAction,
+      ctaLabel: l10n.backupRestore,
+      onCta: _submit,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: context.colors.card,
+              borderRadius: BorderRadius.circular(AppRadius.card),
             ),
+            child: Text(
+              widget.fileName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.type.section.copyWith(fontSize: 15),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _passCtrl,
+            obscureText: true,
+            decoration: InputDecoration(labelText: l10n.backupPasswordHint),
+          ),
+          if (_err != null) ...[
             const SizedBox(height: 8),
-            TextField(
-              controller: _passCtrl,
-              obscureText: true,
-              decoration: InputDecoration(labelText: l10n.backupPasswordHint),
-            ),
-            if (_err != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                _err!,
-                style: context.type.meta.copyWith(
-                  color: context.colors.expense,
-                ),
-              ),
-            ],
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l10n.cancelAction),
-                ),
-                const SizedBox(width: 8),
-                FilledButton(
-                  onPressed: () async {
-                    try {
-                      final count = await widget.onRestore(
-                        _jsonCtrl.text.trim(),
-                        _passCtrl.text,
-                      );
-                      if (context.mounted) {
-                        Navigator.of(context).pop(count);
-                      }
-                    } on Object {
-                      if (mounted) {
-                        setState(() => _err = l10n.backupErrorInvalid);
-                      }
-                    }
-                  },
-                  child: Text(l10n.backupRestore),
-                ),
-              ],
+            Text(
+              _err!,
+              style: context.type.meta.copyWith(color: context.colors.expense),
             ),
           ],
-        ),
+        ],
       ),
     );
   }
@@ -712,36 +690,16 @@ class _PasswordDialogState extends State<_PasswordDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.backupEncryptLabel, style: context.type.title),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _ctrl,
-            obscureText: true,
-            autofocus: true,
-            decoration: InputDecoration(labelText: l10n.backupPasswordHint),
-          ),
-          const SizedBox(height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              TextButton(
-                onPressed: () => Navigator.of(context).pop(),
-                child: Text(l10n.cancelAction),
-              ),
-              const SizedBox(width: 8),
-              FilledButton(
-                onPressed: () => Navigator.of(context).pop(_ctrl.text),
-                child: Text(l10n.save),
-              ),
-            ],
-          ),
-        ],
+    return IvySheetBody(
+      title: l10n.backupEncryptLabel,
+      closeLabel: l10n.closeAction,
+      ctaLabel: l10n.save,
+      onCta: () => Navigator.of(context).pop(_ctrl.text),
+      child: TextField(
+        controller: _ctrl,
+        obscureText: true,
+        autofocus: true,
+        decoration: InputDecoration(labelText: l10n.backupPasswordHint),
       ),
     );
   }

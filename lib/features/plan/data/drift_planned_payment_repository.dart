@@ -33,6 +33,7 @@ final class DriftPlannedPaymentRepository implements PlannedPaymentRepository {
               dueDate: Value(payment.dueDate),
               repeat: Value(payment.repeat.name),
               autoRecord: Value(payment.autoRecord),
+              remindOffsets: Value(payment.remindOffsets.join(',')),
               status: Value(payment.status.name),
               paidAt: Value(payment.paidAt),
             ),
@@ -60,7 +61,16 @@ final class DriftPlannedPaymentRepository implements PlannedPaymentRepository {
     dueDate: r.dueDate,
     repeat: RepeatRule.values.byName(r.repeat),
     autoRecord: r.autoRecord,
+    remindOffsets: _parseOffsets(r.remindOffsets),
     status: PlannedStatus.values.byName(r.status),
     paidAt: r.paidAt,
   );
+
+  List<int> _parseOffsets(String raw) {
+    if (raw.trim().isEmpty) return const [];
+    return [
+      for (final part in raw.split(','))
+        if (int.tryParse(part.trim()) != null) int.parse(part.trim()),
+    ];
+  }
 }

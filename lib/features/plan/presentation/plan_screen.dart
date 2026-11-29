@@ -10,19 +10,24 @@ import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/category_palette.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/app_sheet.dart';
 import 'package:pocket_flow/design/widgets/circle_icon_button.dart';
 import 'package:pocket_flow/design/widgets/pill_chip.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/design/widgets/tinted_tile.dart';
 import 'package:pocket_flow/features/categories/domain/category.dart';
 import 'package:pocket_flow/features/categories/presentation/category_providers.dart';
+import 'package:pocket_flow/features/notifications/presentation/notification_providers.dart';
 import 'package:pocket_flow/features/plan/domain/planned_payment.dart';
 import 'package:pocket_flow/features/plan/presentation/due_popup.dart';
 import 'package:pocket_flow/features/plan/presentation/plan_providers.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/speed_entry/domain/buying_list_item.dart';
 import 'package:pocket_flow/features/speed_entry/presentation/speed_entry_providers.dart';
+import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
+
+enum _PlanFilter { all, expense, income, overdue, upcoming }
 
 /// Plan tab (v2): header, 10-day two-tone picker strip, filter chips row,
 /// tap-to-pay checklist items, and Budgets summary link.
@@ -36,7 +41,127 @@ class PlanScreen extends ConsumerStatefulWidget {
 }
 
 class _PlanScreenState extends ConsumerState<PlanScreen> {
-  int _selectedDayOffset = 0;
+  int? _selectedDayOffset;
+  bool _searchOpen = false;
+  final _searchCtrl = TextEditingController();
+  String _query = '';
+  _PlanFilter _filter = _PlanFilter.all;
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  void _clearFilters() {
+    setState(() {
+      _selectedDayOffset = null;
+      _filter = _PlanFilter.all;
+      _query = '';
+      _searchOpen = false;
+      _searchCtrl.clear();
+    });
+  }
+
+  Future<void> _showFilterSheet() async {
+    final l10n = AppLocalizations.of(context);
+    final options = [
+      (_PlanFilter.all, l10n.planAll),
+      (_PlanFilter.expense, l10n.kindExpense),
+      (_PlanFilter.income, l10n.kindIncome),
+      (_PlanFilter.overdue, l10n.planTagOverdue),
+      (_PlanFilter.upcoming, l10n.plannedComingUp),
+    ];
+    final picked = await showAppSheet<_PlanFilter>(
+      context: context,
+      builder: (ctx) => IvySheetBody(
+        title: l10n.planFilter,
+        closeLabel: l10n.closeAction,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (f, label) in options)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpace.s8),
+                child: Pressable(
+                  radius: AppRadius.card,
+                  onTap: () => Navigator.of(ctx).pop(f),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    decoration: BoxDecoration(
+                      color: _filter == f
+                          ? ctx.colors.accentSoft
+                          : ctx.colors.card,
+                      borderRadius: BorderRadius.circular(AppRadius.card),
+                      border: Border.all(
+                        color: _filter == f
+                            ? ctx.colors.primary
+                            : ctx.colors.line,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            label,
+                            style: ctx.type.section.copyWith(fontSize: 15),
+                          ),
+                        ),
+                        if (_filter == f)
+                          AppIconView(
+                            AppIcon.check,
+                            size: AppIconSize.control,
+                            color: ctx.colors.primaryText,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null && mounted) {
+      setState(() => _filter = picked);
+    }
+  }
+
+  Future<void> _showHintsSheet() {
+    final l10n = AppLocalizations.of(context);
+    return showAppSheet<void>(
+      context: context,
+      builder: (ctx) => IvySheetBody(
+        title: l10n.planHelp,
+        closeLabel: l10n.closeAction,
+        ctaLabel: l10n.closeAction,
+        onCta: () => Navigator.of(ctx).pop(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '• ${l10n.plannedPaymentsTitle}: tap any item to review and pay it, or check the circle to mark it done.',
+              style: ctx.type.body,
+            ),
+            const SizedBox(height: AppSpace.s8),
+            Text(
+              '• ${l10n.safeToSpendToday}: upcoming bills before your next income are reserved automatically.',
+              style: ctx.type.body,
+            ),
+            const SizedBox(height: AppSpace.s8),
+            Text(
+              '• Tap any day pill above to filter by date, or tap ${l10n.planAll} to see every item.',
+              style: ctx.type.body,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,159 +183,223 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
     final bangla = fmt.bangla;
     String digits(String s) => bangla ? toBanglaDigits(s) : s;
 
-    void soon() =>
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l10n.comingSoon)));
-
     // 10 days starting from yesterday (-1 .. +8), matching Plan.dc.html.
     final days = [
       for (var offset = -1; offset < 9; offset++)
         DateTime(now.year, now.month, now.day + offset),
     ];
 
+    final filteredPayments = [
+      for (final payment in payments)
+        if (payment.status != PlannedStatus.skipped &&
+            (_selectedDayOffset == null ||
+                payment.dueDate.startOfDay ==
+                    days[_selectedDayOffset! + 1].startOfDay) &&
+            (_query.isEmpty ||
+                payment.title.toLowerCase().contains(_query.toLowerCase()) ||
+                (categories[payment.categoryId]
+                        ?.name(bangla: bangla)
+                        .toLowerCase()
+                        .contains(_query.toLowerCase()) ??
+                    false)) &&
+            switch (_filter) {
+              _PlanFilter.all => true,
+              _PlanFilter.expense => payment.kind == TransactionKind.expense,
+              _PlanFilter.income => payment.kind == TransactionKind.income,
+              _PlanFilter.overdue => payment.isOverdue(now),
+              _PlanFilter.upcoming =>
+                payment.status == PlannedStatus.pending &&
+                    !payment.isOverdue(now),
+            })
+          payment,
+    ];
+
     final onTrackCount = budgetProgress?.onTrackCount ?? 0;
     final overCount = budgetProgress?.overCount ?? 0;
+    final hasAlerts = ref.watch(notificationsFeedProvider).isNotEmpty;
 
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
-            child: SizedBox(
-              height: 48,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.tabPlan,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.type.title.copyWith(
-                        fontWeight: FontWeight.w700,
+    return Scaffold(
+      backgroundColor: c.paper,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 16, 20, 14),
+              child: SizedBox(
+                height: 48,
+                child: Row(
+                  children: [
+                    _HeaderIconButton(
+                      icon: AppIcon.back,
+                      size: AppIconSize.control,
+                      color: c.text,
+                      label: l10n.backAction,
+                      onTap: () => context.pop(),
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        l10n.tabPlan,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.type.title.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                  ),
-                  _HeaderIconButton(
-                    icon: AppIcon.search,
-                    size: AppIconSize.nav,
-                    color: c.text,
-                    label: l10n.planSearch,
-                    onTap: soon,
-                  ),
-                  _HeaderIconButton(
-                    icon: AppIcon.plannedCal,
-                    size: AppIconSize.nav,
-                    color: c.text,
-                    label: l10n.planMonthView,
-                    onTap: () => context.push('/planned'),
-                  ),
-                  _HeaderIconButton(
-                    icon: AppIcon.help,
-                    size: AppIconSize.nav,
-                    color: c.text,
-                    label: l10n.planHelp,
-                    onTap: soon,
-                  ),
-                  const SizedBox(width: AppSpace.s8),
-                  CircleIconButton(
-                    icon: AppIcon.bell,
-                    label: l10n.notificationsLabel,
-                    showDot: true,
-                    onTap: soon,
-                  ),
-                  const SizedBox(width: AppSpace.s8),
-                  CircleIconButton(
-                    icon: AppIcon.chevronDown,
-                    label: l10n.openMenu,
-                    onTap: widget.onOpenMenu ?? soon,
-                  ),
-                ],
+                    _HeaderIconButton(
+                      icon: AppIcon.search,
+                      size: AppIconSize.nav,
+                      color: c.text,
+                      label: l10n.planSearch,
+                      onTap: () => setState(() {
+                        _searchOpen = !_searchOpen;
+                        if (!_searchOpen) {
+                          _query = '';
+                          _searchCtrl.clear();
+                        }
+                      }),
+                    ),
+                    _HeaderIconButton(
+                      icon: AppIcon.plannedCal,
+                      size: AppIconSize.nav,
+                      color: c.text,
+                      label: l10n.planMonthView,
+                      onTap: () => context.push('/planned'),
+                    ),
+                    _HeaderIconButton(
+                      icon: AppIcon.help,
+                      size: AppIconSize.nav,
+                      color: c.text,
+                      label: l10n.planHelp,
+                      onTap: _showHintsSheet,
+                    ),
+                    const SizedBox(width: AppSpace.s8),
+                    CircleIconButton(
+                      icon: AppIcon.bell,
+                      label: l10n.notificationsLabel,
+                      showDot: hasAlerts,
+                      onTap: () => context.push('/notifications'),
+                    ),
+                    const SizedBox(width: AppSpace.s8),
+                    CircleIconButton(
+                      icon: AppIcon.chevronDown,
+                      label: l10n.openMenu,
+                      onTap: widget.onOpenMenu ?? () {},
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          SizedBox(
-            height: 53,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              itemCount: days.length,
-              itemBuilder: (_, idx) {
-                final offset = idx - 1;
-                final date = days[idx];
-                final selected = offset == _selectedDayOffset;
-                final dow = DateFormat.E(locale).format(date);
-                final dayNum = digits('${date.day}');
-                return _DayPill(
-                  dow: dow,
-                  dayNum: dayNum,
-                  selected: selected,
-                  ariaLabel: DateFormat.MMMEd(locale).format(date),
-                  onTap: () => setState(() => _selectedDayOffset = offset),
-                );
-              },
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
-            child: LayoutBuilder(
-              builder: (context, box) => SingleChildScrollView(
+            if (_searchOpen)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                child: TextField(
+                  controller: _searchCtrl,
+                  autofocus: true,
+                  decoration: InputDecoration(
+                    hintText: l10n.planSearch,
+                    prefixIcon: Icon(AppIcon.search.data, size: 18),
+                    suffixIcon: _query.isNotEmpty
+                        ? IconButton(
+                            icon: Icon(AppIcon.close.data, size: 18),
+                            onPressed: () => setState(() {
+                              _searchCtrl.clear();
+                              _query = '';
+                            }),
+                          )
+                        : null,
+                  ),
+                  onChanged: (v) => setState(() => _query = v.trim()),
+                ),
+              ),
+            SizedBox(
+              height: 53,
+              child: ListView.builder(
                 scrollDirection: Axis.horizontal,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minWidth: box.maxWidth),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          PillChip(
-                            label: l10n.planAll,
-                            style: PillChipStyle.tinted,
-                            selected: true,
-                            onPressed: () {},
-                          ),
-                          const SizedBox(width: 6),
-                          PillChip(
-                            label: l10n.planNewList,
-                            icon: AppIcon.listAdd.data,
-                            onPressed: () => context.push('/buying-list'),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: 8),
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          PillIconButton(
-                            icon: AppIcon.sliders.data,
-                            label: l10n.planFilter,
-                            onPressed: soon,
-                          ),
-                          PillIconButton(
-                            icon: AppIcon.help.data,
-                            label: l10n.planHints,
-                            onPressed: soon,
-                          ),
-                          PillIconButton(
-                            icon: AppIcon.close.data,
-                            label: l10n.planClear,
-                            onPressed: soon,
-                          ),
-                        ],
-                      ),
-                    ],
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                itemCount: days.length,
+                itemBuilder: (_, idx) {
+                  final offset = idx - 1;
+                  final date = days[idx];
+                  final selected = offset == _selectedDayOffset;
+                  final dow = DateFormat.E(locale).format(date);
+                  final dayNum = digits('${date.day}');
+                  return _DayPill(
+                    dow: dow,
+                    dayNum: dayNum,
+                    selected: selected,
+                    ariaLabel: DateFormat.MMMEd(locale).format(date),
+                    onTap: () => setState(
+                      () => _selectedDayOffset = selected ? null : offset,
+                    ),
+                  );
+                },
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
+              child: LayoutBuilder(
+                builder: (context, box) => SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: box.maxWidth),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            PillChip(
+                              label: l10n.planAll,
+                              style: PillChipStyle.tinted,
+                              selected:
+                                  _selectedDayOffset == null &&
+                                  _filter == _PlanFilter.all &&
+                                  _query.isEmpty,
+                              onPressed: _clearFilters,
+                            ),
+                            const SizedBox(width: 6),
+                            PillChip(
+                              label: l10n.planNewList,
+                              icon: AppIcon.listAdd.data,
+                              onPressed: () => context.push('/buying-list'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(width: 8),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            PillIconButton(
+                              icon: AppIcon.sliders.data,
+                              label: l10n.planFilter,
+                              onPressed: _showFilterSheet,
+                            ),
+                            PillIconButton(
+                              icon: AppIcon.help.data,
+                              label: l10n.planHints,
+                              onPressed: _showHintsSheet,
+                            ),
+                            PillIconButton(
+                              icon: AppIcon.close.data,
+                              label: l10n.planClear,
+                              onPressed: _clearFilters,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(8, 8, 8, 120),
-              children: [
-                for (final payment in payments)
-                  if (payment.status != PlannedStatus.skipped)
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 120),
+                children: [
+                  for (final payment in filteredPayments)
                     _PlanPaymentRow(
                       payment: payment,
                       category: categories[payment.categoryId],
@@ -234,63 +423,66 @@ class _PlanScreenState extends ConsumerState<PlanScreen> {
                         }
                       },
                     ),
-                if (buyingList.isNotEmpty)
-                  _BuyingListPlanRow(
-                    items: buyingList,
-                    base: base,
-                    fmt: fmt,
-                    onTap: () => context.push('/buying-list'),
-                  ),
-                const SizedBox(height: 12),
-                Pressable(
-                  radius: AppRadius.chip,
-                  onTap: () => context.push('/budgets'),
-                  child: Container(
-                    height: 44,
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      color: c.well,
-                      borderRadius: BorderRadius.circular(AppRadius.chip),
+                  if (buyingList.isNotEmpty)
+                    _BuyingListPlanRow(
+                      items: buyingList,
+                      base: base,
+                      fmt: fmt,
+                      onTap: () => context.push('/buying-list'),
                     ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text.rich(
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            TextSpan(
-                              style: context.type.section.copyWith(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: l10n.planBudgetsPrefix(onTrackCount),
+                  const SizedBox(height: 12),
+                  Pressable(
+                    radius: AppRadius.chip,
+                    onTap: () => context.push('/budgets'),
+                    child: Container(
+                      height: 44,
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                      decoration: BoxDecoration(
+                        color: c.well,
+                        borderRadius: BorderRadius.circular(AppRadius.chip),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text.rich(
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              TextSpan(
+                                style: context.type.section.copyWith(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                TextSpan(
-                                  text: l10n.planBudgetsOver(overCount),
-                                  style: TextStyle(
-                                    color: overCount > 0 ? c.expense : c.text2,
+                                children: [
+                                  TextSpan(
+                                    text: l10n.planBudgetsPrefix(onTrackCount),
                                   ),
-                                ),
-                              ],
+                                  TextSpan(
+                                    text: l10n.planBudgetsOver(overCount),
+                                    style: TextStyle(
+                                      color: overCount > 0
+                                          ? c.expense
+                                          : c.text2,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        AppIconView(
-                          AppIcon.chevronRight,
-                          size: 16,
-                          color: c.text2,
-                        ),
-                      ],
+                          const SizedBox(width: 8),
+                          AppIconView(
+                            AppIcon.chevronRight,
+                            size: 16,
+                            color: c.text2,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

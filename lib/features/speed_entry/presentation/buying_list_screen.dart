@@ -25,7 +25,7 @@ class BuyingListScreen extends ConsumerWidget {
     WidgetRef ref,
     Currency currency,
   ) async {
-    final item = await showAppDialog<BuyingListItem>(
+    final item = await showAppSheet<BuyingListItem>(
       context: context,
       builder: (_) => _AddBuyingItemDialog(
         currency: currency,
@@ -706,72 +706,54 @@ class _AddBuyingItemDialogState extends State<_AddBuyingItemDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.buyingListAddItemTitle, style: context.type.title),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _name,
-              autofocus: true,
-              decoration: InputDecoration(labelText: l10n.buyingListItemName),
+    return IvySheetBody(
+      title: l10n.buyingListAddItemTitle,
+      closeLabel: l10n.closeAction,
+      ctaLabel: l10n.save,
+      onCta: _submit,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _name,
+            autofocus: true,
+            decoration: InputDecoration(labelText: l10n.buyingListItemName),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _unitPrice,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: l10n.buyingListUnitPrice,
+              prefixText: '${widget.currency.symbol} ',
             ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: _unitPrice,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              decoration: InputDecoration(
-                labelText: l10n.buyingListUnitPrice,
-                prefixText: '${widget.currency.symbol} ',
-              ),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _unit,
-                    decoration: InputDecoration(labelText: l10n.buyingListUnit),
-                  ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _unit,
+                  decoration: InputDecoration(labelText: l10n.buyingListUnit),
                 ),
-                const SizedBox(width: 12),
-                SizedBox(
-                  width: 90,
-                  child: TextField(
-                    controller: _qty,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(labelText: l10n.buyingListQty),
-                  ),
+              ),
+              const SizedBox(width: 12),
+              SizedBox(
+                width: 90,
+                child: TextField(
+                  controller: _qty,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(labelText: l10n.buyingListQty),
                 ),
-              ],
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                _error!,
-                style: context.type.meta.copyWith(color: c.expense),
               ),
             ],
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l10n.cancelAction),
-                ),
-                const SizedBox(width: 8),
-                FilledButton(onPressed: _submit, child: Text(l10n.save)),
-              ],
-            ),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 8),
+            Text(_error!, style: context.type.meta.copyWith(color: c.expense)),
           ],
-        ),
+        ],
       ),
     );
   }

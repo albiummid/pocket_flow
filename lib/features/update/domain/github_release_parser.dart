@@ -1,0 +1,84 @@
+import 'dart:convert';
+
+import 'package:pocket_flow/features/update/domain/version_manifest.dart';
+import 'package:pub_semver/pub_semver.dart';
+
+/// Derives a [VersionManifest] from a GitHub `releases/latest` payload.
+///
+/// Prefers an attached `version.json` asset when [versionJsonAssetText] is
+/// provided, falling back to `tag_name`, release `body` markers
+/// (`minSupported: X.Y.Z` / `[force]`), `html_url`, and any `.apk` asset.
+VersionManifest? parseGitHubReleaseToManifest(
+  Map<String, Object?> releaseJson, {
+  String? versionJsonAssetText,
+}) {
+  final htmlUrl = releaseJson['html_url'] as String?;
+  final apkUrl = _findApkUrl(releaseJson['assets']);
+
+  if (versionJsonAssetText != null && versionJsonAssetText.trim().isNotEmpty) {
+    final decoded = jsonDecode(versionJsonAssetText);
+    if (decoded is Map<String, Object?>) {
+      final parsed = VersionManifest.fromJson(decoded);
+      return VersionManifest(
+        latest: parsed.latest,
+        minSupported: parsed.minSupported,
+        blocked: parsed.blocked,
+        notes: parsed.notes,
+        storeUrl: parsed.storeUrl ?? htmlUrl,
+        apkUrl: parsed.apkUrl ?? apkUrl,
+      );
+    }
+  }
+
+  final rawTag = releaseJson['tag_name'] as String?;
+  if (rawTag == null || rawTag.trim().isEmpty) return null;
+  final normalizedTag = rawTag.trim().replaceFirst(RegExp(r'^[vV]'), '');
+  final Version latest;
+  try {
+    latest = Version.parse(normalizedTag);
+  } on FormatException {
+    return null;
+  }
+
+  final body = (releaseJson['body'] as String? ?? '').trim();
+  final minMatch = RegExp(
+    r'minSupported\s*:\s*v?(\d+\.\d+\.\d+(?:[-+][^\s]+)?)',
+    caseSensitive: false,
+  ).firstMatch(body);
+  final isForce = RegExp(r'\[force\]', caseSensitive: false).hasMatch(body);
+
+  Version minSupported = Version(0, 0, 0);
+  if (minMatch != null) {
+    try {
+      minSupported = Version.parse(minMatch.group(1)!);
+    } on FormatException {
+      minSupported = isForce ? latest : Version(0, 0, 0);
+    }
+  } else if (isForce) {
+    minSupported = latest;
+  }
+
+  return VersionManifest(
+    latest: latest,
+    minSupported: minSupported,
+    notes: body,
+    storeUrl: htmlUrl,
+    apkUrl: apkUrl,
+  );
+}
+
+String? _findApkUrl(Object? assets) {
+  if (assets is! List) return null;
+  for (final item in assets) {
+    if (item is! Map) continue;
+    final name = item['name'];
+    final url = item['browser_download_url'];
+    if (name is String &&
+        name.toLowerCase().endsWith('.apk') &&
+        url is String &&
+        url.isNotEmpty) {
+      return url;
+    }
+  }
+  return null;
+}

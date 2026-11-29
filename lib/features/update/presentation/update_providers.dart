@@ -1,18 +1,41 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:pocket_flow/app/di.dart';
 import 'package:pocket_flow/features/update/domain/update_decision.dart';
 import 'package:pocket_flow/features/update/domain/version_manifest.dart';
 import 'package:pub_semver/pub_semver.dart';
 
+export 'package:pocket_flow/features/update/presentation/update_sheet.dart'
+    show showUpdateSheet;
+
 final currentAppVersionProvider = Provider<Version>((_) => Version(0, 1, 0));
+
+final installedAppVersionProvider = FutureProvider<Version>((ref) async {
+  try {
+    final info = await PackageInfo.fromPlatform();
+    return Version.parse(info.version);
+  } on Object {
+    return ref.read(currentAppVersionProvider);
+  }
+});
 
 final versionManifestProvider = Provider<VersionManifest?>(
   (_) =>
       VersionManifest(latest: Version(0, 1, 0), minSupported: Version(0, 1, 0)),
 );
 
+final latestReleaseProvider = FutureProvider<VersionManifest?>((ref) async {
+  return ref.watch(releaseFetcherProvider).fetchLatestRelease();
+});
+
 final updateDecisionProvider = Provider<UpdateDecision>((ref) {
-  final current = ref.watch(currentAppVersionProvider);
-  final manifest = ref.watch(versionManifestProvider);
+  final current = switch (ref.watch(installedAppVersionProvider)) {
+    AsyncData(:final value) => value,
+    _ => ref.watch(currentAppVersionProvider),
+  };
+  final manifest =
+      ref.watch(latestReleaseProvider).value ??
+      ref.watch(versionManifestProvider);
   if (manifest == null) {
     return const UpdateDecision(UpdateState.upToDate);
   }

@@ -14,7 +14,9 @@ enum UiStyle { material, cupertino }
 
 enum MoneyTabStyle { classic, modern }
 
-enum ModernLayout { bento, stack, mixed }
+enum NavbarStyle { modern, classic }
+
+enum BackupFrequency { daily, weekly }
 
 @freezed
 abstract class AppSettings with _$AppSettings {
@@ -26,6 +28,7 @@ abstract class AppSettings with _$AppSettings {
     @Default(false) bool hideAmounts,
     @Default(false) bool navLabelSelectedOnly,
     @Default(UiStyle.material) UiStyle uiStyle,
+    @Default(NavbarStyle.modern) NavbarStyle navbarStyle,
 
     /// ARGB of a user-chosen accent; null means the default crimson.
     int? accentArgb,
@@ -34,7 +37,9 @@ abstract class AppSettings with _$AppSettings {
     @Default(MinorDisplay.whenNeeded) MinorDisplay minorDisplay,
     @Default(NumberStyle.lakh) NumberStyle numberStyle,
     @Default(MoneyTabStyle.modern) MoneyTabStyle moneyTabStyle,
-    @Default(ModernLayout.mixed) ModernLayout modernLayout,
+    @Default(true) bool autoBackup,
+    @Default(BackupFrequency.daily) BackupFrequency backupFrequency,
+    DateTime? lastBackupAt,
     @Default('en') String languageCode,
     @Default('BDT') String baseCurrencyCode,
   }) = _AppSettings;

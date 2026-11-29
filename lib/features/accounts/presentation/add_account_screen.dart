@@ -7,6 +7,7 @@ import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/core/result.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/app_sheet.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/domain/create_account.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
@@ -23,16 +24,36 @@ extension AccountTypeLabel on AccountType {
   };
 }
 
-/// Creates an account: name, type and opening balance. This is the first
-/// thing a new install needs, since nothing can be recorded without one.
-class AddAccountScreen extends ConsumerStatefulWidget {
+/// Opens the Ivy-style bottom sheet for creating a new account.
+Future<void> showAddAccountSheet(BuildContext context) {
+  return showAppSheet<void>(
+    context: context,
+    builder: (_) => const AddAccountSheet(),
+  );
+}
+
+/// Full-screen fallback for `/accounts/new`, delegating to [AddAccountSheet].
+class AddAccountScreen extends StatelessWidget {
   const AddAccountScreen({super.key});
 
   @override
-  ConsumerState<AddAccountScreen> createState() => _AddAccountScreenState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.colors.paper,
+      body: const SafeArea(child: AddAccountSheet()),
+    );
+  }
 }
 
-class _AddAccountScreenState extends ConsumerState<AddAccountScreen> {
+/// Creates an account: name, type and opening balance.
+class AddAccountSheet extends ConsumerStatefulWidget {
+  const AddAccountSheet({super.key});
+
+  @override
+  ConsumerState<AddAccountSheet> createState() => _AddAccountSheetState();
+}
+
+class _AddAccountSheetState extends ConsumerState<AddAccountSheet> {
   final _name = TextEditingController();
   final _opening = TextEditingController();
   AccountType _type = AccountType.bank;
@@ -85,13 +106,14 @@ class _AddAccountScreenState extends ConsumerState<AddAccountScreen> {
     final c = context.colors;
     final owed = _type == AccountType.creditCard;
 
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: c.paper,
-        title: Text(l10n.addAccount, style: context.type.title),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpace.s20),
+    return IvySheetBody(
+      title: l10n.addAccount,
+      closeLabel: l10n.closeAction,
+      ctaLabel: l10n.save,
+      onCta: _save,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TextField(
             controller: _name,
@@ -129,8 +151,6 @@ class _AddAccountScreenState extends ConsumerState<AddAccountScreen> {
               style: context.type.meta.copyWith(color: c.expense),
             ),
           ],
-          const SizedBox(height: AppSpace.s20),
-          FilledButton(onPressed: _save, child: Text(l10n.save)),
         ],
       ),
     );

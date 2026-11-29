@@ -4,17 +4,47 @@ import 'package:pocket_flow/app/router.dart';
 import 'package:pocket_flow/design/theme.dart';
 import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
+import 'package:pocket_flow/features/update/domain/update_decision.dart';
+import 'package:pocket_flow/features/update/presentation/update_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
 /// Lets the app show a message from outside the widget tree (for example a
 /// failed settings save).
 final _messengerKey = GlobalKey<ScaffoldMessengerState>();
 
-class PocketFlowApp extends ConsumerWidget {
+class PocketFlowApp extends ConsumerStatefulWidget {
   const PocketFlowApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PocketFlowApp> createState() => _PocketFlowAppState();
+}
+
+class _PocketFlowAppState extends ConsumerState<PocketFlowApp> {
+  bool _checkedUpdate = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final router = ref.watch(routerProvider);
+    ref.listen(latestReleaseProvider, (_, next) {
+      if (_checkedUpdate) return;
+      final manifest = next.value;
+      if (manifest == null) return;
+      _checkedUpdate = true;
+      final current = switch (ref.read(installedAppVersionProvider)) {
+        AsyncData(:final value) => value,
+        _ => ref.read(currentAppVersionProvider),
+      };
+      final decision = decideUpdate(current: current, manifest: manifest);
+      if (decision.state == UpdateState.upToDate) return;
+      final navContext = router.routerDelegate.navigatorKey.currentContext;
+      if (navContext == null) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (navContext.mounted) {
+          showUpdateSheet(navContext, manifest: manifest, decision: decision);
+        }
+      });
+    });
+
     ref.listen(settingsSaveFailuresProvider, (_, _) {
       final ctx = _messengerKey.currentContext;
       final messenger = _messengerKey.currentState;
@@ -31,7 +61,7 @@ class PocketFlowApp extends ConsumerWidget {
     return MaterialApp.router(
       scaffoldMessengerKey: _messengerKey,
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-      routerConfig: ref.watch(routerProvider),
+      routerConfig: router,
       theme: buildAppTheme(
         brightness: Brightness.light,
         accent: accent,
