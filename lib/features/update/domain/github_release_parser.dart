@@ -67,6 +67,11 @@ VersionManifest? parseGitHubReleaseToManifest(
   );
 }
 
+final _universalApkNamePattern = RegExp(
+  r'^(?:pocket_flow-(?:v?\d+\.\d+\.\d+(?:\+\d+)?-)?release|app-release)\.apk$',
+  caseSensitive: false,
+);
+
 String? _findApkUrl(Object? assets) {
   if (assets is! List) return null;
   String? fallbackUrl;
@@ -78,8 +83,7 @@ String? _findApkUrl(Object? assets) {
         name.toLowerCase().endsWith('.apk') &&
         url is String &&
         url.isNotEmpty) {
-      final lower = name.toLowerCase();
-      if (lower == 'pocket_flow-release.apk' || lower == 'app-release.apk') {
+      if (_universalApkNamePattern.hasMatch(name)) {
         return url;
       }
       fallbackUrl ??= url;
