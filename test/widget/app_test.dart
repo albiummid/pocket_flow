@@ -435,11 +435,26 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final home = tester.getCenter(find.bySemanticsLabel('Home')).dx;
-    final add = tester.getCenter(find.bySemanticsLabel('Add')).dx;
-    final money = tester.getCenter(find.bySemanticsLabel('Money')).dx;
-    expect(home, lessThan(add));
-    expect(add, lessThan(money));
+    final home = tester.getCenter(find.bySemanticsLabel('Home'));
+    final add = tester.getCenter(find.bySemanticsLabel('Add'));
+    final money = tester.getCenter(find.bySemanticsLabel('Money'));
+    expect(home.dx, lessThan(add.dx));
+    expect(add.dx, lessThan(money.dx));
+    expect(add.dy, lessThan(home.dy));
+
+    await tester.tap(find.bySemanticsLabel('Add'));
+    await tester.pumpAndSettle();
+    final closeButton = find.bySemanticsLabel('Close').last;
+    final closeCenter = tester.getCenter(closeButton);
+    expect(closeCenter.dx, closeTo(add.dx, 1.0));
+    expect(closeCenter.dy, closeTo(add.dy, 1.0));
+    expect(find.bySemanticsLabel('Expense'), findsOneWidget);
+    expect(find.bySemanticsLabel('Income'), findsOneWidget);
+    expect(find.bySemanticsLabel('Transfer'), findsOneWidget);
+
+    await tester.tap(closeButton);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Expense'), findsNothing);
 
     await tester.tap(find.bySemanticsLabel('Money'));
     await tester.pumpAndSettle();
