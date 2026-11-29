@@ -394,8 +394,8 @@ class AddButton extends StatelessWidget {
   }
 }
 
-/// Ivy Wallet-style docked bottom bar: Home on the left, centered + button,
-/// Money on the right.
+/// Ivy Wallet-style docked bottom bar: Home on the left, centered raised +
+/// button, Money on the right.
 class ClassicNav extends StatelessWidget {
   const ClassicNav({
     super.key,
@@ -405,6 +405,8 @@ class ClassicNav extends StatelessWidget {
     required this.onAdd,
     required this.addSemanticLabel,
   }) : assert(items.length == 2);
+
+  static const double _raise = 10;
 
   final List<CapsuleNavItem> items;
   final int currentIndex;
@@ -419,68 +421,82 @@ class ClassicNav extends StatelessWidget {
     return Semantics(
       container: true,
       label: 'Main',
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.paper,
-          border: Border(top: BorderSide(color: c.line)),
-        ),
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(12, 8, 12, 8 + bottom),
-          child: SizedBox(
-            height: 56,
-            child: Row(
-              children: [
-                Expanded(
-                  child: _ClassicTab(
-                    item: items[0],
-                    selected: currentIndex == 0,
-                    onTap: () => onSelect(0),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: _raise),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: c.paper,
+                border: Border(top: BorderSide(color: c.line)),
+              ),
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(12, 8, 12, 8 + bottom),
+                child: SizedBox(
+                  height: 48,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _ClassicTab(
+                          item: items[0],
+                          selected: currentIndex == 0,
+                          onTap: () => onSelect(0),
+                        ),
+                      ),
+                      const SizedBox(width: 72),
+                      Expanded(
+                        child: _ClassicTab(
+                          item: items[1],
+                          selected: currentIndex == 1,
+                          onTap: () => onSelect(1),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: AppSpace.s8),
-                Semantics(
-                  button: true,
-                  label: addSemanticLabel,
-                  excludeSemantics: true,
-                  child: Pressable(
-                    radius: 18,
-                    onTap: onAdd,
-                    child: Container(
-                      width: 52,
-                      height: 52,
-                      decoration: BoxDecoration(
-                        color: c.primary,
-                        borderRadius: BorderRadius.circular(18),
-                        boxShadow: [
-                          BoxShadow(
-                            color: c.glow,
-                            blurRadius: 16,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Center(
-                        child: AppIconView(
-                          AppIcon.plus,
-                          size: 24,
-                          color: c.onPrimary,
+              ),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Semantics(
+                button: true,
+                label: addSemanticLabel,
+                excludeSemantics: true,
+                child: Pressable(
+                  radius: 18,
+                  onTap: onAdd,
+                  child: Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      color: c.primary,
+                      borderRadius: BorderRadius.circular(18),
+                      boxShadow: [
+                        BoxShadow(
+                          color: c.glow,
+                          blurRadius: 16,
+                          offset: const Offset(0, 4),
                         ),
+                      ],
+                    ),
+                    child: Center(
+                      child: AppIconView(
+                        AppIcon.plus,
+                        size: 24,
+                        color: c.onPrimary,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: AppSpace.s8),
-                Expanded(
-                  child: _ClassicTab(
-                    item: items[1],
-                    selected: currentIndex == 1,
-                    onTap: () => onSelect(1),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -509,12 +525,8 @@ class _ClassicTab extends StatelessWidget {
       child: Pressable(
         radius: 16,
         onTap: onTap,
-        child: Container(
+        child: SizedBox(
           height: 48,
-          decoration: BoxDecoration(
-            color: selected ? c.accentSoft : Colors.transparent,
-            borderRadius: BorderRadius.circular(16),
-          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

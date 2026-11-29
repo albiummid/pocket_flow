@@ -39,7 +39,7 @@ class AppShell extends ConsumerWidget {
           items: items,
           currentIndex: shell.currentIndex,
           onSelect: onSelect,
-          onAdd: () => showAddMenu(context),
+          onAdd: () => showAddMenu(context, classic: true),
           addSemanticLabel: l10n.addAction,
         ),
       );

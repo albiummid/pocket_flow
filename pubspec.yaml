@@ -57,6 +57,10 @@ flutter:
   uses-material-design: true
   generate: true
 
+  assets:
+    - assets/icons/pocket_flow.png
+    - assets/icons/pocket_flow.svg
+
   # Fonts are bundled so the app stays fully offline (variable fonts, OFL).
   fonts:
     - family: Inter
