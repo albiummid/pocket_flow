@@ -3,13 +3,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/widgets/capsule_nav.dart';
+import 'package:pocket_flow/features/accounts/presentation/add_account_screen.dart';
 import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/transactions/presentation/add_menu.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
 /// The frame around the two tabs: Modern (floating capsule + round + button)
-/// or Classic (Ivy-style docked bar with Home, centered +, Money).
+/// or Classic (Ivy-style docked bar with Home, centered +, Accounts).
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
@@ -27,10 +28,17 @@ class AppShell extends ConsumerWidget {
     );
     final items = [
       CapsuleNavItem(label: l10n.tabHome, icon: AppIcon.tabHome),
-      CapsuleNavItem(label: l10n.tabMoney, icon: AppIcon.bank),
+      CapsuleNavItem(label: l10n.tabAccounts, icon: AppIcon.bank),
     ];
     void onSelect(int i) =>
         shell.goBranch(i, initialLocation: i == shell.currentIndex);
+    void onAdd() {
+      if (shell.currentIndex == 1) {
+        showAddAccountSheet(context);
+      } else {
+        showAddMenu(context, classic: navbarStyle == NavbarStyle.classic);
+      }
+    }
 
     if (navbarStyle == NavbarStyle.classic) {
       return Scaffold(
@@ -39,7 +47,7 @@ class AppShell extends ConsumerWidget {
           items: items,
           currentIndex: shell.currentIndex,
           onSelect: onSelect,
-          onAdd: () => showAddMenu(context, classic: true),
+          onAdd: onAdd,
           addSemanticLabel: l10n.addAction,
         ),
       );
@@ -63,10 +71,7 @@ class AppShell extends ConsumerWidget {
           Positioned(
             right: 16,
             bottom: 16 + bottom,
-            child: AddButton(
-              semanticLabel: l10n.addAction,
-              onPressed: () => showAddMenu(context),
-            ),
+            child: AddButton(semanticLabel: l10n.addAction, onPressed: onAdd),
           ),
         ],
       ),

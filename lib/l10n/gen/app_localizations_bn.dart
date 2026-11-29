@@ -22,6 +22,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get tabMoney => 'টাকা';
 
   @override
+  String get tabAccounts => 'অ্যাকাউন্টস';
+
+  @override
   String get tabAssets => 'সম্পদ';
 
   @override

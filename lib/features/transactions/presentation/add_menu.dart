@@ -223,7 +223,7 @@ class _AddMenuOverlay extends StatelessWidget {
                         boxShadow: classic
                             ? [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.16),
+                                  color: c.scrim.withValues(alpha: 0.25),
                                   blurRadius: 16,
                                   offset: const Offset(0, 4),
                                 ),
@@ -269,6 +269,7 @@ class _IvyAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     return Semantics(
       button: true,
       label: label,
@@ -305,12 +306,12 @@ class _IvyAction extends StatelessWidget {
               style: context.type.section.copyWith(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: Colors.white,
-                shadows: const [
+                color: c.onInk,
+                shadows: [
                   Shadow(
-                    color: Color(0x55000000),
+                    color: c.scrim,
                     blurRadius: 8,
-                    offset: Offset(0, 1),
+                    offset: const Offset(0, 1),
                   ),
                 ],
               ),

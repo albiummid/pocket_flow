@@ -275,8 +275,6 @@ void main() {
     await phone(tester);
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    await tester.tap(find.bySemanticsLabel('Money'));
-    await tester.pumpAndSettle();
 
     await tester.tap(find.bySemanticsLabel('Add'));
     await tester.pumpAndSettle();
@@ -285,11 +283,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Close'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Wallets, cash and banks, minus card dues'),
-      findsOneWidget,
-    );
-    expect(find.text('Safe to spend today'), findsNothing);
+    expect(find.text('Safe to spend today'), findsOneWidget);
     expect(find.bySemanticsLabel('Enter'), findsNothing);
   });
 
@@ -419,7 +413,7 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
     final home = tester.getCenter(find.bySemanticsLabel('Home')).dx;
-    final money = tester.getCenter(find.bySemanticsLabel('Money')).dx;
+    final money = tester.getCenter(find.bySemanticsLabel('Accounts')).dx;
     expect(home, lessThan(money));
     expect(find.bySemanticsLabel('Plan'), findsNothing);
     // Opens on Home (Today).
@@ -437,7 +431,7 @@ void main() {
 
     final home = tester.getCenter(find.bySemanticsLabel('Home'));
     final add = tester.getCenter(find.bySemanticsLabel('Add'));
-    final money = tester.getCenter(find.bySemanticsLabel('Money'));
+    final money = tester.getCenter(find.bySemanticsLabel('Accounts'));
     expect(home.dx, lessThan(add.dx));
     expect(add.dx, lessThan(money.dx));
     expect(add.dy, lessThan(home.dy));
@@ -456,7 +450,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('Expense'), findsNothing);
 
-    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.tap(find.bySemanticsLabel('Accounts'));
     await tester.pumpAndSettle();
     expect(find.text('Mobile wallets and cash'), findsOneWidget);
 
@@ -472,7 +466,7 @@ void main() {
       await tester.pumpWidget(app());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.tap(find.bySemanticsLabel('Accounts'));
       await tester.pumpAndSettle();
       expect(
         find.text('Wallets, cash and banks, minus card dues'),
@@ -522,7 +516,7 @@ void main() {
       expect(find.text('DESCO electricity'), findsOneWidget);
       expect(find.text('Pay'), findsNWidgets(2));
 
-      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.tap(find.bySemanticsLabel('Accounts'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Dutch-Bangla'), warnIfMissed: false);
       await tester.pumpAndSettle();
@@ -611,9 +605,9 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.tap(find.bySemanticsLabel('Accounts'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Add account'));
+    await tester.tap(find.bySemanticsLabel('Add'));
     await tester.pumpAndSettle();
     expect(find.text('Account name'), findsOneWidget);
 
@@ -634,9 +628,9 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.tap(find.bySemanticsLabel('Accounts'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Add account'));
+    await tester.tap(find.bySemanticsLabel('Add'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await tester.pumpAndSettle();
@@ -665,7 +659,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Back'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.tap(find.bySemanticsLabel('Accounts'));
     await tester.pumpAndSettle();
     await tester.tap(find.bySemanticsLabel('Assets'));
     await tester.pumpAndSettle();
@@ -716,7 +710,7 @@ void main() {
       await tester.pumpWidget(app());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.tap(find.bySemanticsLabel('Accounts'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('bKash'), warnIfMissed: false);
       await tester.pumpAndSettle();
@@ -760,11 +754,11 @@ void main() {
     await tester.tapAt(const Offset(195, 820));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.tap(find.bySemanticsLabel('Accounts'));
     await tester.pumpAndSettle();
     expect(find.text('Available'), findsOneWidget);
     expect(find.text('Card owed'), findsOneWidget);
-    expect(find.text('Accounts'), findsOneWidget);
+    expect(find.text('Accounts'), findsWidgets);
     expect(find.text('Credit card'), findsOneWidget);
 
     await tester.tap(find.text('bKash'), warnIfMissed: false);
@@ -780,7 +774,7 @@ void main() {
       await tester.pumpWidget(app());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.tap(find.bySemanticsLabel('Accounts'));
       await tester.pumpAndSettle();
       await tester.tap(find.bySemanticsLabel('Assets'));
       await tester.pumpAndSettle();
@@ -1119,7 +1113,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Back'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.bySemanticsLabel('Money'));
+      await tester.tap(find.bySemanticsLabel('Accounts'));
       await tester.pumpAndSettle();
       await tester.tap(find.bySemanticsLabel('Assets'));
       await tester.pumpAndSettle();

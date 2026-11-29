@@ -122,6 +122,12 @@ abstract class AppLocalizations {
   /// **'Money'**
   String get tabMoney;
 
+  /// No description provided for @tabAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get tabAccounts;
+
   /// No description provided for @tabAssets.
   ///
   /// In en, this message translates to:
