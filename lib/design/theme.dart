@@ -47,6 +47,10 @@ ThemeData buildAppTheme({
       labelSmall: type.tag,
     ),
     splashFactory: NoSplash.splashFactory,
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: colors.primary,
+      linearTrackColor: colors.well,
+    ),
     extensions: [colors, type],
   );
 }

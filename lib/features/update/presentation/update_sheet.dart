@@ -219,7 +219,13 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
                 style: context.type.meta,
               ),
               const SizedBox(height: 6),
-              LinearProgressIndicator(value: _progress > 0 ? _progress : null),
+              LinearProgressIndicator(
+                value: _progress > 0 ? _progress : null,
+                color: c.primary,
+                backgroundColor: c.well,
+                minHeight: 6,
+                borderRadius: BorderRadius.circular(999),
+              ),
               const SizedBox(height: 8),
             ] else ...[
               const SizedBox(height: 6),
