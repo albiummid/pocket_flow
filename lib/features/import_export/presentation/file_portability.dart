@@ -39,21 +39,15 @@ final class PlatformFilePortability implements FilePortability {
     required List<String> extensions,
   }) async {
     final initialDir = await _defaultPocketFlowDirPath();
-    final result = await FilePicker.platform.pickFiles(
+    final files = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: extensions,
       initialDirectory: initialDir,
-      withData: true,
     );
-    if (result == null || result.files.isEmpty) return null;
-    final file = result.files.first;
-    String? content;
-    if (file.bytes != null) {
-      content = utf8.decode(file.bytes!, allowMalformed: true);
-    } else if (file.path != null) {
-      content = await File(file.path!).readAsString();
-    }
-    if (content == null) return null;
+    if (files.isEmpty) return null;
+    final file = files.first;
+    final rawBytes = await file.readAsBytes();
+    final content = utf8.decode(rawBytes, allowMalformed: true);
     return PickedTextFile(name: file.name, content: content);
   }
 
@@ -63,19 +57,20 @@ final class PlatformFilePortability implements FilePortability {
     required String content,
     String? mimeType,
   }) async {
-    final ext = p.extension(fileName).replaceFirst('.', '');
     final initialDir = await _defaultPocketFlowDirPath(createIfMissing: true);
     final bytes = Uint8List.fromList(utf8.encode(content));
-    final savedPath = await FilePicker.platform.saveFile(
+    final savedUri = await FilePicker.saveFile(
       dialogTitle: fileName,
       fileName: fileName,
       initialDirectory: initialDir,
-      type: ext.isEmpty ? FileType.any : FileType.custom,
-      allowedExtensions: ext.isEmpty ? null : [ext],
+      mimeType: mimeType ?? 'application/octet-stream',
       bytes: bytes,
     );
-    if (savedPath == null) return null;
-    if (!Platform.isAndroid && !Platform.isIOS) {
+    if (savedUri == null) return null;
+    final savedPath = savedUri.isScheme('file')
+        ? savedUri.toFilePath()
+        : savedUri.toString();
+    if (!Platform.isAndroid && !Platform.isIOS && savedUri.isScheme('file')) {
       await File(savedPath).writeAsBytes(bytes, flush: true);
     }
     return savedPath;

@@ -33,7 +33,6 @@ class _MoneyScreenState extends ConsumerState<MoneyScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final c = context.colors;
     final fmt = ref.watch(amountFormatProvider);
     final base = ref.watch(baseCurrencyProvider);
     final tabStyle = ref.watch(
@@ -105,34 +104,6 @@ class _MoneyScreenState extends ConsumerState<MoneyScreen> {
                         ),
                       ),
                     ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Tooltip(
-                  message: l10n.addAccount,
-                  child: Semantics(
-                    button: true,
-                    label: l10n.addAccount,
-                    excludeSemantics: true,
-                    child: Pressable(
-                      radius: 16,
-                      onTap: () => showAddAccountSheet(context),
-                      child: Container(
-                        width: 48,
-                        height: 48,
-                        decoration: BoxDecoration(
-                          color: c.card,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Center(
-                          child: AppIconView(
-                            AppIcon.plus,
-                            size: AppIconSize.control,
-                            color: c.text,
-                          ),
-                        ),
-                      ),
-                    ),
                   ),
                 ),
               ],
@@ -627,35 +598,6 @@ class _ClassicMoneyView extends StatelessWidget {
                           ),
                         ),
                       ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Tooltip(
-                    message: l10n.addAccount,
-                    child: Semantics(
-                      button: true,
-                      label: l10n.addAccount,
-                      excludeSemantics: true,
-                      child: Pressable(
-                        radius: 16,
-                        effectColor: c.onInk,
-                        onTap: () => showAddAccountSheet(context),
-                        child: Container(
-                          width: 48,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            color: c.onInk.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Center(
-                            child: AppIconView(
-                              AppIcon.plus,
-                              size: AppIconSize.control,
-                              color: c.onInk,
-                            ),
-                          ),
-                        ),
-                      ),
                     ),
                   ),
                 ],
