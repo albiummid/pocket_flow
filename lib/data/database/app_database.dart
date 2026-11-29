@@ -89,6 +89,7 @@ class PlannedPayments extends Table {
   DateTimeColumn get dueDate => dateTime()();
   TextColumn get repeat => text().withDefault(const Constant('once'))();
   BoolColumn get autoRecord => boolean().withDefault(const Constant(false))();
+  TextColumn get remindOffsets => text().withDefault(const Constant('0,1'))();
   TextColumn get status => text().withDefault(const Constant('pending'))();
   DateTimeColumn get paidAt => dateTime().nullable()();
 
@@ -201,7 +202,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -224,6 +225,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 6) {
         await m.createTable(importBatches);
+      }
+      if (from >= 3 && from < 7) {
+        await m.addColumn(plannedPayments, plannedPayments.remindOffsets);
       }
     },
     beforeOpen: (details) async {

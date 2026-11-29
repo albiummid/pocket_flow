@@ -30,7 +30,8 @@ class ImportScreen extends ConsumerStatefulWidget {
 class _ImportScreenState extends ConsumerState<ImportScreen> {
   int _step = 1;
   String _selectedSourceId = 'monefy';
-  final _csvController = TextEditingController();
+  String? _pickedFileName;
+  String _csvText = '';
   ImportPreview? _preview;
   Set<int> _duplicates = const <int>{};
   bool _skipDuplicates = true;
@@ -46,12 +47,6 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
         ('bank_csv', 'Bank statement', 'BS', 'blue'),
         ('generic_csv', 'Any CSV file', 'CSV', 'amber'),
       ];
-
-  @override
-  void dispose() {
-    _csvController.dispose();
-    super.dispose();
-  }
 
   String _selectedDisplayName() {
     for (final s in _sources) {
@@ -69,9 +64,21 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
     };
   }
 
+  Future<void> _pickCsvFile() async {
+    final picked = await ref
+        .read(filePortabilityProvider)
+        .pickTextFile(extensions: const ['csv']);
+    if (picked == null || !mounted) return;
+    setState(() {
+      _pickedFileName = picked.name;
+      _csvText = picked.content;
+      _error = null;
+    });
+  }
+
   Future<void> _buildPreview() async {
     final l10n = AppLocalizations.of(context);
-    final text = _csvController.text.trim();
+    final text = _csvText.trim();
     if (text.isEmpty) {
       setState(() => _error = l10n.importNoRows);
       return;
@@ -79,7 +86,10 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
 
     final adapter = _resolveAdapter();
     final preview = adapter.preview(
-      ImportSource(fileName: '$_selectedSourceId.csv', text: text),
+      ImportSource(
+        fileName: _pickedFileName ?? '$_selectedSourceId.csv',
+        text: text,
+      ),
     );
     if (preview.rows.isEmpty) {
       setState(() => _error = l10n.importNoRows);
@@ -187,7 +197,8 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       if (!mounted) return;
       setState(() {
         _step = 3;
-        _csvController.clear();
+        _csvText = '';
+        _pickedFileName = null;
         _preview = null;
       });
     } finally {
@@ -340,13 +351,44 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    TextField(
-                      controller: _csvController,
-                      maxLines: 4,
-                      decoration: InputDecoration(
-                        labelText: l10n.importPasteCsvLabel,
+                    Pressable(
+                      radius: AppRadius.card,
+                      onTap: _pickCsvFile,
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: c.card,
+                          borderRadius: BorderRadius.circular(AppRadius.card),
+                          border: Border.all(
+                            color: _pickedFileName != null ? c.primary : c.line,
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            AppIconView(
+                              AppIcon.arrowDown,
+                              size: AppIconSize.control,
+                              color: c.primaryText,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                _pickedFileName ?? l10n.importPasteCsvLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: context.type.section.copyWith(
+                                  fontSize: 15,
+                                ),
+                              ),
+                            ),
+                            AppIconView(
+                              AppIcon.chevronRight,
+                              size: 16,
+                              color: c.text2,
+                            ),
+                          ],
+                        ),
                       ),
-                      onChanged: (_) => setState(() => _error = null),
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 8),

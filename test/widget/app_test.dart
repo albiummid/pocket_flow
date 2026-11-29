@@ -6,6 +6,8 @@ import 'package:pocket_flow/app/di.dart';
 import 'package:pocket_flow/core/clock.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/categories/domain/category.dart';
+import 'package:pocket_flow/features/import_export/presentation/file_portability.dart';
+import 'package:pocket_flow/features/import_export/presentation/import_export_providers.dart';
 import 'package:pocket_flow/features/jewelry/domain/gold_rate.dart';
 import 'package:pocket_flow/features/jewelry/domain/jewelry_item.dart';
 import 'package:pocket_flow/features/plan/domain/budget.dart';
@@ -15,6 +17,7 @@ import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 import 'package:pocket_flow/features/speed_entry/domain/buying_list_item.dart';
 import 'package:pocket_flow/features/speed_entry/presentation/quick_add_sheet.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
+import 'package:pocket_flow/features/update/presentation/update_providers.dart';
 
 import '../support/fakes.dart';
 
@@ -31,8 +34,12 @@ void main() {
   late InMemoryImportBatchRepository importBatchRepo;
   late InMemoryBackupRepository backupRepo;
   late InMemorySettingsStore settingsStore;
+  late _FakeFilePortability filePortability;
 
-  Widget app({Brightness? forceBrightness}) {
+  Widget app({
+    Brightness? forceBrightness,
+    AppSettings initialSettings = const AppSettings(),
+  }) {
     txRepo = InMemoryTransactionRepository([
       Transaction(
         id: 't1',
@@ -163,7 +170,8 @@ void main() {
     ]);
     importBatchRepo = InMemoryImportBatchRepository(accountRepo, txRepo);
     backupRepo = InMemoryBackupRepository(accountRepo, txRepo);
-    settingsStore = InMemorySettingsStore();
+    settingsStore = InMemorySettingsStore(initialSettings);
+    filePortability = _FakeFilePortability();
     return ProviderScope(
       overrides: [
         settingsStoreProvider.overrideWithValue(settingsStore),
@@ -207,6 +215,8 @@ void main() {
         goldRateRepositoryProvider.overrideWithValue(goldRateRepo),
         importBatchRepositoryProvider.overrideWithValue(importBatchRepo),
         backupRepositoryProvider.overrideWithValue(backupRepo),
+        filePortabilityProvider.overrideWithValue(filePortability),
+        latestReleaseProvider.overrideWith((_) async => null),
       ],
       child: const PocketFlowApp(),
     );
@@ -395,21 +405,53 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('bottom tabs run Plan, Home, Money in order', (tester) async {
+  Future<void> openPlan(WidgetTester tester) async {
+    await tester.tap(find.bySemanticsLabel('Open menu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Plan'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('bottom tabs run Home, Money in order (Plan in menu)', (
+    tester,
+  ) async {
     await phone(tester);
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
-    final plan = tester.getCenter(find.bySemanticsLabel('Plan')).dx;
     final home = tester.getCenter(find.bySemanticsLabel('Home')).dx;
     final money = tester.getCenter(find.bySemanticsLabel('Money')).dx;
-    expect(plan, lessThan(home));
     expect(home, lessThan(money));
+    expect(find.bySemanticsLabel('Plan'), findsNothing);
     // Opens on Home (Today).
     expect(find.text('Safe to spend today'), findsOneWidget);
   });
 
+  testWidgets('Classic navbar renders Home, +, Money in order and switches', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(
+      app(initialSettings: const AppSettings(navbarStyle: NavbarStyle.classic)),
+    );
+    await tester.pumpAndSettle();
+
+    final home = tester.getCenter(find.bySemanticsLabel('Home')).dx;
+    final add = tester.getCenter(find.bySemanticsLabel('Add')).dx;
+    final money = tester.getCenter(find.bySemanticsLabel('Money')).dx;
+    expect(home, lessThan(add));
+    expect(add, lessThan(money));
+
+    await tester.tap(find.bySemanticsLabel('Money'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mobile wallets and cash'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Safe to spend today'), findsOneWidget);
+  });
+
   testWidgets(
-    'three tabs switch between Plan, Home and Money (with Assets segment)',
+    'Home, Money (with Assets segment), and Menu -> Plan switch cleanly',
     (tester) async {
       await phone(tester);
       await tester.pumpWidget(app());
@@ -434,8 +476,7 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(find.bySemanticsLabel('Plan'));
-      await tester.pumpAndSettle();
+      await openPlan(tester);
       expect(find.text('Mobile recharge'), findsOneWidget);
       expect(find.text('DESCO electricity'), findsOneWidget);
       expect(find.text('New list'), findsOneWidget);
@@ -443,6 +484,8 @@ void main() {
       expect(find.bySemanticsLabel('Notifications'), findsWidgets);
       expect(find.bySemanticsLabel('Open menu'), findsWidgets);
 
+      await tester.tap(find.bySemanticsLabel('Back'));
+      await tester.pumpAndSettle();
       await tester.tap(find.bySemanticsLabel('Home'));
       await tester.pumpAndSettle();
       expect(find.text('Safe to spend today'), findsOneWidget);
@@ -601,9 +644,10 @@ void main() {
     await tester.tapAt(const Offset(195, 820));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.bySemanticsLabel('Plan'));
-    await tester.pumpAndSettle();
+    await openPlan(tester);
     await tester.tap(find.bySemanticsLabel('Toggle DESCO electricity'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Back'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.bySemanticsLabel('Money'));
@@ -770,8 +814,7 @@ void main() {
       await tester.pumpWidget(app());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.bySemanticsLabel('Plan'));
-      await tester.pumpAndSettle();
+      await openPlan(tester);
       await tester.tap(find.textContaining('Budgets:'), warnIfMissed: false);
       await tester.pumpAndSettle();
 
@@ -824,8 +867,7 @@ void main() {
       await tester.pumpWidget(app());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.bySemanticsLabel('Plan'));
-      await tester.pumpAndSettle();
+      await openPlan(tester);
       await tester.tap(find.bySemanticsLabel('Month view'));
       await tester.pumpAndSettle();
 
@@ -977,8 +1019,7 @@ void main() {
       await tester.pumpWidget(app());
       await tester.pumpAndSettle();
 
-      await tester.tap(find.bySemanticsLabel('Plan'));
-      await tester.pumpAndSettle();
+      await openPlan(tester);
       expect(find.text('Monthly bazar'), findsOneWidget);
 
       await tester.tap(find.bySemanticsLabel('New list'));
@@ -1086,11 +1127,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Where is your data coming from?'), findsOneWidget);
-      await tester.enterText(
-        find.byType(TextField).first,
-        'date,account,category,amount,currency,description\n'
-        '25/11/2026,bKash,Food,-250,BDT,Morning snacks\n',
+      filePortability.nextPicked = const PickedTextFile(
+        name: 'monefy.csv',
+        content:
+            'date,account,category,amount,currency,description\n'
+            '25/11/2026,bKash,Food,-250,BDT,Morning snacks\n',
       );
+      await tester.tap(find.text('Choose a CSV file'));
+      await tester.pumpAndSettle();
+      expect(find.text('monefy.csv'), findsOneWidget);
       await tester.tap(find.bySemanticsLabel('Continue with Monefy'));
       await tester.pumpAndSettle();
 
@@ -1199,4 +1244,86 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'Bell opens Notifications center with due bills and backup alert',
+    (tester) async {
+      await phone(tester);
+      await tester.pumpWidget(app());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.bySemanticsLabel('Notifications'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Notifications'), findsOneWidget);
+      expect(find.text('Mobile recharge'), findsOneWidget);
+      expect(find.text('DESCO electricity'), findsOneWidget);
+      expect(find.text('Backup recommended'), findsOneWidget);
+      expect(find.text('Coming soon'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('Plan search, filter sheet, hints sheet, and All reset work', (
+    tester,
+  ) async {
+    await phone(tester);
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+
+    await openPlan(tester);
+
+    // Search filters planned payments.
+    await tester.tap(find.bySemanticsLabel('Search'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'DESCO');
+    await tester.pumpAndSettle();
+    expect(find.text('DESCO electricity'), findsOneWidget);
+    expect(find.text('Mobile recharge'), findsNothing);
+
+    // Clear resets search.
+    await tester.tap(find.bySemanticsLabel('Clear'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mobile recharge'), findsOneWidget);
+
+    // Filter sheet filters by Overdue.
+    await tester.tap(find.bySemanticsLabel('Filter'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Overdue').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Mobile recharge'), findsOneWidget);
+    expect(find.text('DESCO electricity'), findsNothing);
+
+    // All chip resets filter.
+    await tester.tap(find.bySemanticsLabel('All'));
+    await tester.pumpAndSettle();
+    expect(find.text('DESCO electricity'), findsOneWidget);
+
+    // Help / Hints opens guide sheet without Coming soon.
+    await tester.tap(find.bySemanticsLabel('Hints'));
+    await tester.pumpAndSettle();
+    expect(find.text('Coming soon'), findsNothing);
+    await tester.tap(find.bySemanticsLabel('Close').first);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+}
+
+final class _FakeFilePortability implements FilePortability {
+  PickedTextFile? nextPicked;
+  final List<(String fileName, String content)> shared = [];
+
+  @override
+  Future<PickedTextFile?> pickTextFile({
+    required List<String> extensions,
+  }) async => nextPicked;
+
+  @override
+  Future<void> shareTextFile({
+    required String fileName,
+    required String content,
+    String? mimeType,
+  }) async {
+    shared.add((fileName, content));
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pocket_flow/app/di.dart';
@@ -8,6 +9,7 @@ import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
 import 'package:pocket_flow/design/widgets/circle_icon_button.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
+import 'package:pocket_flow/features/notifications/presentation/notification_providers.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
 import 'package:pocket_flow/features/today/domain/date_range.dart';
 import 'package:pocket_flow/features/today/presentation/menu_sheet.dart';
@@ -126,10 +128,8 @@ class TodayHeader extends ConsumerWidget {
         CircleIconButton(
           icon: AppIcon.bell,
           label: l10n.notificationsLabel,
-          showDot: true,
-          onTap: () =>
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
+          showDot: ref.watch(notificationsFeedProvider).isNotEmpty,
+          onTap: () => context.push('/notifications'),
         ),
         const SizedBox(width: AppSpace.s8),
         CircleIconButton(

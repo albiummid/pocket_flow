@@ -4,6 +4,9 @@ import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/features/accounts/domain/account.dart';
 import 'package:pocket_flow/features/accounts/domain/account_balances.dart';
 
+export 'package:pocket_flow/features/accounts/presentation/add_account_screen.dart'
+    show showAddAccountSheet;
+
 final accountsProvider = StreamProvider.autoDispose<List<Account>>(
   (ref) => ref.watch(accountRepositoryProvider).watchAll(),
 );

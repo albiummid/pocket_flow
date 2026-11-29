@@ -201,12 +201,25 @@ class AppColors extends ThemeExtension<AppColors> {
         ? const Color(0xFFFFFFFF)
         : const Color(0xFF1B1B2F);
     final softAccent = Color.alphaBlend(accent.withValues(alpha: 0.16), paper);
+    final activePill = Color.alphaBlend(
+      accent.withValues(alpha: 0.24),
+      navCapsule,
+    );
+    final activeLabel = _readable(accent, activePill, lighten: true);
+    final selectedDayBottom = _readable(
+      Color.lerp(accent, const Color(0xFF000000), 0.22)!,
+      onAccent,
+      lighten: onAccent != const Color(0xFFFFFFFF),
+    );
     return copyWith(
       primary: accent,
       onPrimary: onAccent,
       primaryText: _readable(accent, paper, lighten: isDark),
       accentSoft: softAccent,
       accentText: _readable(accent, softAccent, lighten: isDark),
+      navActivePill: activePill,
+      navActiveLabel: activeLabel,
+      dayPillSelectedBottom: selectedDayBottom,
       glow: accent.withValues(alpha: isDark ? 0.4 : 0.35),
     );
   }

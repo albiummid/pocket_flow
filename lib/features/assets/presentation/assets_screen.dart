@@ -97,7 +97,7 @@ class AssetsScreen extends ConsumerWidget {
                   excludeSemantics: true,
                   child: Pressable(
                     radius: 16,
-                    onTap: () => context.push('/accounts/new'),
+                    onTap: () => showAddAccountSheet(context),
                     child: Container(
                       width: 48,
                       height: 48,
@@ -187,11 +187,22 @@ class AssetsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  l10n.goldRateLabel,
-                  style: context.type.label.copyWith(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
+                Pressable(
+                  radius: 10,
+                  onTap: () => context.push('/jewelry'),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 4,
+                    ),
+                    child: Text(
+                      l10n.goldRateLabel,
+                      style: context.type.label.copyWith(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: c.primaryText,
+                      ),
+                    ),
                   ),
                 ),
               ],
@@ -220,24 +231,6 @@ class AssetsScreen extends ConsumerWidget {
                         icon: AppIcon.gem,
                         style: AppGradients.goldCard,
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    _WealthCard(
-                      title: l10n.diamondLabel,
-                      count: l10n.itemCountLabel(0),
-                      qty: '0 carat',
-                      value: l10n.worthLabel(fmt.format(Money.zero(base))),
-                      icon: AppIcon.gem,
-                      style: AppGradients.diamondCard,
-                    ),
-                    const SizedBox(width: 12),
-                    _WealthCard(
-                      title: l10n.bronzeLabel,
-                      count: l10n.itemCountLabel(0),
-                      qty: '0 g',
-                      value: l10n.worthLabel(fmt.format(Money.zero(base))),
-                      icon: AppIcon.medal,
-                      style: AppGradients.bronzeCard,
                     ),
                     const SizedBox(width: 12),
                     _AddWealthButton(
@@ -272,6 +265,7 @@ class AssetsScreen extends ConsumerWidget {
                   fmt: fmt,
                   style: AppGradients.dpsTile,
                   icon: AppIcon.budgets,
+                  onTap: () => context.push('/accounts/${s.account.id}'),
                 ),
             _AssetRow(
               title: l10n.loansLabel,

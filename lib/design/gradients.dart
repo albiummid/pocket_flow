@@ -1,6 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/design/tokens.dart';
 
 abstract final class AppGradients {
+  static LinearGradient accent(AppColors colors) => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [colors.primary, colors.dayPillSelectedBottom],
+  );
+
   /// The dark hero / expense card gradient on Today (`inkG`).
   static LinearGradient hero(Brightness b) => LinearGradient(
     begin: Alignment.topLeft,
@@ -77,6 +84,12 @@ abstract final class AppGradients {
       Color(0xFFF59A6B),
       Color(0xFF2E0A06),
       Color(0x4DD9483A),
+    ),
+    MenuTile.plan => const MenuTileStyle(
+      Color(0xFF0F766E),
+      Color(0xFF2DD4BF),
+      Color(0xFF042F2E),
+      Color(0x4D0F766E),
     ),
   };
 
@@ -229,6 +242,7 @@ abstract final class AppGradients {
 }
 
 enum MenuTile {
+  plan,
   budgets,
   loans,
   jewelry,

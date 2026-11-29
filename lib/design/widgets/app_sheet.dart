@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
+import 'package:pocket_flow/design/typography.dart';
+import 'package:pocket_flow/design/widgets/pressable.dart';
 
 /// Opens a Khata bottom sheet: paper-toned, [AppRadius.sheet] top corners,
 /// a grabber, and keyboard-aware padding. Used by the entry keypad, category
@@ -67,6 +70,139 @@ class AppSheetFrame extends StatelessWidget {
   }
 }
 
+/// Shared Ivy-style bottom sheet anatomy: bold title row with close (and
+/// optional delete) button, scrollable body, and a pinned full-width pill CTA.
+class IvySheetBody extends StatelessWidget {
+  const IvySheetBody({
+    super.key,
+    required this.title,
+    required this.closeLabel,
+    required this.child,
+    this.ctaLabel,
+    this.onCta,
+    this.onDelete,
+    this.deleteLabel,
+  });
+
+  final String title;
+  final String closeLabel;
+  final Widget child;
+  final String? ctaLabel;
+  final VoidCallback? onCta;
+  final VoidCallback? onDelete;
+  final String? deleteLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 16, 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.type.title.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              if (onDelete != null) ...[
+                Semantics(
+                  button: true,
+                  label: deleteLabel ?? 'Delete',
+                  excludeSemantics: true,
+                  child: Pressable(
+                    circle: true,
+                    onTap: onDelete,
+                    child: Container(
+                      width: kMinTapTarget,
+                      height: kMinTapTarget,
+                      decoration: BoxDecoration(
+                        color: c.expense.withValues(alpha: 0.12),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: AppIconView(
+                          AppIcon.trash,
+                          size: AppIconSize.control,
+                          color: c.expense,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpace.s8),
+              ],
+              Semantics(
+                button: true,
+                label: closeLabel,
+                excludeSemantics: true,
+                child: Pressable(
+                  circle: true,
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Container(
+                    width: kMinTapTarget,
+                    height: kMinTapTarget,
+                    decoration: BoxDecoration(
+                      color: c.card,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: AppIconView(
+                        AppIcon.close,
+                        size: AppIconSize.control,
+                        color: c.text,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Flexible(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: child,
+          ),
+        ),
+        if (ctaLabel != null)
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+              child: SizedBox(
+                height: 52,
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: c.primary,
+                    foregroundColor: c.onPrimary,
+                    shape: const StadiumBorder(),
+                  ),
+                  onPressed: onCta,
+                  child: Text(
+                    ctaLabel!,
+                    style: context.type.section.copyWith(
+                      color: c.onPrimary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// A centred dialog in the same style (due popup, confirmations).
 Future<T?> showAppDialog<T>({
   required BuildContext context,
@@ -86,26 +222,35 @@ Future<T?> showAppDialog<T>({
   );
 }
 
-/// A sheet that drops from the top edge (the Today menu). Tapping the dimmed
-/// area closes it.
+/// A sheet that expands from the top edge (the Today menu), anchored to the
+/// tapped header control. Tapping the dimmed area closes it.
 Future<T?> showAppTopSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   required String barrierLabel,
+  Alignment anchorAlignment = Alignment.topRight,
 }) {
   return showGeneralDialog<T>(
     context: context,
     barrierDismissible: true,
     barrierLabel: barrierLabel,
     barrierColor: context.colors.scrim,
-    transitionDuration: const Duration(milliseconds: 220),
-    transitionBuilder: (_, anim, _, child) => SlideTransition(
-      position: Tween(
-        begin: const Offset(0, -1),
-        end: Offset.zero,
-      ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
-      child: child,
-    ),
+    transitionDuration: const Duration(milliseconds: 240),
+    transitionBuilder: (_, anim, _, child) {
+      final curved = CurvedAnimation(
+        parent: anim,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.92, end: 1.0).animate(curved),
+          alignment: anchorAlignment,
+          child: child,
+        ),
+      );
+    },
     pageBuilder: (ctx, _, _) => Align(
       alignment: Alignment.topCenter,
       child: Material(

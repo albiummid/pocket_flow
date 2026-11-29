@@ -1357,7 +1357,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get importPasteCsvLabel => 'CSV লেখা পেস্ট করুন';
+  String get importPasteCsvLabel => 'CSV ফাইল বেছে নিন';
 
   @override
   String get importPreviewButton => 'প্রিভিউ দেখুন';
@@ -1674,14 +1674,55 @@ class AppLocalizationsBn extends AppLocalizations {
   String get customizeModernSub => 'বক্স এবং কার্ড';
 
   @override
-  String get customizeModernLayout => 'মডার্ন লেআউট';
+  String get customizeNavbarStyle => 'ন্যাভবার স্টাইল';
 
   @override
-  String get customizeLayoutBento => 'বেনটো';
+  String get customizeNavbarStyleSub =>
+      'ভাসমান ক্যাপসুল বা ক্লাসিক ডকড বার বেছে নিন';
 
   @override
-  String get customizeLayoutStack => 'স্ট্যাক';
+  String get customizeNavbarClassicSub => 'হোম, +, মানি বার';
 
   @override
-  String get customizeLayoutMixed => 'মিশ্র';
+  String get customizeNavbarModernSub => 'ভাসমান ক্যাপসুল + বাটন';
+
+  @override
+  String get notificationsEmptyTitle => 'সব আপডেট দেখা হয়েছে';
+
+  @override
+  String get notificationsEmptySub =>
+      'বকেয়া বিল, বাজেট সতর্কতা, পেন্ডিং SMS ও ব্যাকআপ রিমাইন্ডার এখানে দেখাবে।';
+
+  @override
+  String get notificationsOverdueBill => 'মেয়াদোত্তীর্ণ বিল';
+
+  @override
+  String get notificationsDueBill => 'বকেয়া বিল';
+
+  @override
+  String get notificationsBudgetNear => 'বাজেট সীমার কাছাকাছি';
+
+  @override
+  String get notificationsBudgetOver => 'বাজেট ছাড়িয়ে গেছে';
+
+  @override
+  String notificationsPendingSms(int count) {
+    return '$countটি পেন্ডিং SMS পর্যালোচনার জন্য';
+  }
+
+  @override
+  String get notificationsBackupDue => 'ব্যাকআপ নেওয়া প্রয়োজন';
+
+  @override
+  String get notificationsBackupDueSub =>
+      'আপনার এনক্রিপ্টেড খাতা নিরাপদ রাখতে ব্যাকআপ নিন।';
+
+  @override
+  String get settingsCheckUpdates => 'আপডেট খুঁজুন';
+
+  @override
+  String get updateUpToDate => 'আপনি সর্বশেষ সংস্করণ ব্যবহার করছেন';
+
+  @override
+  String get updateDownloading => 'আপডেট ডাউনলোড হচ্ছে...';
 }

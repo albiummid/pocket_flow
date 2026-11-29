@@ -133,6 +133,9 @@ class _DayGroup extends ConsumerWidget {
     final locale = Localizations.localeOf(context).toString();
     final fmt = ref.watch(amountFormatProvider);
     final base = ref.watch(baseCurrencyProvider);
+    final ledgerLines = ref.watch(
+      currentSettingsProvider.select((s) => s.ledgerLines),
+    );
     final bangla = fmt.bangla;
     String digits(String s) => bangla ? toBanglaDigits(s) : s;
 
@@ -197,7 +200,21 @@ class _DayGroup extends ConsumerWidget {
             ),
           ),
           for (final tx in txs) ...[
-            _TxCard(tx: tx, accounts: accounts, cats: cats),
+            DecoratedBox(
+              decoration: ledgerLines
+                  ? BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: c.line.withValues(alpha: 0.7),
+                        ),
+                      ),
+                    )
+                  : const BoxDecoration(),
+              child: Padding(
+                padding: EdgeInsets.only(bottom: ledgerLines ? 8 : 0),
+                child: _TxCard(tx: tx, accounts: accounts, cats: cats),
+              ),
+            ),
             const SizedBox(height: 10),
           ],
         ],

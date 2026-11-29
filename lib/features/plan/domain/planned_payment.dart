@@ -21,6 +21,7 @@ abstract class PlannedPayment with _$PlannedPayment {
     required DateTime dueDate,
     @Default(RepeatRule.once) RepeatRule repeat,
     @Default(false) bool autoRecord,
+    @Default(<int>[0, 1]) List<int> remindOffsets,
     @Default(PlannedStatus.pending) PlannedStatus status,
     DateTime? paidAt,
   }) = _PlannedPayment;

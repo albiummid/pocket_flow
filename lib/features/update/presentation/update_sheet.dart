@@ -1,5 +1,8 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/app/di.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
@@ -8,6 +11,7 @@ import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/update/domain/update_decision.dart';
 import 'package:pocket_flow/features/update/domain/version_manifest.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Opens the update-needed modal sheet (`Update.dc.html` in Khata style).
 ///
@@ -27,7 +31,7 @@ Future<void> showUpdateSheet(
   );
 }
 
-class UpdateSheet extends StatelessWidget {
+class UpdateSheet extends ConsumerStatefulWidget {
   const UpdateSheet({
     super.key,
     required this.manifest,
@@ -38,17 +42,67 @@ class UpdateSheet extends StatelessWidget {
   final UpdateDecision decision;
 
   @override
+  ConsumerState<UpdateSheet> createState() => _UpdateSheetState();
+}
+
+class _UpdateSheetState extends ConsumerState<UpdateSheet> {
+  bool _downloading = false;
+  double _progress = 0;
+
+  Future<void> _installUpdate() async {
+    if (_downloading) return;
+    final apkUrl = widget.manifest.apkUrl;
+    final storeUrl = widget.manifest.storeUrl;
+
+    if (defaultTargetPlatform == TargetPlatform.android && apkUrl != null) {
+      setState(() {
+        _downloading = true;
+        _progress = 0;
+      });
+      try {
+        await ref
+            .read(releaseFetcherProvider)
+            .downloadAndInstallApk(
+              apkUrl,
+              onProgress: (p) {
+                if (mounted) setState(() => _progress = p);
+              },
+            );
+      } on Object {
+        if (storeUrl != null) {
+          await launchUrl(
+            Uri.parse(storeUrl),
+            mode: LaunchMode.externalApplication,
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _downloading = false);
+      }
+      return;
+    }
+
+    if (storeUrl != null) {
+      await launchUrl(
+        Uri.parse(storeUrl),
+        mode: LaunchMode.externalApplication,
+      );
+    } else if (mounted && widget.decision.canUseApp) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
 
-    final title = switch (decision.state) {
+    final title = switch (widget.decision.state) {
       UpdateState.blocked => l10n.updateBlockedTitle,
       UpdateState.force => l10n.updateRequiredTitle,
       _ => l10n.updateOptionalTitle,
     };
 
-    final noteLines = manifest.notes
+    final noteLines = widget.manifest.notes
         .split('\n')
         .map((s) => s.trim())
         .where((s) => s.isNotEmpty)
@@ -91,6 +145,18 @@ class UpdateSheet extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (widget.decision.canUseApp)
+                  IconButton(
+                    tooltip: l10n.updateLaterAction,
+                    onPressed: _downloading
+                        ? null
+                        : () => Navigator.of(context).pop(),
+                    icon: AppIconView(
+                      AppIcon.close,
+                      size: AppIconSize.control,
+                      color: c.text2,
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: 12),
@@ -144,14 +210,22 @@ class UpdateSheet extends StatelessWidget {
                   ),
                 ),
             ],
-            const SizedBox(height: 6),
-            Text(
-              l10n.updateSafeNote,
-              style: context.type.meta.copyWith(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
+            if (_downloading) ...[
+              const SizedBox(height: 8),
+              Text(l10n.updateDownloading, style: context.type.meta),
+              const SizedBox(height: 6),
+              LinearProgressIndicator(value: _progress > 0 ? _progress : null),
+              const SizedBox(height: 8),
+            ] else ...[
+              const SizedBox(height: 6),
+              Text(
+                l10n.updateSafeNote,
+                style: context.type.meta.copyWith(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-            ),
+            ],
             const SizedBox(height: 16),
             Row(
               children: [
@@ -193,14 +267,12 @@ class UpdateSheet extends StatelessWidget {
                   flex: 2,
                   child: Semantics(
                     button: true,
-                    label: decision.canUseApp
-                        ? l10n.updateLaterAction
-                        : l10n.updateInstallAction,
+                    label: l10n.updateInstallAction,
                     excludeSemantics: true,
                     child: Pressable(
                       radius: 26,
                       effectColor: c.onPrimary,
-                      onTap: () => Navigator.of(context).pop(),
+                      onTap: _downloading ? null : _installUpdate,
                       child: Container(
                         height: 52,
                         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -210,9 +282,7 @@ class UpdateSheet extends StatelessWidget {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          decision.canUseApp
-                              ? l10n.updateLaterAction
-                              : l10n.updateInstallAction,
+                          l10n.updateInstallAction,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.type.section.copyWith(

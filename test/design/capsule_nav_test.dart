@@ -90,4 +90,38 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Assets'));
     expect(picked, 3);
   });
+
+  testWidgets(
+    'Cupertino CapsuleNav and AddButton render without a glass shine border',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildAppTheme(
+            brightness: Brightness.light,
+            platform: TargetPlatform.iOS,
+          ),
+          home: Scaffold(
+            body: Row(
+              children: [
+                SizedBox(
+                  width: 240,
+                  child: CapsuleNav(
+                    items: items.take(2).toList(),
+                    currentIndex: 0,
+                    onSelect: (_) {},
+                  ),
+                ),
+                AddButton(semanticLabel: 'Add', onPressed: () {}),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      final glassPaints = find.byWidgetPredicate(
+        (w) => w is BackdropFilter && w.child is CustomPaint,
+      );
+      expect(glassPaints, findsNothing);
+    },
+  );
 }

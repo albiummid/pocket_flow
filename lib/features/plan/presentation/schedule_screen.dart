@@ -10,6 +10,7 @@ import 'package:pocket_flow/design/category_palette.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
 import 'package:pocket_flow/design/widgets/account_chip.dart';
+import 'package:pocket_flow/design/widgets/app_sheet.dart';
 import 'package:pocket_flow/design/widgets/category_grid_sheet.dart';
 import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/design/widgets/segmented_switch.dart';
@@ -21,15 +22,38 @@ import 'package:pocket_flow/features/settings/presentation/settings_providers.da
 import 'package:pocket_flow/features/transactions/domain/transaction.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
-/// Schedule a payment screen (`/schedule`) matching `Schedule.dc.html`.
-class ScheduleScreen extends ConsumerStatefulWidget {
+/// Opens the Ivy-style bottom sheet for scheduling a planned payment.
+Future<void> showSchedulePaymentSheet(BuildContext context) {
+  return showAppSheet<void>(
+    context: context,
+    fullHeight: true,
+    builder: (_) => const SchedulePaymentSheet(),
+  );
+}
+
+/// Full-screen fallback for `/schedule`, delegating to [SchedulePaymentSheet].
+class ScheduleScreen extends StatelessWidget {
   const ScheduleScreen({super.key});
 
   @override
-  ConsumerState<ScheduleScreen> createState() => _ScheduleScreenState();
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: context.colors.paper,
+      body: const SafeArea(child: SchedulePaymentSheet()),
+    );
+  }
 }
 
-class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
+/// Schedule a payment sheet matching `Schedule.dc.html`.
+class SchedulePaymentSheet extends ConsumerStatefulWidget {
+  const SchedulePaymentSheet({super.key});
+
+  @override
+  ConsumerState<SchedulePaymentSheet> createState() =>
+      _SchedulePaymentSheetState();
+}
+
+class _SchedulePaymentSheetState extends ConsumerState<SchedulePaymentSheet> {
   final _title = TextEditingController();
   final _amount = TextEditingController();
   TransactionKind _kind = TransactionKind.expense;
@@ -158,6 +182,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       dueDate: _effectiveDueDate(now),
       repeat: _repeat,
       autoRecord: _autoRecord,
+      remindOffsets: _remindOffsets.toList()..sort(),
       status: PlannedStatus.pending,
     );
     await ref.read(plannedPaymentRepositoryProvider).upsert(payment);
@@ -218,376 +243,292 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
         ? l10n.scheduleSubmitMonthly
         : l10n.scheduleSubmit;
 
-    return Scaffold(
-      backgroundColor: c.paper,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
-                children: [
-                  Row(
-                    children: [
-                      Semantics(
-                        button: true,
-                        label: l10n.backAction,
-                        excludeSemantics: true,
-                        child: Pressable(
-                          radius: 12,
-                          onTap: () => context.pop(),
-                          child: Container(
-                            width: 44,
-                            height: 44,
-                            decoration: BoxDecoration(
-                              color: c.card,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Center(
-                              child: AppIconView(
-                                AppIcon.back,
-                                size: AppIconSize.control,
-                                color: c.text,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          l10n.scheduleTitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.type.title.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  SegmentedSwitch(
-                    labels: [l10n.kindExpense, l10n.kindIncome],
-                    selected: _kind == TransactionKind.expense ? 0 : 1,
-                    onChanged: (i) => setState(() {
-                      _kind = i == 0
-                          ? TransactionKind.expense
-                          : TransactionKind.income;
-                      _categoryId = null;
-                    }),
-                  ),
-                  const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
-                    ),
-                    decoration: BoxDecoration(
-                      color: c.card,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        TextField(
-                          controller: _title,
-                          textCapitalization: TextCapitalization.sentences,
-                          style: context.type.section,
-                          decoration: InputDecoration(
-                            labelText: l10n.fieldTitle,
-                            isDense: true,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        TextField(
-                          controller: _amount,
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
-                          style: context.type.amountM,
-                          decoration: InputDecoration(
-                            labelText: l10n.fieldAmount,
-                            prefixText: '${base.symbol} ',
-                            isDense: true,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Pressable(
-                                radius: 12,
-                                onTap: () => _pickCategory(bangla),
-                                child: Container(
-                                  height: 44,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: catTone?.tone ?? c.paper,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      AppIconView(
-                                        selectedCat == null
-                                            ? AppIcon.grid
-                                            : categoryAppIcon(
-                                                selectedCat.iconKey,
-                                              ),
-                                        size: AppIconSize.tile,
-                                        color: catTone?.onTone ?? c.text,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: Text(
-                                          selectedCat?.name(bangla: bangla) ??
-                                              l10n.noCategory,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: context.type.label.copyWith(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w700,
-                                            color: catTone?.onTone ?? c.text,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        if (accounts.isNotEmpty) ...[
-                          const SizedBox(height: 10),
-                          Wrap(
-                            spacing: AppSpace.s8,
-                            runSpacing: AppSpace.s8,
-                            children: [
-                              for (final a in accounts)
-                                AccountChip(
-                                  label: a.name,
-                                  icon: accountAppIcon(a),
-                                  selected: selectedAccountId == a.id,
-                                  onTap: () =>
-                                      setState(() => _accountId = a.id),
-                                ),
-                            ],
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _DarkPickerButton(
-                          label: l10n.scheduleDateLabel,
-                          value: bangla ? toBanglaDigits(dateLabel) : dateLabel,
-                          onTap: () => _pickDate(due),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: _DarkPickerButton(
-                          label: l10n.scheduleTimeLabel,
-                          value: bangla ? toBanglaDigits(timeLabel) : timeLabel,
-                          onTap: () => _pickTime(due),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    l10n.scheduleRepeatLabel,
-                    style: context.type.label.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: c.text,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.all(3),
-                    decoration: BoxDecoration(
-                      color: c.card,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Row(
-                      children: [
-                        for (final rule in RepeatRule.values)
-                          Expanded(
-                            child: Semantics(
-                              button: true,
-                              selected: _repeat == rule,
-                              label: _repeatLabel(l10n, rule),
-                              excludeSemantics: true,
-                              child: Pressable(
-                                radius: 9,
-                                onTap: () => setState(() => _repeat = rule),
-                                child: Container(
-                                  height: 40,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: _repeat == rule ? c.paper : null,
-                                    borderRadius: BorderRadius.circular(9),
-                                  ),
-                                  child: Text(
-                                    _repeatLabel(l10n, rule),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: context.type.label.copyWith(
-                                      fontSize: 13,
-                                      fontWeight: _repeat == rule
-                                          ? FontWeight.w700
-                                          : FontWeight.w600,
-                                      color: _repeat == rule ? c.text : c.text2,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (nextThree.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      bangla ? toBanglaDigits(nextThreeText) : nextThreeText,
-                      style: context.type.label.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: c.text2,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 14),
-                  Text(
-                    l10n.scheduleRemindMe,
-                    style: context.type.label.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: c.text,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      for (final (id, label) in remindChips)
-                        Semantics(
-                          button: true,
-                          toggled: _remindOffsets.contains(id),
-                          label: label,
-                          excludeSemantics: true,
-                          child: Pressable(
-                            radius: 10,
-                            onTap: () => setState(() {
-                              if (_remindOffsets.contains(id)) {
-                                _remindOffsets.remove(id);
-                              } else {
-                                _remindOffsets.add(id);
-                              }
-                            }),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                minHeight: kMinTapTarget,
-                              ),
-                              child: Center(
-                                widthFactor: 1,
-                                child: Container(
-                                  height: 36,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                  ),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: _remindOffsets.contains(id)
-                                        ? c.primary
-                                        : c.card,
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                  child: Text(
-                                    label,
-                                    style: context.type.label.copyWith(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w700,
-                                      color: _remindOffsets.contains(id)
-                                          ? c.onPrimary
-                                          : c.text,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    l10n.scheduleWhenDue,
-                    style: context.type.label.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: c.text,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _DueModeCard(
-                    title: l10n.scheduleAskConfirm,
-                    subtitle: l10n.scheduleAskConfirmSub,
-                    selected: !_autoRecord,
-                    onTap: () => setState(() => _autoRecord = false),
-                  ),
-                  const SizedBox(height: 8),
-                  _DueModeCard(
-                    title: l10n.scheduleAutoRecord,
-                    subtitle: l10n.scheduleAutoRecordSub,
-                    selected: _autoRecord,
-                    onTap: () => setState(() => _autoRecord = true),
-                  ),
-                  if (_error != null) ...[
-                    const SizedBox(height: 12),
-                    Text(
-                      _error!,
-                      style: context.type.meta.copyWith(color: c.expense),
-                    ),
-                  ],
-                ],
-              ),
+    return IvySheetBody(
+      title: l10n.scheduleTitle,
+      closeLabel: l10n.closeAction,
+      ctaLabel: submitLabel,
+      onCta: _save,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SegmentedSwitch(
+            labels: [l10n.kindExpense, l10n.kindIncome],
+            selected: _kind == TransactionKind.expense ? 0 : 1,
+            onChanged: (i) => setState(() {
+              _kind = i == 0 ? TransactionKind.expense : TransactionKind.income;
+              _categoryId = null;
+            }),
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: c.card,
+              borderRadius: BorderRadius.circular(16),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
-              child: Semantics(
-                button: true,
-                label: submitLabel,
-                excludeSemantics: true,
-                child: Pressable(
-                  radius: 14,
-                  effectColor: c.onPrimary,
-                  onTap: _save,
-                  child: Container(
-                    height: 54,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: c.primary,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Text(
-                      submitLabel,
-                      style: context.type.section.copyWith(color: c.onPrimary),
-                    ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  controller: _title,
+                  textCapitalization: TextCapitalization.sentences,
+                  style: context.type.section,
+                  decoration: InputDecoration(
+                    labelText: l10n.fieldTitle,
+                    isDense: true,
                   ),
                 ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: _amount,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  style: context.type.amountM,
+                  decoration: InputDecoration(
+                    labelText: l10n.fieldAmount,
+                    prefixText: '${base.symbol} ',
+                    isDense: true,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Pressable(
+                        radius: 12,
+                        onTap: () => _pickCategory(bangla),
+                        child: Container(
+                          height: 44,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            color: catTone?.tone ?? c.paper,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            children: [
+                              AppIconView(
+                                selectedCat == null
+                                    ? AppIcon.grid
+                                    : categoryAppIcon(selectedCat.iconKey),
+                                size: AppIconSize.tile,
+                                color: catTone?.onTone ?? c.text,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  selectedCat?.name(bangla: bangla) ??
+                                      l10n.noCategory,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.type.label.copyWith(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    color: catTone?.onTone ?? c.text,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (accounts.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: AppSpace.s8,
+                    runSpacing: AppSpace.s8,
+                    children: [
+                      for (final a in accounts)
+                        AccountChip(
+                          label: a.name,
+                          icon: accountAppIcon(a),
+                          selected: selectedAccountId == a.id,
+                          onTap: () => setState(() => _accountId = a.id),
+                        ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: _DarkPickerButton(
+                  label: l10n.scheduleDateLabel,
+                  value: bangla ? toBanglaDigits(dateLabel) : dateLabel,
+                  onTap: () => _pickDate(due),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _DarkPickerButton(
+                  label: l10n.scheduleTimeLabel,
+                  value: bangla ? toBanglaDigits(timeLabel) : timeLabel,
+                  onTap: () => _pickTime(due),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.scheduleRepeatLabel,
+            style: context.type.label.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: c.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              color: c.card,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                for (final rule in RepeatRule.values)
+                  Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: _repeat == rule,
+                      label: _repeatLabel(l10n, rule),
+                      excludeSemantics: true,
+                      child: Pressable(
+                        radius: 9,
+                        onTap: () => setState(() => _repeat = rule),
+                        child: Container(
+                          height: 40,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: _repeat == rule ? c.paper : null,
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: Text(
+                            _repeatLabel(l10n, rule),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.type.label.copyWith(
+                              fontSize: 13,
+                              fontWeight: _repeat == rule
+                                  ? FontWeight.w700
+                                  : FontWeight.w600,
+                              color: _repeat == rule ? c.text : c.text2,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (nextThree.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              bangla ? toBanglaDigits(nextThreeText) : nextThreeText,
+              style: context.type.label.copyWith(
+                fontWeight: FontWeight.w600,
+                color: c.text2,
               ),
             ),
           ],
-        ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.scheduleRemindMe,
+            style: context.type.label.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: c.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final (id, label) in remindChips)
+                Semantics(
+                  button: true,
+                  toggled: _remindOffsets.contains(id),
+                  label: label,
+                  excludeSemantics: true,
+                  child: Pressable(
+                    radius: 10,
+                    onTap: () => setState(() {
+                      if (_remindOffsets.contains(id)) {
+                        _remindOffsets.remove(id);
+                      } else {
+                        _remindOffsets.add(id);
+                      }
+                    }),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: kMinTapTarget,
+                      ),
+                      child: Center(
+                        widthFactor: 1,
+                        child: Container(
+                          height: 36,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: _remindOffsets.contains(id)
+                                ? c.primary
+                                : c.card,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Text(
+                            label,
+                            style: context.type.label.copyWith(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: _remindOffsets.contains(id)
+                                  ? c.onPrimary
+                                  : c.text,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            l10n.scheduleWhenDue,
+            style: context.type.label.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: c.text,
+            ),
+          ),
+          const SizedBox(height: 8),
+          _DueModeCard(
+            title: l10n.scheduleAskConfirm,
+            subtitle: l10n.scheduleAskConfirmSub,
+            selected: !_autoRecord,
+            onTap: () => setState(() => _autoRecord = false),
+          ),
+          const SizedBox(height: 8),
+          _DueModeCard(
+            title: l10n.scheduleAutoRecord,
+            subtitle: l10n.scheduleAutoRecordSub,
+            selected: _autoRecord,
+            onTap: () => setState(() => _autoRecord = true),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 12),
+            Text(_error!, style: context.type.meta.copyWith(color: c.expense)),
+          ],
+        ],
       ),
     );
   }

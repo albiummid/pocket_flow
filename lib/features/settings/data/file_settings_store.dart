@@ -47,13 +47,16 @@ Map<String, Object?> settingsToJson(AppSettings s) => {
   'hideAmounts': s.hideAmounts,
   'navLabelSelectedOnly': s.navLabelSelectedOnly,
   'uiStyle': s.uiStyle.name,
+  'navbarStyle': s.navbarStyle.name,
   'accentArgb': s.accentArgb,
   'iconStyle': s.iconStyle.name,
   'ledgerLines': s.ledgerLines,
   'minorDisplay': s.minorDisplay.name,
   'numberStyle': s.numberStyle.name,
   'moneyTabStyle': s.moneyTabStyle.name,
-  'modernLayout': s.modernLayout.name,
+  'autoBackup': s.autoBackup,
+  'backupFrequency': s.backupFrequency.name,
+  'lastBackupAt': s.lastBackupAt?.toIso8601String(),
   'languageCode': s.languageCode,
   'baseCurrencyCode': s.baseCurrencyCode,
 };
@@ -70,6 +73,7 @@ AppSettings settingsFromJson(Map<String, Object?> j) {
         ? j['navLabelSelectedOnly']! as bool
         : d.navLabelSelectedOnly,
     uiStyle: _enum(UiStyle.values, j['uiStyle'], d.uiStyle),
+    navbarStyle: _enum(NavbarStyle.values, j['navbarStyle'], d.navbarStyle),
     accentArgb: j['accentArgb'] is int ? j['accentArgb']! as int : null,
     iconStyle: _enum(CategoryIconStyle.values, j['iconStyle'], d.iconStyle),
     ledgerLines: j['ledgerLines'] is bool
@@ -82,7 +86,17 @@ AppSettings settingsFromJson(Map<String, Object?> j) {
       j['moneyTabStyle'],
       d.moneyTabStyle,
     ),
-    modernLayout: _enum(ModernLayout.values, j['modernLayout'], d.modernLayout),
+    autoBackup: j['autoBackup'] is bool
+        ? j['autoBackup']! as bool
+        : d.autoBackup,
+    backupFrequency: _enum(
+      BackupFrequency.values,
+      j['backupFrequency'],
+      d.backupFrequency,
+    ),
+    lastBackupAt: j['lastBackupAt'] is String
+        ? DateTime.tryParse(j['lastBackupAt']! as String)
+        : null,
     languageCode: j['languageCode'] is String
         ? j['languageCode']! as String
         : d.languageCode,

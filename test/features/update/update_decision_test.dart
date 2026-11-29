@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pocket_flow/features/update/domain/github_release_parser.dart';
 import 'package:pocket_flow/features/update/domain/update_decision.dart';
 import 'package:pocket_flow/features/update/domain/version_manifest.dart';
 import 'package:pub_semver/pub_semver.dart';
@@ -68,5 +69,60 @@ void main() {
     expect(stateFor('1.3.1+5'), UpdateState.blocked);
     expect(stateFor('1.1.9+3'), UpdateState.force);
     expect(stateFor('1.4.0+12'), UpdateState.upToDate);
+  });
+
+  group('parseGitHubReleaseToManifest', () {
+    test(
+      'prefers version.json asset and fills apkUrl/storeUrl from release',
+      () {
+        final manifest = parseGitHubReleaseToManifest(
+          {
+            'tag_name': 'v1.5.0',
+            'html_url': 'https://github.com/org/repo/releases/tag/v1.5.0',
+            'assets': [
+              {
+                'name': 'pocket-flow-v1.5.0.apk',
+                'browser_download_url': 'https://example.com/app.apk',
+              },
+            ],
+          },
+          versionJsonAssetText: '{"latest":"1.5.0","minSupported":"1.3.0","blocked":["1.4.1"],"notes":"Faster sync"}',
+        );
+        expect(manifest, isNotNull);
+        expect(manifest!.latest, Version(1, 5, 0));
+        expect(manifest.minSupported, Version(1, 3, 0));
+        expect(manifest.blocked, [Version(1, 4, 1)]);
+        expect(manifest.apkUrl, 'https://example.com/app.apk');
+        expect(
+          manifest.storeUrl,
+          'https://github.com/org/repo/releases/tag/v1.5.0',
+        );
+      },
+    );
+
+    test('falls back to tag_name, [force], and minSupported in body', () {
+      final forced = parseGitHubReleaseToManifest({
+        'tag_name': 'v2.0.0',
+        'body': '[force] Critical security fix',
+        'html_url': 'https://github.com/org/repo/releases/tag/v2.0.0',
+      });
+      expect(forced, isNotNull);
+      expect(forced!.latest, Version(2, 0, 0));
+      expect(forced.minSupported, Version(2, 0, 0));
+      expect(
+        decideUpdate(current: Version(1, 9, 0), manifest: forced).state,
+        UpdateState.force,
+      );
+
+      final withMin = parseGitHubReleaseToManifest({
+        'tag_name': 'v1.6.0',
+        'body': 'minSupported: 1.4.0\nBug fixes',
+      });
+      expect(withMin!.minSupported, Version(1, 4, 0));
+      expect(
+        decideUpdate(current: Version(1, 5, 0), manifest: withMin).state,
+        UpdateState.optional,
+      );
+    });
   });
 }

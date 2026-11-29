@@ -2561,7 +2561,7 @@ abstract class AppLocalizations {
   /// No description provided for @importPasteCsvLabel.
   ///
   /// In en, this message translates to:
-  /// **'Paste CSV contents'**
+  /// **'Choose a CSV file'**
   String get importPasteCsvLabel;
 
   /// No description provided for @importPreviewButton.
@@ -3158,29 +3158,101 @@ abstract class AppLocalizations {
   /// **'Boxes and cards'**
   String get customizeModernSub;
 
-  /// No description provided for @customizeModernLayout.
+  /// No description provided for @customizeNavbarStyle.
   ///
   /// In en, this message translates to:
-  /// **'Modern layout'**
-  String get customizeModernLayout;
+  /// **'Navbar style'**
+  String get customizeNavbarStyle;
 
-  /// No description provided for @customizeLayoutBento.
+  /// No description provided for @customizeNavbarStyleSub.
   ///
   /// In en, this message translates to:
-  /// **'Bento'**
-  String get customizeLayoutBento;
+  /// **'Choose floating capsule or Ivy-style docked bar'**
+  String get customizeNavbarStyleSub;
 
-  /// No description provided for @customizeLayoutStack.
+  /// No description provided for @customizeNavbarClassicSub.
   ///
   /// In en, this message translates to:
-  /// **'Stack'**
-  String get customizeLayoutStack;
+  /// **'Home, +, Money bar'**
+  String get customizeNavbarClassicSub;
 
-  /// No description provided for @customizeLayoutMixed.
+  /// No description provided for @customizeNavbarModernSub.
   ///
   /// In en, this message translates to:
-  /// **'Mixed'**
-  String get customizeLayoutMixed;
+  /// **'Floating capsule + button'**
+  String get customizeNavbarModernSub;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Due bills, budget warnings, pending SMS and backup reminders appear here.'**
+  String get notificationsEmptySub;
+
+  /// No description provided for @notificationsOverdueBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue bill'**
+  String get notificationsOverdueBill;
+
+  /// No description provided for @notificationsDueBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Due bill'**
+  String get notificationsDueBill;
+
+  /// No description provided for @notificationsBudgetNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Near budget limit'**
+  String get notificationsBudgetNear;
+
+  /// No description provided for @notificationsBudgetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get notificationsBudgetOver;
+
+  /// No description provided for @notificationsPendingSms.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending SMS to review'**
+  String notificationsPendingSms(int count);
+
+  /// No description provided for @notificationsBackupDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup recommended'**
+  String get notificationsBackupDue;
+
+  /// No description provided for @notificationsBackupDueSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your encrypted khata so nothing is lost.'**
+  String get notificationsBackupDueSub;
+
+  /// No description provided for @settingsCheckUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get settingsCheckUpdates;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the latest version'**
+  String get updateUpToDate;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading update...'**
+  String get updateDownloading;
 }
 
 class _AppLocalizationsDelegate

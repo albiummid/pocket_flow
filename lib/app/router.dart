@@ -13,6 +13,7 @@ import 'package:pocket_flow/features/insights/presentation/insights_screen.dart'
 import 'package:pocket_flow/features/jewelry/presentation/jewelry_detail_screen.dart';
 import 'package:pocket_flow/features/jewelry/presentation/jewelry_screen.dart';
 import 'package:pocket_flow/features/loans/presentation/loans_screen.dart';
+import 'package:pocket_flow/features/notifications/presentation/notifications_screen.dart';
 import 'package:pocket_flow/features/plan/domain/planned_payment.dart';
 import 'package:pocket_flow/features/plan/presentation/budgets_screen.dart';
 import 'package:pocket_flow/features/plan/presentation/due_popup.dart';
@@ -42,15 +43,6 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/plan',
-                builder: (context, _) =>
-                    PlanScreen(onOpenMenu: () => showMenuSheet(context)),
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
                 path: '/home',
                 builder: (context, _) => TodayScreen(
                   onOpenQuickAdd: () => showQuickAddSheet(context),
@@ -68,6 +60,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/plan',
+        builder: (context, _) =>
+            PlanScreen(onOpenMenu: () => showMenuSheet(context)),
       ),
       GoRoute(
         path: '/accounts/new',
@@ -108,6 +105,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/sms-inbox', builder: (_, _) => const SmsInboxScreen()),
       GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(path: '/customize', builder: (_, _) => const CustomizeScreen()),
+      GoRoute(
+        path: '/notifications',
+        builder: (_, _) => const NotificationsScreen(),
+      ),
       GoRoute(
         path: '/due',
         pageBuilder: (context, state) {

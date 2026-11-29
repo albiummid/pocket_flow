@@ -1393,7 +1393,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importPasteCsvLabel => 'Paste CSV contents';
+  String get importPasteCsvLabel => 'Choose a CSV file';
 
   @override
   String get importPreviewButton => 'Preview import';
@@ -1711,14 +1711,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get customizeModernSub => 'Boxes and cards';
 
   @override
-  String get customizeModernLayout => 'Modern layout';
+  String get customizeNavbarStyle => 'Navbar style';
 
   @override
-  String get customizeLayoutBento => 'Bento';
+  String get customizeNavbarStyleSub =>
+      'Choose floating capsule or Ivy-style docked bar';
 
   @override
-  String get customizeLayoutStack => 'Stack';
+  String get customizeNavbarClassicSub => 'Home, +, Money bar';
 
   @override
-  String get customizeLayoutMixed => 'Mixed';
+  String get customizeNavbarModernSub => 'Floating capsule + button';
+
+  @override
+  String get notificationsEmptyTitle => 'All caught up';
+
+  @override
+  String get notificationsEmptySub =>
+      'Due bills, budget warnings, pending SMS and backup reminders appear here.';
+
+  @override
+  String get notificationsOverdueBill => 'Overdue bill';
+
+  @override
+  String get notificationsDueBill => 'Due bill';
+
+  @override
+  String get notificationsBudgetNear => 'Near budget limit';
+
+  @override
+  String get notificationsBudgetOver => 'Over budget';
+
+  @override
+  String notificationsPendingSms(int count) {
+    return '$count pending SMS to review';
+  }
+
+  @override
+  String get notificationsBackupDue => 'Backup recommended';
+
+  @override
+  String get notificationsBackupDueSub =>
+      'Back up your encrypted khata so nothing is lost.';
+
+  @override
+  String get settingsCheckUpdates => 'Check for updates';
+
+  @override
+  String get updateUpToDate => 'You are on the latest version';
+
+  @override
+  String get updateDownloading => 'Downloading update...';
 }

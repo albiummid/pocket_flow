@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pocket_flow/app/di.dart';
 import 'package:pocket_flow/design/app_icons.dart';
 import 'package:pocket_flow/design/tokens.dart';
 import 'package:pocket_flow/design/typography.dart';
@@ -8,6 +9,7 @@ import 'package:pocket_flow/design/widgets/pressable.dart';
 import 'package:pocket_flow/features/categories/domain/category.dart';
 import 'package:pocket_flow/features/categories/presentation/category_providers.dart';
 import 'package:pocket_flow/features/settings/presentation/settings_providers.dart';
+import 'package:pocket_flow/features/update/domain/update_decision.dart';
 import 'package:pocket_flow/features/update/presentation/update_providers.dart';
 import 'package:pocket_flow/l10n/gen/app_localizations.dart';
 
@@ -128,6 +130,7 @@ class SettingsScreen extends ConsumerWidget {
                     icon: AppIcon.calculator,
                     title: l10n.menuCurrency,
                     trailing: '${base.code} ${base.symbol}',
+                    onTap: () => showCurrencyPickerSheet(context, ref),
                   ),
                   const SizedBox(height: 18),
                   _SectionLabel(l10n.settingsGroupPrivacy),
@@ -177,6 +180,41 @@ class SettingsScreen extends ConsumerWidget {
                     title: l10n.backupTitle,
                     subtitle: l10n.settingsBackupSub,
                     onTap: () => context.push('/backup'),
+                  ),
+                  _SettingsRow(
+                    icon: AppIcon.arrowDown,
+                    title: l10n.settingsCheckUpdates,
+                    trailing: version.toString(),
+                    onTap: () async {
+                      final manifest = await ref
+                          .read(releaseFetcherProvider)
+                          .fetchLatestRelease();
+                      if (!context.mounted) return;
+                      final current =
+                          ref.read(installedAppVersionProvider).value ??
+                          version;
+                      if (manifest == null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l10n.updateUpToDate)),
+                        );
+                        return;
+                      }
+                      final decision = decideUpdate(
+                        current: current,
+                        manifest: manifest,
+                      );
+                      if (decision.state == UpdateState.upToDate) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(l10n.updateUpToDate)),
+                        );
+                        return;
+                      }
+                      await showUpdateSheet(
+                        context,
+                        manifest: manifest,
+                        decision: decision,
+                      );
+                    },
                   ),
                 ],
               ),

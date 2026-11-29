@@ -4,6 +4,9 @@ import 'package:pocket_flow/core/formatting.dart';
 import 'package:pocket_flow/core/money.dart';
 import 'package:pocket_flow/features/settings/domain/app_settings.dart';
 
+export 'package:pocket_flow/features/settings/presentation/currency_sheet.dart'
+    show showCurrencyPickerSheet;
+
 /// Loads the saved settings once, then applies changes in order.
 ///
 /// Every change waits for the load to finish first, so a change made during

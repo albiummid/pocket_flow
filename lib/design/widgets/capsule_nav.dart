@@ -63,16 +63,13 @@ class CapsuleNav extends StatelessWidget {
               borderRadius: BorderRadius.circular(radius),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                child: CustomPaint(
-                  foregroundPainter: _GlassRim(c.navIdle),
-                  child: Container(
-                    height: 64,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    color: c.navCapsule.withValues(
-                      alpha: c.brightness == Brightness.dark ? 0.5 : 0.6,
-                    ),
-                    child: Center(child: tabs),
+                child: Container(
+                  height: 64,
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  color: c.navCapsule.withValues(
+                    alpha: c.brightness == Brightness.dark ? 0.5 : 0.6,
                   ),
+                  child: Center(child: tabs),
                 ),
               ),
             ),
@@ -366,14 +363,11 @@ class AddButton extends StatelessWidget {
                 child: ClipOval(
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                    child: CustomPaint(
-                      foregroundPainter: _GlassRim(c.onPrimary),
-                      child: Container(
-                        width: 64,
-                        height: 64,
-                        color: c.primary.withValues(alpha: 0.62),
-                        child: Center(child: icon),
-                      ),
+                    child: Container(
+                      width: 64,
+                      height: 64,
+                      color: c.primary.withValues(alpha: 0.62),
+                      child: Center(child: icon),
                     ),
                   ),
                 ),
@@ -400,31 +394,148 @@ class AddButton extends StatelessWidget {
   }
 }
 
-/// A 1 px outline around the capsule, bright at the top and fading toward the
-/// bottom, as light catching the edge of glass.
-class _GlassRim extends CustomPainter {
-  const _GlassRim(this.color);
+/// Ivy Wallet-style docked bottom bar: Home on the left, centered + button,
+/// Money on the right.
+class ClassicNav extends StatelessWidget {
+  const ClassicNav({
+    super.key,
+    required this.items,
+    required this.currentIndex,
+    required this.onSelect,
+    required this.onAdd,
+    required this.addSemanticLabel,
+  }) : assert(items.length == 2);
 
-  final Color color;
+  final List<CapsuleNavItem> items;
+  final int currentIndex;
+  final ValueChanged<int> onSelect;
+  final VoidCallback onAdd;
+  final String addSemanticLabel;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final rect = (Offset.zero & size).deflate(0.5);
-    final rrect = RRect.fromRectAndRadius(
-      rect,
-      Radius.circular(size.height / 2),
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    return Semantics(
+      container: true,
+      label: 'Main',
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: c.paper,
+          border: Border(top: BorderSide(color: c.line)),
+        ),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(12, 8, 12, 8 + bottom),
+          child: SizedBox(
+            height: 56,
+            child: Row(
+              children: [
+                Expanded(
+                  child: _ClassicTab(
+                    item: items[0],
+                    selected: currentIndex == 0,
+                    onTap: () => onSelect(0),
+                  ),
+                ),
+                const SizedBox(width: AppSpace.s8),
+                Semantics(
+                  button: true,
+                  label: addSemanticLabel,
+                  excludeSemantics: true,
+                  child: Pressable(
+                    radius: 18,
+                    onTap: onAdd,
+                    child: Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: c.primary,
+                        borderRadius: BorderRadius.circular(18),
+                        boxShadow: [
+                          BoxShadow(
+                            color: c.glow,
+                            blurRadius: 16,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: Center(
+                        child: AppIconView(
+                          AppIcon.plus,
+                          size: 24,
+                          color: c.onPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpace.s8),
+                Expanded(
+                  child: _ClassicTab(
+                    item: items[1],
+                    selected: currentIndex == 1,
+                    onTap: () => onSelect(1),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [color.withValues(alpha: 0.55), color.withValues(alpha: 0.08)],
-      ).createShader(rect);
-    canvas.drawRRect(rrect, paint);
   }
+}
+
+class _ClassicTab extends StatelessWidget {
+  const _ClassicTab({
+    required this.item,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final CapsuleNavItem item;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
-  bool shouldRepaint(_GlassRim old) => old.color != color;
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final fg = selected ? c.primaryText : c.text2;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: item.label,
+      excludeSemantics: true,
+      child: Pressable(
+        radius: 16,
+        onTap: onTap,
+        child: Container(
+          height: 48,
+          decoration: BoxDecoration(
+            color: selected ? c.accentSoft : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AppIconView(item.icon, size: AppIconSize.control, color: fg),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.type.section.copyWith(
+                    fontSize: 13,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    color: fg,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

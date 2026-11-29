@@ -36,6 +36,8 @@ import 'package:pocket_flow/features/today/domain/get_today_summary.dart';
 import 'package:pocket_flow/features/transactions/data/drift_transaction_repository.dart';
 import 'package:pocket_flow/features/transactions/domain/add_transaction.dart';
 import 'package:pocket_flow/features/transactions/domain/transaction_repository.dart';
+import 'package:pocket_flow/features/update/data/github_release_service.dart';
+import 'package:pocket_flow/features/update/domain/release_fetcher.dart';
 import 'package:uuid/uuid.dart';
 
 final clockProvider = Provider<Clock>((_) => const SystemClock());
@@ -134,4 +136,8 @@ final backupRepositoryProvider = Provider<BackupRepository>(
     ref.watch(databaseProvider),
     ref.watch(clockProvider),
   ),
+);
+
+final releaseFetcherProvider = Provider<ReleaseFetcher>(
+  (_) => GitHubReleaseService(),
 );
