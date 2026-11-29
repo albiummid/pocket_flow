@@ -1,13 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="#0E2038"/>
-  <path d="M 152 246 L 360 246 L 360 326 C 360 352 344 370 318 384 L 256 414 L 194 384 C 168 370 152 352 152 326 Z"
-        fill="none" stroke="#466D8A" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M 126 146 C 168 116 216 116 258 146 C 300 176 348 176 390 146"
-        fill="none" stroke="#2BA89C" stroke-width="16" stroke-linecap="round"/>
-  <path d="M 126 184 C 168 154 216 154 258 184 C 300 214 348 214 390 184"
-        fill="none" stroke="#9AD6D2" stroke-width="16" stroke-linecap="round"/>
-  <path d="M 126 222 C 162 196 202 196 238 222"
-        fill="none" stroke="#2BA89C" stroke-width="16" stroke-linecap="round"/>
-  <path d="M 278 110 C 314 134 354 134 390 110"
-        fill="none" stroke="#9AD6D2" stroke-width="16" stroke-linecap="round"/>
+  <defs>
+    <clipPath id="pocket-clip">
+      <path d="M 122 192 L 390 192 Q 400 192 400 202 L 400 356 Q 400 376 382 387 L 268 456 Q 256 463 244 456 L 130 387 Q 112 376 112 356 L 112 202 Q 112 192 122 192 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Upper Arrow Assembly (emerging from the pocket) -->
+  <g id="flow-arrows">
+    <!-- Main Golden-Yellow Arrowhead -->
+    <path d="M 142 93 C 204 68 292 52 354 48 C 361 48 364 52 363 59 C 359 102 352 152 346 192 L 288 192 C 292 168 296 144 299 128 C 254 123 196 112 142 98 C 136 96 136 95 142 93 Z" fill="#F8B801"/>
+    
+    <!-- Secondary Purple Inner Chevron -->
+    <path d="M 159 152 C 185 137 214 127 236 125 C 257 142 276 165 289 192 L 243 192 C 228 172 196 161 159 156 C 154 155 154 154 159 152 Z" fill="#4D138C"/>
+    
+    <!-- Warm Orange Overlapping Wing -->
+    <path d="M 236 125 C 260 124 282 126 299 128 C 296 148 292 170 288 192 L 243 192 C 242 168 239 144 236 125 Z" fill="#FE7D22"/>
+  </g>
+
+  <!-- Pocket Body -->
+  <g id="pocket-body" clip-path="url(#pocket-clip)">
+    <!-- Deep Purple Base Layer -->
+    <rect x="100" y="185" width="312" height="290" fill="#4E128C"/>
+
+    <!-- Mid-Violet Left Diagonal Fold -->
+    <path d="M 105 188 L 285 375 L 105 425 Z" fill="#71379D"/>
+
+    <!-- Vibrant Orange Right Diagonal Fold -->
+    <path d="M 405 188 L 405 415 L 235 375 Z" fill="#FE7C26"/>
+
+    <!-- Golden-Yellow Upper Pocket V-Flap with Wavy Arrow Tails -->
+    <path d="M 112 192 L 222 192 C 232 215 241 244 248 244 C 255 244 261 215 267 192 L 285 192 C 292 222 299 258 308 258 C 317 258 327 222 336 192 L 400 192 L 260 356 L 112 192 Z" fill="#FAC419"/>
+
+    <!-- Translucent Orange/Amber Overlap on Wavy Tails inside Pocket -->
+    <path d="M 222 192 L 267 192 C 261 215 255 244 248 244 C 241 244 232 215 222 192 Z" fill="#D47449" opacity="0.68"/>
+    <path d="M 285 192 L 336 192 C 327 222 317 258 308 258 C 299 258 292 222 285 192 Z" fill="#FD8326" opacity="0.82"/>
+  </g>
 </svg>
