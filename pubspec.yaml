@@ -1,8 +1,7 @@
 name: pocket_flow
 description: "Pocket Flow: a personal finance companion built around the khata (ledger)."
 publish_to: 'none'
-version: 0.1.0+1
-
+version: 0.1.1+2
 environment:
   sdk: ^3.14.0
 
