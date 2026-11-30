@@ -61,18 +61,20 @@ What `tool/release.dart` does:
 
 ---
 
-## 4. Automated GitHub Release
+## 4. Automated GitHub Release & Release Notes
+
+Before tagging a release, add human-readable highlights under `## [X.Y.Z]` (or `## [Unreleased]`) in `CHANGELOG.md` using `### Added`, `### Improved`, and `### Fixed` subsections.
 
 Pushing a `v*` tag triggers `.github/workflows/release.yaml`, which:
 1. Runs `flutter pub get`, `flutter gen-l10n`, `build_runner` diff check, `dart format`, `flutter analyze`, `tool/check_architecture.dart`, and `flutter test`.
-2. Decodes the Android release keystore from repository secrets (when configured) into `android/app/upload-keystore.jks` and `android/key.properties`.
-3. Builds the universal APK and per-ABI split APKs with `--obfuscate --split-debug-info=build/symbols/android` (archiving symbols as a workflow artifact):
-   - `pocket_flow-<tag>-release.apk` (universal)
-   - `pocket_flow-<tag>-arm64-v8a-release.apk`
-   - `pocket_flow-<tag>-armeabi-v7a-release.apk`
-   - `pocket_flow-<tag>-x86_64-release.apk`
-4. Generates `SHA256SUMS.txt` across all four APKs.
-5. Publishes a GitHub Release for the tag with all four APKs and `SHA256SUMS.txt` attached.
+2. Decodes the Android release keystore from repository secrets into `android/app/upload-keystore.jks` and `android/key.properties`.
+3. Builds the universal APK and per-ABI split APKs with `--obfuscate --split-debug-info=build/symbols/android` (archiving symbols as a workflow artifact) and writes `SHA256SUMS.txt`:
+   - `pocket_flow-vX.Y.Z-release.apk` (universal)
+   - `pocket_flow-vX.Y.Z-arm64-v8a-release.apk`
+   - `pocket_flow-vX.Y.Z-armeabi-v7a-release.apk`
+   - `pocket_flow-vX.Y.Z-x86_64-release.apk`
+   - `SHA256SUMS.txt`
+4. Generates grouped conventional commits with `git-cliff` (`cliff.toml`), combines them with `CHANGELOG.md` via `tool/release_notes.dart` (`## What's New` + `<details>All changes</details>` + `### Downloads` & `### Installation`), and publishes the GitHub Release.
 
 ---
 
@@ -107,7 +109,7 @@ sha256sum -c SHA256SUMS.txt
 ```
 
 ### Automated Changelogs (`git-cliff`)
-`cliff.toml` is configured for conventional commits:
+`cliff.toml` is configured for conventional commits and used by the release workflow together with `CHANGELOG.md` and `tool/release_notes.dart`:
 ```sh
-git cliff -o CHANGELOG.md
+git cliff --latest --strip header
 ```
