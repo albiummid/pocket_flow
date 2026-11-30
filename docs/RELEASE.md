@@ -61,16 +61,19 @@ What `tool/release.dart` does:
 
 ---
 
-## 4. Automated GitHub Release
+## 4. Automated GitHub Release & Release Notes
+
+Before tagging a release, add human-readable highlights under `## [X.Y.Z]` (or `## [Unreleased]`) in `CHANGELOG.md` using `### Added`, `### Improved`, and `### Fixed` subsections.
 
 Pushing a `v*` tag triggers `.github/workflows/release.yaml`, which:
 1. Runs `flutter pub get`, `flutter gen-l10n`, `build_runner` diff check, `dart format`, `flutter analyze`, `tool/check_architecture.dart`, and `flutter test`.
-2. Builds the universal APK and per-ABI split APKs:
-   - `pocket_flow-release.apk` (universal)
-   - `pocket_flow-arm64-v8a-release.apk`
-   - `pocket_flow-armeabi-v7a-release.apk`
-   - `pocket_flow-x86_64-release.apk`
-3. Publishes a GitHub Release for the tag with all four APKs attached.
+2. Builds the universal APK and per-ABI split APKs and writes `SHA256SUMS.txt`:
+   - `pocket_flow-vX.Y.Z-release.apk` (universal)
+   - `pocket_flow-vX.Y.Z-arm64-v8a-release.apk`
+   - `pocket_flow-vX.Y.Z-armeabi-v7a-release.apk`
+   - `pocket_flow-vX.Y.Z-x86_64-release.apk`
+   - `SHA256SUMS.txt`
+3. Generates grouped conventional commits with `git-cliff` (`cliff.toml`), combines them with `CHANGELOG.md` via `tool/release_notes.dart` (`## What's New` + `<details>All changes</details>` + `### Downloads` & `### Installation`), and publishes the GitHub Release.
 
 ---
 
