@@ -71,9 +71,8 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
             );
       } on Object catch (error) {
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Update failed: $error')),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text('Update failed: $error')));
         }
         if (storeUrl != null) {
           await launchUrl(

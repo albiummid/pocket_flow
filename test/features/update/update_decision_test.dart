@@ -173,51 +173,45 @@ void main() {
     });
 
     test('selects matching split-ABI APK when preferredAbi is set', () {
-      final manifest = parseGitHubReleaseToManifest(
-        {
-          'tag_name': 'v1.7.0',
-          'assets': [
-            {
-              'name': 'pocket_flow-v1.7.0-release.apk',
-              'browser_download_url': 'https://example.com/universal.apk',
-            },
-            {
-              'name': 'pocket_flow-v1.7.0-armeabi-v7a-release.apk',
-              'browser_download_url': 'https://example.com/armv7.apk',
-            },
-            {
-              'name': 'pocket_flow-v1.7.0-arm64-v8a-release.apk',
-              'browser_download_url': 'https://example.com/arm64.apk',
-            },
-            {
-              'name': 'pocket_flow-v1.7.0-x86_64-release.apk',
-              'browser_download_url': 'https://example.com/x86_64.apk',
-            },
-          ],
-        },
-        preferredAbi: 'arm64-v8a',
-      );
+      final manifest = parseGitHubReleaseToManifest({
+        'tag_name': 'v1.7.0',
+        'assets': [
+          {
+            'name': 'pocket_flow-v1.7.0-release.apk',
+            'browser_download_url': 'https://example.com/universal.apk',
+          },
+          {
+            'name': 'pocket_flow-v1.7.0-armeabi-v7a-release.apk',
+            'browser_download_url': 'https://example.com/armv7.apk',
+          },
+          {
+            'name': 'pocket_flow-v1.7.0-arm64-v8a-release.apk',
+            'browser_download_url': 'https://example.com/arm64.apk',
+          },
+          {
+            'name': 'pocket_flow-v1.7.0-x86_64-release.apk',
+            'browser_download_url': 'https://example.com/x86_64.apk',
+          },
+        ],
+      }, preferredAbi: 'arm64-v8a');
       expect(manifest, isNotNull);
       expect(manifest!.apkUrl, 'https://example.com/arm64.apk');
     });
 
     test('falls back to universal APK when preferredAbi asset is missing', () {
-      final manifest = parseGitHubReleaseToManifest(
-        {
-          'tag_name': 'v1.7.0',
-          'assets': [
-            {
-              'name': 'pocket_flow-v1.7.0-release.apk',
-              'browser_download_url': 'https://example.com/universal.apk',
-            },
-            {
-              'name': 'pocket_flow-v1.7.0-x86_64-release.apk',
-              'browser_download_url': 'https://example.com/x86_64.apk',
-            },
-          ],
-        },
-        preferredAbi: 'arm64-v8a',
-      );
+      final manifest = parseGitHubReleaseToManifest({
+        'tag_name': 'v1.7.0',
+        'assets': [
+          {
+            'name': 'pocket_flow-v1.7.0-release.apk',
+            'browser_download_url': 'https://example.com/universal.apk',
+          },
+          {
+            'name': 'pocket_flow-v1.7.0-x86_64-release.apk',
+            'browser_download_url': 'https://example.com/x86_64.apk',
+          },
+        ],
+      }, preferredAbi: 'arm64-v8a');
       expect(manifest, isNotNull);
       expect(manifest!.apkUrl, 'https://example.com/universal.apk');
     });
@@ -240,10 +234,7 @@ void main() {
           'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  pocket_flow-v1.7.0-release.apk\n';
 
       final parsed = parseSha256Sums(sumsText);
-      expect(
-        parsed['pocket_flow-v1.7.0-arm64-v8a-release.apk'],
-        expectedHash,
-      );
+      expect(parsed['pocket_flow-v1.7.0-arm64-v8a-release.apk'], expectedHash);
 
       final manifest = parseGitHubReleaseToManifest(
         {
@@ -256,8 +247,7 @@ void main() {
             },
             {
               'name': 'pocket_flow-v1.7.0-arm64-v8a-release.apk',
-              'browser_download_url':
-                  'https://example.com/pocket_flow-v1.7.0-arm64-v8a-release.apk',
+              'browser_download_url': 'https://example.com/pocket_flow-v1.7.0-arm64-v8a-release.apk',
             },
           ],
         },
@@ -270,84 +260,79 @@ void main() {
   });
 
   group('GitHubReleaseService checksum verification', () {
-    test(
-      'installs APK when SHA-256 matches SHA256SUMS.txt and rejects mismatch',
-      () async {
-        final apkBytes = utf8.encode('fake-apk-binary-payload');
-        final validHash = sha256.convert(apkBytes).toString();
-        final tempDir = await Directory.systemTemp.createTemp('pf_update_test');
-        addTearDown(() => tempDir.delete(recursive: true));
+    test('installs APK when SHA-256 matches SHA256SUMS.txt and rejects mismatch', () async {
+      final apkBytes = utf8.encode('fake-apk-binary-payload');
+      final validHash = sha256.convert(apkBytes).toString();
+      final tempDir = await Directory.systemTemp.createTemp('pf_update_test');
+      addTearDown(() => tempDir.delete(recursive: true));
 
-        final openedPaths = <String>[];
-        final client = MockClient((request) async {
-          if (request.url.path.endsWith('/releases/latest')) {
-            return http.Response(
-              jsonEncode({
-                'tag_name': 'v1.8.0',
-                'html_url': 'https://github.com/org/repo/releases/tag/v1.8.0',
-                'assets': [
-                  {
-                    'name': 'pocket_flow-v1.8.0-arm64-v8a-release.apk',
-                    'browser_download_url':
-                        'https://example.com/pocket_flow-v1.8.0-arm64-v8a-release.apk',
-                  },
-                  {
-                    'name': 'SHA256SUMS.txt',
-                    'browser_download_url': 'https://example.com/SHA256SUMS.txt',
-                  },
-                ],
-              }),
-              200,
-            );
-          }
-          if (request.url.path.endsWith('/SHA256SUMS.txt')) {
-            return http.Response(
-              '$validHash  pocket_flow-v1.8.0-arm64-v8a-release.apk\n',
-              200,
-            );
-          }
-          if (request.url.path.endsWith('.apk')) {
-            return http.Response.bytes(apkBytes, 200);
-          }
-          return http.Response('Not found', 404);
-        });
+      final openedPaths = <String>[];
+      final client = MockClient((request) async {
+        if (request.url.path.endsWith('/releases/latest')) {
+          return http.Response(
+            jsonEncode({
+              'tag_name': 'v1.8.0',
+              'html_url': 'https://github.com/org/repo/releases/tag/v1.8.0',
+              'assets': [
+                {
+                  'name': 'pocket_flow-v1.8.0-arm64-v8a-release.apk',
+                  'browser_download_url': 'https://example.com/pocket_flow-v1.8.0-arm64-v8a-release.apk',
+                },
+                {
+                  'name': 'SHA256SUMS.txt',
+                  'browser_download_url': 'https://example.com/SHA256SUMS.txt',
+                },
+              ],
+            }),
+            200,
+          );
+        }
+        if (request.url.path.endsWith('/SHA256SUMS.txt')) {
+          return http.Response(
+            '$validHash  pocket_flow-v1.8.0-arm64-v8a-release.apk\n',
+            200,
+          );
+        }
+        if (request.url.path.endsWith('.apk')) {
+          return http.Response.bytes(apkBytes, 200);
+        }
+        return http.Response('Not found', 404);
+      });
 
-        final service = GitHubReleaseService(
-          client: client,
-          tempDirectoryProvider: () async => tempDir,
-          installApk: (path) async => openedPaths.add(path),
-        );
+      final service = GitHubReleaseService(
+        client: client,
+        tempDirectoryProvider: () async => tempDir,
+        installApk: (path) async => openedPaths.add(path),
+      );
 
-        final manifest = await service.fetchLatestRelease(
-          preferredAbi: 'arm64-v8a',
-        );
-        expect(manifest, isNotNull);
-        expect(manifest!.apkSha256, validHash);
+      final manifest = await service.fetchLatestRelease(
+        preferredAbi: 'arm64-v8a',
+      );
+      expect(manifest, isNotNull);
+      expect(manifest!.apkSha256, validHash);
 
-        await service.downloadAndInstallApk(
+      await service.downloadAndInstallApk(
+        manifest.apkUrl!,
+        expectedSha256: manifest.apkSha256,
+        onProgress: (_) {},
+      );
+      expect(openedPaths, hasLength(1));
+
+      // Now verify a mismatched checksum deletes the file and skips installer.
+      openedPaths.clear();
+      await expectLater(
+        service.downloadAndInstallApk(
           manifest.apkUrl!,
-          expectedSha256: manifest.apkSha256,
+          expectedSha256: '0000000000000000000000000000000000000000000000000000000000000000',
           onProgress: (_) {},
-        );
-        expect(openedPaths, hasLength(1));
-
-        // Now verify a mismatched checksum deletes the file and skips installer.
-        openedPaths.clear();
-        await expectLater(
-          service.downloadAndInstallApk(
-            manifest.apkUrl!,
-            expectedSha256:
-                '0000000000000000000000000000000000000000000000000000000000000000',
-            onProgress: (_) {},
-          ),
-          throwsStateError,
-        );
-        expect(openedPaths, isEmpty);
-        expect(
-          File('${tempDir.path}/pocket_flow_update.apk').existsSync(),
-          isFalse,
-        );
-      },
-    );
+        ),
+        throwsStateError,
+      );
+      expect(openedPaths, isEmpty);
+      expect(
+        File('${tempDir.path}/pocket_flow_update.apk').existsSync(),
+        isFalse,
+      );
+    });
   });
 }
