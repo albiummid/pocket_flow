@@ -67,22 +67,49 @@ Before tagging a release, add human-readable highlights under `## [X.Y.Z]` (or `
 
 Pushing a `v*` tag triggers `.github/workflows/release.yaml`, which:
 1. Runs `flutter pub get`, `flutter gen-l10n`, `build_runner` diff check, `dart format`, `flutter analyze`, `tool/check_architecture.dart`, and `flutter test`.
-2. Builds the universal APK and per-ABI split APKs and writes `SHA256SUMS.txt`:
+2. Decodes the Android release keystore from repository secrets into `android/app/upload-keystore.jks` and `android/key.properties`.
+3. Builds the universal APK and per-ABI split APKs with `--obfuscate --split-debug-info=build/symbols/android` (archiving symbols as a workflow artifact) and writes `SHA256SUMS.txt`:
    - `pocket_flow-vX.Y.Z-release.apk` (universal)
    - `pocket_flow-vX.Y.Z-arm64-v8a-release.apk`
    - `pocket_flow-vX.Y.Z-armeabi-v7a-release.apk`
    - `pocket_flow-vX.Y.Z-x86_64-release.apk`
    - `SHA256SUMS.txt`
-3. Generates grouped conventional commits with `git-cliff` (`cliff.toml`), combines them with `CHANGELOG.md` via `tool/release_notes.dart` (`## What's New` + `<details>All changes</details>` + `### Downloads` & `### Installation`), and publishes the GitHub Release.
+4. Generates grouped conventional commits with `git-cliff` (`cliff.toml`), combines them with `CHANGELOG.md` via `tool/release_notes.dart` (`## What's New` + `<details>All changes</details>` + `### Downloads` & `### Installation`), and publishes the GitHub Release.
 
 ---
 
 ## 5. In-app updates & release notes markers
 
-Installed apps check `releases/latest` via `GitHubReleaseService` (`lib/features/update/data/github_release_service.dart`) and prefer `pocket_flow-release.apk` when multiple APKs are attached.
+Installed apps check `releases/latest` via `GitHubReleaseService` (`lib/features/update/data/github_release_service.dart`):
+- **Split-ABI vs. universal matching:** Reads the installed `versionCode` (`buildNumber`) to detect split-ABI installs (`1xxx` = `armeabi-v7a`, `2xxx` = `arm64-v8a`, `3xxx` = `x86_64`) and downloads the matching split APK, or the universal APK when `< 1000`.
+- **SHA-256 verification:** When `SHA256SUMS.txt` is attached to the release, the downloaded APK is verified against its expected SHA-256 digest before launching the Android installer.
 
 In the GitHub Release body (or an attached `version.json` asset), you can optionally include:
 - `minSupported: X.Y.Z` — require at least version `X.Y.Z`
 - `[force]` — force users to update to the new release
 
-> **Android signing note:** `android/app/build.gradle.kts` currently signs `release` builds with the `debug` key. Before distributing to users who will update in-place, configure a real release keystore in `android/app/build.gradle.kts` (and via GitHub Secrets in `.github/workflows/release.yaml`) so every release shares the same signature.
+---
+
+## 6. Android Signing & Changelogs
+
+### Persistent Release Keystore
+`android/app/build.gradle.kts` loads signing credentials from `android/key.properties` when present (falling back to debug keys only when absent for local testing).
+
+To configure persistent CI signing, add these GitHub repository secrets:
+- `ANDROID_KEYSTORE_BASE64` — base64-encoded `.jks` keystore (`base64 -w 0 upload-keystore.jks`)
+- `ANDROID_KEYSTORE_PASSWORD` — keystore store password
+- `ANDROID_KEY_ALIAS` — key alias
+- `ANDROID_KEY_PASSWORD` — key password
+
+Keep `android/key.properties`, `*.jks`, and `*.keystore` out of Git (already listed in `.gitignore`).
+
+### Verifying Release Checksums
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+### Automated Changelogs (`git-cliff`)
+`cliff.toml` is configured for conventional commits and used by the release workflow together with `CHANGELOG.md` and `tool/release_notes.dart`:
+```sh
+git cliff --latest --strip header
+```
