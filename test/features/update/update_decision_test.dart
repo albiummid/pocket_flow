@@ -164,5 +164,65 @@ void main() {
       expect(manifest, isNotNull);
       expect(manifest!.apkUrl, 'https://example.com/universal.apk');
     });
+
+    test('selects matching split-ABI APK when preferredAbi is set', () {
+      final manifest = parseGitHubReleaseToManifest(
+        {
+          'tag_name': 'v1.7.0',
+          'assets': [
+            {
+              'name': 'pocket_flow-v1.7.0-release.apk',
+              'browser_download_url': 'https://example.com/universal.apk',
+            },
+            {
+              'name': 'pocket_flow-v1.7.0-armeabi-v7a-release.apk',
+              'browser_download_url': 'https://example.com/armv7.apk',
+            },
+            {
+              'name': 'pocket_flow-v1.7.0-arm64-v8a-release.apk',
+              'browser_download_url': 'https://example.com/arm64.apk',
+            },
+            {
+              'name': 'pocket_flow-v1.7.0-x86_64-release.apk',
+              'browser_download_url': 'https://example.com/x86_64.apk',
+            },
+          ],
+        },
+        preferredAbi: 'arm64-v8a',
+      );
+      expect(manifest, isNotNull);
+      expect(manifest!.apkUrl, 'https://example.com/arm64.apk');
+    });
+
+    test('falls back to universal APK when preferredAbi asset is missing', () {
+      final manifest = parseGitHubReleaseToManifest(
+        {
+          'tag_name': 'v1.7.0',
+          'assets': [
+            {
+              'name': 'pocket_flow-v1.7.0-release.apk',
+              'browser_download_url': 'https://example.com/universal.apk',
+            },
+            {
+              'name': 'pocket_flow-v1.7.0-x86_64-release.apk',
+              'browser_download_url': 'https://example.com/x86_64.apk',
+            },
+          ],
+        },
+        preferredAbi: 'arm64-v8a',
+      );
+      expect(manifest, isNotNull);
+      expect(manifest!.apkUrl, 'https://example.com/universal.apk');
+    });
+
+    test('abiFromBuildNumber maps Flutter split-ABI version codes', () {
+      expect(abiFromBuildNumber('4'), isNull);
+      expect(abiFromBuildNumber('5'), isNull);
+      expect(abiFromBuildNumber('1004'), 'armeabi-v7a');
+      expect(abiFromBuildNumber('2004'), 'arm64-v8a');
+      expect(abiFromBuildNumber('3004'), 'x86_64');
+      expect(abiFromBuildNumber(''), isNull);
+      expect(abiFromBuildNumber('invalid'), isNull);
+    });
   });
 }

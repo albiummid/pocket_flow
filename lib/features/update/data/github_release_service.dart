@@ -20,7 +20,7 @@ final class GitHubReleaseService implements ReleaseFetcher {
   final String repoSlug;
 
   @override
-  Future<VersionManifest?> fetchLatestRelease() async {
+  Future<VersionManifest?> fetchLatestRelease({String? preferredAbi}) async {
     try {
       final uri = Uri.https(
         'api.github.com',
@@ -54,6 +54,7 @@ final class GitHubReleaseService implements ReleaseFetcher {
       return parseGitHubReleaseToManifest(
         decoded,
         versionJsonAssetText: versionJsonText,
+        preferredAbi: preferredAbi,
       );
     } on Object {
       return null;

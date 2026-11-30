@@ -11,9 +11,13 @@ import 'package:pub_semver/pub_semver.dart';
 VersionManifest? parseGitHubReleaseToManifest(
   Map<String, Object?> releaseJson, {
   String? versionJsonAssetText,
+  String? preferredAbi,
 }) {
   final htmlUrl = releaseJson['html_url'] as String?;
-  final apkUrl = _findApkUrl(releaseJson['assets']);
+  final apkUrl = _findApkUrl(
+    releaseJson['assets'],
+    preferredAbi: preferredAbi,
+  );
 
   if (versionJsonAssetText != null && versionJsonAssetText.trim().isNotEmpty) {
     final decoded = jsonDecode(versionJsonAssetText);
@@ -67,13 +71,36 @@ VersionManifest? parseGitHubReleaseToManifest(
   );
 }
 
+/// Infers the split-APK ABI from Flutter's Android `versionCode` (`buildNumber`).
+///
+/// Flutter's `--split-per-abi` adds `1000 * abiCode` to `flutter.versionCode`:
+/// `1` = `armeabi-v7a`, `2` = `arm64-v8a`, `3` = `x86_64`.
+/// Returns `null` for universal (all-in-one) builds or unparseable values.
+String? abiFromBuildNumber(String buildNumber) {
+  final code = int.tryParse(buildNumber.trim());
+  if (code == null || code < 1000) return null;
+  return switch (code ~/ 1000) {
+    1 => 'armeabi-v7a',
+    2 => 'arm64-v8a',
+    3 => 'x86_64',
+    _ => null,
+  };
+}
+
 final _universalApkNamePattern = RegExp(
   r'^(?:pocket_flow-(?:v?\d+\.\d+\.\d+(?:\+\d+)?-)?release|app-release)\.apk$',
   caseSensitive: false,
 );
 
-String? _findApkUrl(Object? assets) {
+String? _findApkUrl(Object? assets, {String? preferredAbi}) {
   if (assets is! List) return null;
+  final abiPattern = preferredAbi == null || preferredAbi.isEmpty
+      ? null
+      : RegExp(
+          '-${RegExp.escape(preferredAbi)}(?:-release)?\\.apk\$',
+          caseSensitive: false,
+        );
+  String? universalUrl;
   String? fallbackUrl;
   for (final item in assets) {
     if (item is! Map) continue;
@@ -83,11 +110,14 @@ String? _findApkUrl(Object? assets) {
         name.toLowerCase().endsWith('.apk') &&
         url is String &&
         url.isNotEmpty) {
-      if (_universalApkNamePattern.hasMatch(name)) {
+      if (abiPattern != null && abiPattern.hasMatch(name)) {
         return url;
+      }
+      if (universalUrl == null && _universalApkNamePattern.hasMatch(name)) {
+        universalUrl = url;
       }
       fallbackUrl ??= url;
     }
   }
-  return fallbackUrl;
+  return universalUrl ?? fallbackUrl;
 }
