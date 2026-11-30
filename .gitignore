@@ -9,6 +9,7 @@ pubspec.lock.bak
 coverage/
 android/key.properties
 *.jks
+*.keystore
 # Generated files are committed so the project builds right after checkout.
 # Regenerate with: dart run build_runner build -d
 # Widget Preview related

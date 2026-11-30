@@ -6,6 +6,7 @@ abstract interface class ReleaseFetcher {
 
   Future<void> downloadAndInstallApk(
     String apkUrl, {
+    String? expectedSha256,
     required void Function(double progress) onProgress,
   });
 }

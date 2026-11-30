@@ -12,12 +12,18 @@ VersionManifest? parseGitHubReleaseToManifest(
   Map<String, Object?> releaseJson, {
   String? versionJsonAssetText,
   String? preferredAbi,
+  String? sha256SumsText,
 }) {
   final htmlUrl = releaseJson['html_url'] as String?;
-  final apkUrl = _findApkUrl(
+  final apkAsset = _findApkAsset(
     releaseJson['assets'],
     preferredAbi: preferredAbi,
   );
+  final apkUrl = apkAsset?.url;
+  final sums = sha256SumsText != null && sha256SumsText.trim().isNotEmpty
+      ? parseSha256Sums(sha256SumsText)
+      : const <String, String>{};
+  final assetSha256 = _lookupApkSha256(sums, assetName: apkAsset?.name);
 
   if (versionJsonAssetText != null && versionJsonAssetText.trim().isNotEmpty) {
     final decoded = jsonDecode(versionJsonAssetText);
@@ -30,6 +36,7 @@ VersionManifest? parseGitHubReleaseToManifest(
         notes: parsed.notes,
         storeUrl: parsed.storeUrl ?? htmlUrl,
         apkUrl: parsed.apkUrl ?? apkUrl,
+        apkSha256: parsed.apkSha256 ?? assetSha256,
       );
     }
   }
@@ -68,7 +75,31 @@ VersionManifest? parseGitHubReleaseToManifest(
     notes: body,
     storeUrl: htmlUrl,
     apkUrl: apkUrl,
+    apkSha256: assetSha256,
   );
+}
+
+/// Parses a `SHA256SUMS.txt` file into a map of filename -> lowercase hex digest.
+Map<String, String> parseSha256Sums(String text) {
+  final result = <String, String>{};
+  final linePattern = RegExp(r'^([a-fA-F0-9]{64})\s+[* ]?(.+)$');
+  for (final rawLine in const LineSplitter().convert(text)) {
+    final line = rawLine.trim();
+    if (line.isEmpty) continue;
+    final match = linePattern.firstMatch(line);
+    if (match == null) continue;
+    final digest = match.group(1)!.toLowerCase();
+    final filename = match.group(2)!.trim();
+    if (filename.isNotEmpty) {
+      result[filename] = digest;
+    }
+  }
+  return result;
+}
+
+String? _lookupApkSha256(Map<String, String> sums, {String? assetName}) {
+  if (sums.isEmpty || assetName == null) return null;
+  return sums[assetName];
 }
 
 /// Infers the split-APK ABI from Flutter's Android `versionCode` (`buildNumber`).
@@ -92,7 +123,10 @@ final _universalApkNamePattern = RegExp(
   caseSensitive: false,
 );
 
-String? _findApkUrl(Object? assets, {String? preferredAbi}) {
+({String name, String url})? _findApkAsset(
+  Object? assets, {
+  String? preferredAbi,
+}) {
   if (assets is! List) return null;
   final abiPattern = preferredAbi == null || preferredAbi.isEmpty
       ? null
@@ -100,8 +134,8 @@ String? _findApkUrl(Object? assets, {String? preferredAbi}) {
           '-${RegExp.escape(preferredAbi)}(?:-release)?\\.apk\$',
           caseSensitive: false,
         );
-  String? universalUrl;
-  String? fallbackUrl;
+  ({String name, String url})? universalAsset;
+  ({String name, String url})? fallbackAsset;
   for (final item in assets) {
     if (item is! Map) continue;
     final name = item['name'];
@@ -111,13 +145,13 @@ String? _findApkUrl(Object? assets, {String? preferredAbi}) {
         url is String &&
         url.isNotEmpty) {
       if (abiPattern != null && abiPattern.hasMatch(name)) {
-        return url;
+        return (name: name, url: url);
       }
-      if (universalUrl == null && _universalApkNamePattern.hasMatch(name)) {
-        universalUrl = url;
+      if (universalAsset == null && _universalApkNamePattern.hasMatch(name)) {
+        universalAsset = (name: name, url: url);
       }
-      fallbackUrl ??= url;
+      fallbackAsset ??= (name: name, url: url);
     }
   }
-  return universalUrl ?? fallbackUrl;
+  return universalAsset ?? fallbackAsset;
 }

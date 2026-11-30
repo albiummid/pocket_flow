@@ -14,6 +14,7 @@ final class VersionManifest {
     this.notes = '',
     this.storeUrl,
     this.apkUrl,
+    this.apkSha256,
   });
 
   factory VersionManifest.fromJson(Map<String, Object?> json) {
@@ -27,6 +28,7 @@ final class VersionManifest {
       notes: json['notes'] as String? ?? '',
       storeUrl: json['storeUrl'] as String?,
       apkUrl: json['apkUrl'] as String?,
+      apkSha256: json['apkSha256'] as String?,
     );
   }
 
@@ -36,4 +38,5 @@ final class VersionManifest {
   final String notes;
   final String? storeUrl;
   final String? apkUrl;
+  final String? apkSha256;
 }
