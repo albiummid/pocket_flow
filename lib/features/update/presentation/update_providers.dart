@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pocket_flow/app/di.dart';
+import 'package:pocket_flow/features/update/domain/github_release_parser.dart';
 import 'package:pocket_flow/features/update/domain/update_decision.dart';
 import 'package:pocket_flow/features/update/domain/version_manifest.dart';
 import 'package:pub_semver/pub_semver.dart';
@@ -25,7 +26,16 @@ final versionManifestProvider = Provider<VersionManifest?>(
 );
 
 final latestReleaseProvider = FutureProvider<VersionManifest?>((ref) async {
-  return ref.watch(releaseFetcherProvider).fetchLatestRelease();
+  String? preferredAbi;
+  try {
+    final info = await PackageInfo.fromPlatform();
+    preferredAbi = abiFromBuildNumber(info.buildNumber);
+  } on Object {
+    preferredAbi = null;
+  }
+  return ref
+      .watch(releaseFetcherProvider)
+      .fetchLatestRelease(preferredAbi: preferredAbi);
 });
 
 final updateDecisionProvider = Provider<UpdateDecision>((ref) {

@@ -64,11 +64,16 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
             .read(releaseFetcherProvider)
             .downloadAndInstallApk(
               apkUrl,
+              expectedSha256: widget.manifest.apkSha256,
               onProgress: (p) {
                 if (mounted) setState(() => _progress = p);
               },
             );
-      } on Object {
+      } on Object catch (error) {
+        if (mounted) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text('Update failed: $error')));
+        }
         if (storeUrl != null) {
           await launchUrl(
             Uri.parse(storeUrl),

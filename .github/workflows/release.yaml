@@ -36,16 +36,47 @@ jobs:
         run: dart run tool/check_architecture.dart
       - run: flutter test
 
+      - name: Configure Android release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "Missing Android signing secret(s): ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD" >&2
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          cat <<EOF > android/key.properties
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
+
       - name: Build Android APKs (universal + per-ABI)
         run: |
-          flutter build apk --release
-          flutter build apk --release --split-per-abi
+          flutter build apk --release --obfuscate --split-debug-info=build/symbols/android/universal
+          flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/symbols/android/split
           VERSION="${{ github.ref_name }}"
           cd build/app/outputs/flutter-apk
           mv app-release.apk "pocket_flow-${VERSION}-release.apk"
           mv app-arm64-v8a-release.apk "pocket_flow-${VERSION}-arm64-v8a-release.apk"
           mv app-armeabi-v7a-release.apk "pocket_flow-${VERSION}-armeabi-v7a-release.apk"
           mv app-x86_64-release.apk "pocket_flow-${VERSION}-x86_64-release.apk"
+          sha256sum \
+            "pocket_flow-${VERSION}-release.apk" \
+            "pocket_flow-${VERSION}-arm64-v8a-release.apk" \
+            "pocket_flow-${VERSION}-armeabi-v7a-release.apk" \
+            "pocket_flow-${VERSION}-x86_64-release.apk" \
+            > SHA256SUMS.txt
+
+      - name: Archive Android debug symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-symbols-${{ github.ref_name }}
+          path: build/symbols/android
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -56,3 +87,4 @@ jobs:
             build/app/outputs/flutter-apk/pocket_flow-${{ github.ref_name }}-arm64-v8a-release.apk
             build/app/outputs/flutter-apk/pocket_flow-${{ github.ref_name }}-armeabi-v7a-release.apk
             build/app/outputs/flutter-apk/pocket_flow-${{ github.ref_name }}-x86_64-release.apk
+            build/app/outputs/flutter-apk/SHA256SUMS.txt
